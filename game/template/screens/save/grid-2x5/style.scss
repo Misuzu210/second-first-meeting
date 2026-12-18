@@ -1,17 +1,21 @@
+/* =========================================================
+   存档画面 ——《第二次的初次见面》风格（与设置画面同一套配色）
+     背景深蓝  #14182e    背景暗紫  #3a2450
+     主文字    #ece6f4    强调琥珀  #e9b07c
+   原版样式备份：同一文件夹的 style.original.scss
+   ========================================================= */
+
 @keyframes Save_Grid_Elements_in {
   0% { opacity: 0; }
   100% { opacity: 1; }
 }
 
 @keyframes Save_Grid_Elements_in_transform {
-  0% {
-    transform: scale(1.05, 1.05) translate(-25px, -20px) rotateY(15deg) rotateX(-15deg);
-  }
-  100% {
-    transform: scale(1, 1) translate(0px, 0px);
-  }
+  0% { transform: translateY(18px); }
+  100% { transform: translateY(0px); }
 }
 
+/* ---------- 整体背景 ---------- */
 .Save_Load_backdrop {
   position: absolute;
   left: 0px;
@@ -19,10 +23,14 @@
   width: 2560px;
   height: 1440px;
   z-index: 15;
-  padding-bottom: 144px; /* 底部 144px 预留给 MenuPanel 浮层 */
+  padding-bottom: 144px; /* 底部 144px 预留给下方菜单栏 */
   box-sizing: border-box;
-  background-image: linear-gradient(to top, #accbee 0%, #e7f0fd 100%);
-  backdrop-filter: blur(50px);
+  background-image:
+    radial-gradient(ellipse at 85% 10%, rgba(233, 176, 124, 0.10) 0%, rgba(233, 176, 124, 0) 45%),
+    linear-gradient(160deg, rgba(20, 24, 46, 0.96) 0%, rgba(58, 36, 80, 0.96) 100%);
+  backdrop-filter: blur(40px);
+  font-family: "思源宋体", serif;
+  color: #ece6f4;
 }
 
 .Save_Load_main {
@@ -32,170 +40,213 @@
   cursor: default;
 }
 
+/* ---------- 顶部：标题 + 页码 ---------- */
 .Save_Load_top {
   position: relative;
-  width: 100%;
-  height: 129.6px;
+  width: calc(100% - 320px);
+  height: 220px;
+  margin: 0px 160px;
   display: flex;
-  justify-content: center;
-  animation: Save_Grid_Elements_in 1s ease-out forwards;
+  justify-content: flex-end;
+  align-items: flex-end;
+  border-bottom: 1px solid rgba(236, 230, 244, 0.14);
+  animation: Save_Grid_Elements_in 0.6s ease-out forwards;
 }
 
 .Save_Load_title {
-  font-family: "思源宋体", serif;
-  letter-spacing: 0.1em;
-  width: auto;
-  font-size: 128px;
-  min-width: 350px;
-  box-sizing: border-box;
-  display: flex;
-  justify-content: center;
-  align-items: center;
   position: absolute;
-  left: 20px;
-  top: 0px;
-  z-index: 0;
-  opacity: 0.2;
-  transform: translateY(-10px);
+  left: 0px;
+  bottom: 24px;
+  display: flex;
+  align-items: baseline;
   pointer-events: none;
 }
 
 .Save_title_text {
-  font-weight: bold;
-  color: transparent;
-  background: linear-gradient(135deg, #77428D 0%, #B28FCE 100%);
-  text-shadow: 2px 2px 15px rgba(255, 255, 255, 0.5);
-  -webkit-background-clip: text;
-  background-clip: text;
+  display: flex;
+  align-items: baseline;
+  font-family: "思源宋体", serif;
+  font-size: 88px;
+  font-weight: normal;
+  letter-spacing: 0.3em;
+  color: #ece6f4;
 }
 
+/* 标题旁边的小号英文 */
+.Save_title_text::after {
+  content: "SAVE";
+  margin-left: 24px;
+  font-size: 30px;
+  letter-spacing: 0.5em;
+  color: #e9b07c;
+  opacity: 0.85;
+}
+
+/* 页码 1～20 */
 .Save_Load_top_buttonList {
   position: relative;
   z-index: 1;
-  height: 100%;
-  max-width: 100%;
+  height: 80px;
+  max-width: 1560px;
   display: flex;
   overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.Save_Load_top_buttonList::-webkit-scrollbar {
+  display: none;
 }
 
 .Save_Load_top_button {
   text-align: center;
   cursor: pointer;
-  width: 104.96px;
-  border: 0px solid transparent;
-  border-bottom: 4px solid rgba(0, 0, 0, 0);
+  width: 74px;
+  border: none;
+  border-bottom: 3px solid transparent;
   background: transparent;
   padding: 0px;
-  transition: border-bottom-color 0.33s, background-color 0.33s;
+  transition: border-bottom-color 0.3s;
   display: flex;
   align-items: center;
   flex-shrink: 0;
 }
 
 .Save_Load_top_button:hover {
-  border-bottom: 4px solid #77428D;
+  border-bottom-color: rgba(236, 230, 244, 0.4);
 }
 
 .Save_Load_top_button.active {
-  border-bottom: 4px solid #77428D;
-  background-color: rgba(119, 66, 141, 0.05);
+  border-bottom-color: #e9b07c;
 }
 
 .Save_Load_top_button_text {
-  font-size: 51.2px;
-  color: rgba(0, 0, 0, 0.5);
-  text-align: center;
   width: 100%;
-  padding: 0px 0px 3px 0px;
-  border-left: 2px solid rgba(0, 0, 0, 0.1);
-  transition: color 0.33s;
+  font-family: "思源宋体", serif;
+  font-size: 40px;
+  color: rgba(236, 230, 244, 0.45);
+  text-align: center;
+  transition: color 0.3s;
 }
 
 .Save_Load_top_button:hover .Save_Load_top_button_text {
-  color: #77428D;
-  font-weight: bold;
+  color: #ece6f4;
 }
 
 .Save_Load_top_button.active .Save_Load_top_button_text {
-  font-weight: bold;
-  color: #77428D;
+  color: #e9b07c;
 }
 
-.Save_Load_top_button:first-child .Save_Load_top_button_text {
-  border-left-color: transparent;
-}
-
+/* ---------- 存档格子（2 行 × 5 个） ---------- */
 .Save_Load_content {
-  height: 1166.4px;
+  height: 1076px;
   width: 100%;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-evenly;
-  align-items: center;
+  padding: 40px 160px 40px 160px;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 48px 40px;
 }
 
 .Save_Load_content_element {
+  position: relative;
   cursor: pointer;
-  background: linear-gradient(-45deg, rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.075));
-  width: 448px;
-  height: 525px;
+  width: 100%;
+  height: 100%;
   overflow: hidden;
-  animation: Save_Grid_Elements_in 1s ease-out forwards, Save_Grid_Elements_in_transform 1s ease-out;
   opacity: 0;
-  border-radius: 4px;
-  transition: transform 0.25s, box-shadow 0.25s;
+  animation: Save_Grid_Elements_in 0.6s ease-out forwards, Save_Grid_Elements_in_transform 0.6s ease-out;
+  background: rgba(236, 230, 244, 0.04);
+  border: 1px solid rgba(236, 230, 244, 0.14);
+  border-radius: 6px;
+  transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
   display: flex;
   flex-direction: column;
-  border: none;
   padding: 0px;
   text-align: left;
+  font: inherit;
+  color: inherit;
 }
 
 .Save_Load_content_element:hover {
-  transform: scale(1.05, 1.05) translate(-5.12px, -5.12px);
+  transform: translateY(-6px);
+  border-color: #e9b07c;
+  box-shadow: 0px 12px 36px rgba(0, 0, 0, 0.35), 0px 0px 0px 1px rgba(233, 176, 124, 0.3);
 }
 
+/* 空的格子 */
+.Save_Load_content_element:empty,
+.Save_Load_content_element.Save_Load_content_element_empty {
+  border-style: dashed;
+  background: transparent;
+  align-items: center;
+  justify-content: center;
+}
+
+.Save_Load_content_element:empty::after {
+  content: "空";
+  font-size: 34px;
+  letter-spacing: 0.3em;
+  color: rgba(236, 230, 244, 0.22);
+}
+
+.Save_Load_content_element.Save_Load_content_element_empty {
+  cursor: default;
+}
+
+.Save_Load_content_element.Save_Load_content_element_empty:hover {
+  transform: none;
+  border-color: rgba(236, 230, 244, 0.14);
+  box-shadow: none;
+}
+
+/* 格子顶部：编号 + 日期 */
 .Save_Load_content_element_top {
   width: 100%;
-  height: 12%;
+  height: 64px;
+  flex-shrink: 0;
   display: flex;
-  font-family: "资源圆体", serif;
+  align-items: center;
+  border-bottom: 1px solid rgba(236, 230, 244, 0.10);
 }
 
 .Save_Load_content_element_top_index {
-  text-align: center;
   height: 100%;
-  width: 20%;
-  padding: 0px;
+  padding: 0px 18px 0px 22px;
   display: flex;
-  justify-content: center;
   align-items: center;
-  background-color: #B28FCE;
+  background: transparent;
 }
 
 .Save_Load_content_element_top_index_text {
-  color: #ffffff;
-  font-size: 39.68px;
+  font-family: "思源宋体", serif;
+  font-size: 36px;
+  color: #e9b07c;
 }
 
 .Save_Load_content_element_top_date {
-  padding: 12.51px 0px 0px 14.72px;
   height: 100%;
-  width: 80%;
-  box-sizing: border-box;
-  background-color: #77428D;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: 0px;
+  background: transparent;
+  overflow: hidden;
 }
 
 .Save_Load_content_element_top_date_text {
-  font-family: "WebgalUI", serif;
-  letter-spacing: 0.1em;
-  font-size: 29.44px;
-  color: #ffffff;
+  font-family: "思源宋体", serif;
+  font-size: 26px;
+  letter-spacing: 0.05em;
+  color: rgba(236, 230, 244, 0.55);
+  white-space: nowrap;
 }
 
+/* 截图 */
 .Save_Load_content_miniPic {
   width: 100%;
-  height: 48%;
+  height: 44%;
+  flex-shrink: 0;
   overflow: hidden;
 }
 
@@ -206,37 +257,44 @@
   display: block;
 }
 
+/* 台词摘要 */
 .Save_Load_content_text {
-  font-family: "WebgalUI", sans-serif;
   width: 100%;
-  height: 40%;
-  background: linear-gradient(-45deg, rgba(255, 255, 255, 0.75) 0%, rgba(255, 255, 255, 1) 100%);
+  flex: 1;
+  min-height: 0px;
+  background: transparent;
   display: flex;
   flex-flow: column;
   justify-content: flex-start;
   align-items: flex-start;
+  overflow: hidden;
 }
 
 .Save_Load_content_speaker {
-  font-size: 30.72px;
-  letter-spacing: 0.05em;
-  font-weight: bold;
-  color: #77428D;
-  padding: 10.75px 24.58px 7.68px 24.58px;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
   width: 100%;
   box-sizing: border-box;
+  padding: 14px 22px 6px 22px;
+  font-family: "思源宋体", serif;
+  font-size: 30px;
+  letter-spacing: 0.08em;
+  color: #e9b07c;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
+.Save_Load_content_speaker:empty {
+  display: none;
+}
+
 .Save_Load_content_text_padding {
-  font-size: 30.72px;
-  letter-spacing: 0.05em;
-  color: #373C38;
   width: 100%;
-  padding: 6.14px 23.04px;
   box-sizing: border-box;
+  padding: 10px 22px;
+  font-family: "思源宋体", serif;
+  font-size: 28px;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  color: rgba(236, 230, 244, 0.85);
   overflow: hidden;
 }
