@@ -15,5 +15,12 @@
     "extra": "gallery-classic",
     "bottomControlPanel": "default",
     "globalDialog": "default"
-  }
+  },
+  "fonts": [
+    {
+      "font-family": "思源宋体（推荐）",
+      "url": "fonts/../../../assets/SourceHanSerifCN-Regular-B_f-kQ2u.ttf",
+      "type": "truetype"
+    }
+  ]
 }

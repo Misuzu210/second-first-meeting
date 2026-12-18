@@ -3,5 +3,5 @@ Game_key:nkmDemo2nd;
 Title_img:bg_title.png;
 Enable_Appreciation:false;
 Enable_Continue:true;
-Enable_flowchart:false;
+Enable_flowchart:true;
 Default_Language:zh_CN;

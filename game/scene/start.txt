@@ -22,7 +22,8 @@ intro:这是一个很短的故事。|短到你大概会玩不止一次。 -when=
 intro:欢迎回来。|这个故事，你已经读过了。 -when=met==1&&trueEnd!=1;
 intro:你又来了。|这一次，没有什么需要你带过去的了。|……不过，谢谢你还记得这里。 -when=trueEnd==1;
 
-changeBg:bg_01_classroom_dusk.png -next;
+; 【演出】黄昏的教室从黑暗里慢慢浮现
+changeBg:bg_01_classroom_dusk.png -duration=2500 -next;
 :放学后的教室。黄昏把每一张课桌都染成了同一种颜色。;
 :窗外的蝉还在叫。叫得很用力，像是怕谁听不见。;
 :我不记得自己为什么还留在这里。;
@@ -46,7 +47,8 @@ changeBg:bg_01_classroom_dusk.png -next;
 :……不对。;
 :这间教室里，有人。;
 
-changeFigure:chara_nanami_normal.png -next;
+; 【演出】七海慢慢浮现（「刚才明明没有人的」）
+changeFigure:chara_nanami_normal.png -duration=1800 -next;
 :靠窗的位置坐着一个女生。她转过头来。;
 :刚才明明没有人的。;
 :或者说，刚才我明明「没有看见」。;
@@ -87,7 +89,7 @@ changeFigure:chara_nanami_normal.png -next;
 七海:上一次，你走得很快。门关上的声音，我听了很久。 -when=endB==1&&endA!=1;
 七海:你已经走过两边了呢。留下来的那边，和离开的那边。 -when=bothEnds==1;
 
-:窗外吹进来一阵风，把窗帘鼓成了一张帆。;
+:窗户没有关严。一阵风从窗缝里钻进来，把桌上的书页吹得哗啦啦地翻。;
 :七海伸手按住了被风翻起来的书页。;
 :那是一本很旧的文库本。书脊上的字已经磨得看不清了。;
 我:你在看什么书？;
@@ -103,7 +105,7 @@ changeFigure:chara_nanami_normal.png -next;
 :我看了一眼墙上的钟。五点四十一分。;
 :秒针在走。;
 :可是我盯着它看了很久，它都没有走到下一格。;
-:我好像在这里坐了很久了。 -when=met==1;
+:我好像在这里待了很久了。 -when=met==1;
 :久到连「很久」这个词，都开始变得陌生。 -when=met==1;
 七海:如果你知道这个黄昏一定会结束，你会留下来，还是先走？;
 

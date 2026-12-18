@@ -1,3 +1,14 @@
+/* =========================================================
+   选项按钮 ——《第二次的初次见面》风格
+   原版样式备份：同一文件夹的 style.original.scss
+   ========================================================= */
+
+@keyframes Choose_item_in {
+  0% { opacity: 0; transform: translateY(14px); }
+  100% { opacity: 1; transform: translateY(0px); }
+}
+
+/* 出现选项时，整个画面稍微暗一点 */
 .Choose_Main {
   position: absolute;
   left: 0px;
@@ -9,45 +20,61 @@
   justify-content: center;
   align-items: center;
   z-index: 13;
-  background: rgba(0, 0, 0, 0.05);
+  background: radial-gradient(ellipse at center, rgba(10, 10, 24, 0.35) 0%, rgba(10, 10, 24, 0.6) 100%);
+  font-family: "思源宋体", serif;
 }
 
 .Choose_item {
+  position: relative;
   font-family: inherit;
   cursor: pointer;
-  min-width: 1280px;
-  padding: 16.96px 67.84px;
-  margin: 16.96px 0px;
+  min-width: 1200px;
+  padding: 26px 80px;
+  margin: 18px 0px;
   text-align: center;
   border-radius: 4px;
-  border: 3px solid rgba(0, 0, 0, 0);
-  box-shadow: 0px 0px 25px rgba(0, 0, 0, 0.25);
-  background: rgba(255, 255, 255, 0.65);
-  transition: background-color 0.5s, border 0.5s, box-shadow 0.5s;
+  border: 1px solid rgba(236, 230, 244, 0.28);
+  background: linear-gradient(90deg, rgba(20, 24, 46, 0.55) 0%, rgba(40, 30, 64, 0.82) 50%, rgba(20, 24, 46, 0.55) 100%);
+  box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  animation: Choose_item_in 0.45s ease-out forwards;
+  transition: border-color 0.3s, background 0.3s, box-shadow 0.3s;
 }
 
+/* 选项依次出现 */
+.Choose_item:nth-child(2) { animation-delay: 0.08s; }
+.Choose_item:nth-child(3) { animation-delay: 0.16s; }
+.Choose_item:nth-child(4) { animation-delay: 0.24s; }
+
 .Choose_item:hover {
-  background: rgba(255, 255, 255, 0.9);
-  box-shadow: 0px 0px 25px rgba(0, 0, 0, 0.35);
-  border: 3px solid #8e354a;
+  border-color: #e9b07c;
+  background: linear-gradient(90deg, rgba(40, 30, 56, 0.65) 0%, rgba(74, 46, 72, 0.9) 50%, rgba(40, 30, 56, 0.65) 100%);
+  box-shadow: 0px 10px 36px rgba(0, 0, 0, 0.4), 0px 0px 24px rgba(233, 176, 124, 0.25);
 }
 
 .Choose_item:disabled,
 .Choose_item.Choose_item_disabled {
   cursor: not-allowed;
-  background: rgba(255, 255, 255, 0.5);
-  border: 3px solid rgba(0, 0, 0, 0);
-  box-shadow: 0px 0px 25px rgba(0, 0, 0, 0.25);
+  border-color: rgba(236, 230, 244, 0.12);
+  background: rgba(20, 24, 46, 0.45);
+  box-shadow: none;
 }
 
 .Choose_item_text {
   display: inline-block;
-  font-size: 67.84px;
-  color: #8e354a;
-  transition: color 0.5s, font-weight 0.5s;
+  font-size: 56px;
+  letter-spacing: 0.2em;
+  color: #ece6f4;
+  text-shadow: 0px 2px 6px rgba(0, 0, 0, 0.5);
+  transition: color 0.3s;
+}
+
+.Choose_item:hover .Choose_item_text {
+  color: #e9b07c;
 }
 
 .Choose_item:disabled .Choose_item_text,
 .Choose_item.Choose_item_disabled .Choose_item_text {
-  color: rgba(142, 53, 74, 0.5);
+  color: rgba(236, 230, 244, 0.35);
 }

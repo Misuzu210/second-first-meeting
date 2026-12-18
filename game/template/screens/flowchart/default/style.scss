@@ -1,6 +1,13 @@
+/* =========================================================
+   流程图（路线图）——《第二次的初次见面》风格
+     背景深蓝  #14182e    背景暗紫  #3a2450
+     主文字    #ece6f4    强调琥珀  #e9b07c
+   原版样式备份：同一文件夹的 style.original.scss
+   ========================================================= */
+
 @keyframes Flowchart_Elements_in {
-  0% { opacity: 0; }
-  100% { opacity: 1; }
+  0% { opacity: 0; transform: translateY(14px); }
+  100% { opacity: 1; transform: translateY(0px); }
 }
 
 .Flowchart_backdrop {
@@ -10,10 +17,12 @@
   width: 2560px;
   height: 1440px;
   z-index: 15;
-  padding-bottom: 144px; /* 底部 144px 预留给 MenuPanel 浮层 */
+  padding-bottom: 144px; /* 底部 144px 预留给下方菜单栏 */
   box-sizing: border-box;
-  background-image: linear-gradient(to top, #accbee 0%, #e7f0fd 100%);
-  backdrop-filter: blur(50px);
+  background-image:
+    radial-gradient(ellipse at 85% 10%, rgba(233, 176, 124, 0.10) 0%, rgba(233, 176, 124, 0) 45%),
+    linear-gradient(160deg, rgba(20, 24, 46, 0.96) 0%, rgba(58, 36, 80, 0.96) 100%);
+  backdrop-filter: blur(40px);
 }
 
 .Flowchart_main {
@@ -24,97 +33,109 @@
   cursor: default;
   display: flex;
   flex-direction: column;
+  color: #ece6f4;
 }
 
+/* ---------- 顶部标题「流程图」 ---------- */
 .flowchart_top {
-  height: 129.6px;
-  width: 100%;
+  height: 220px;
+  width: calc(100% - 320px);
+  margin: 0px 160px;
   display: flex;
-  align-items: center;
-  justify-content: center;
+  align-items: flex-end;
   position: relative;
-  animation: Flowchart_Elements_in 0.7s ease-out forwards;
+  border-bottom: 1px solid rgba(236, 230, 244, 0.14);
   flex-shrink: 0;
+  animation: Flowchart_Elements_in 0.6s ease-out forwards;
 }
 
 .flowchart_title {
-  font-family: "思源宋体", serif;
-  letter-spacing: 0.1em;
-  width: auto;
-  font-size: 128px;
-  min-width: 350px;
-  box-sizing: border-box;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  position: absolute;
-  left: 20px;
+  position: relative;
+  left: 0px;
   top: 0px;
-  z-index: 0;
-  opacity: 0.22;
-  transform: translateY(-10px);
+  padding-bottom: 24px;
+  display: flex;
+  align-items: baseline;
+  opacity: 1;
+  transform: none;
   pointer-events: none;
 }
 
 .flowchart_title_text {
-  font-weight: bold;
-  color: transparent;
-  background: linear-gradient(135deg, #2B5F75 0%, #7ba8bc 100%);
-  text-shadow: 2px 2px 15px rgba(255, 255, 255, 0.5);
-  -webkit-background-clip: text;
-  background-clip: text;
+  display: flex;
+  align-items: baseline;
+  font-family: "思源宋体", serif;
+  font-size: 88px;
+  font-weight: normal;
+  letter-spacing: 0.3em;
+  color: #ece6f4;
+  background: none;
+  text-shadow: none;
 }
 
+.flowchart_title_text::after {
+  content: "ROUTE";
+  margin-left: 24px;
+  font-size: 30px;
+  letter-spacing: 0.5em;
+  color: #e9b07c;
+  opacity: 0.85;
+}
+
+/* ---------- 主体：左侧分页 + 右侧路线图 ---------- */
 .flowchart_body {
   display: flex;
   gap: 64px;
-  height: 1166.4px;
+  height: 1076px;
   min-height: 0px;
-  padding: 12.8px 128px 25.6px 128px;
+  padding: 56px 160px 40px 160px;
   box-sizing: border-box;
-  animation: Flowchart_Elements_in 0.7s ease-out forwards;
+  animation: Flowchart_Elements_in 0.6s ease-out forwards;
 }
 
 .flowchart_sidebar {
-  width: 460.8px;
-  padding: 12.8px 0px;
+  width: 360px;
+  padding: 0px;
   flex-shrink: 0;
   overflow: auto;
 }
 
 .flowchart_tab {
-  font-family: "资源圆体", serif;
+  font-family: "思源宋体", serif;
   display: block;
   width: 100%;
-  border: 1px solid rgba(255, 255, 255, 0.55);
-  margin: 0px 0px 25.92px 0px;
-  padding: 22.46px 27.65px;
+  border: 1px solid rgba(236, 230, 244, 0.22);
+  margin: 0px 0px 20px 0px;
+  padding: 20px 28px;
   border-radius: 4px;
   text-align: left;
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0.78), rgba(239, 247, 250, 0.72));
+  background: transparent;
   cursor: pointer;
-  transition: background 0.25s, border-color 0.25s;
+  transition: border-color 0.25s, background 0.25s;
 }
 
 .flowchart_tab:hover {
-  border-color: rgba(43, 95, 117, 0.36);
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0.95), rgba(226, 240, 246, 0.85));
+  border-color: rgba(236, 230, 244, 0.6);
 }
 
 .flowchart_tab.active {
-  border-color: rgba(43, 95, 117, 0.36);
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0.95), rgba(226, 240, 246, 0.85));
+  border-color: #e9b07c;
+  background: rgba(233, 176, 124, 0.12);
 }
 
 .flowchart_tab_text {
-  font-size: 34.56px;
-  color: rgba(52, 80, 92, 0.78);
+  font-size: 38px;
+  letter-spacing: 0.15em;
+  color: rgba(236, 230, 244, 0.75);
   transition: color 0.25s;
 }
 
-.flowchart_tab:hover .flowchart_tab_text,
+.flowchart_tab:hover .flowchart_tab_text {
+  color: #ece6f4;
+}
+
 .flowchart_tab.active .flowchart_tab_text {
-  color: #2B5F75;
+  color: #e9b07c;
 }
 
 .flowchart_content {
@@ -127,10 +148,9 @@
   cursor: grab;
   padding: 25.6px;
   box-sizing: border-box;
-  border-radius: 4px;
-  background: linear-gradient(-45deg, rgba(255, 255, 255, 0.32), rgba(226, 240, 246, 0.2));
-  border: 1px solid rgba(255, 255, 255, 0.65);
-  box-shadow: inset 0px 0px 24px rgba(255, 255, 255, 0.38), 0px 10px 28px rgba(43, 95, 117, 0.06);
+  border-radius: 6px;
+  background: rgba(236, 230, 244, 0.03);
+  border: 1px solid rgba(236, 230, 244, 0.12);
 }
 
 .flowchart_content.flowchart_content_dragging {
@@ -147,8 +167,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 46.08px;
-  color: rgba(52, 80, 92, 0.72);
+  font-size: 44px;
+  letter-spacing: 0.15em;
+  color: rgba(236, 230, 244, 0.5);
 }
 
 .flowchart_canvas {
@@ -158,32 +179,34 @@
   overflow: visible;
 }
 
+/* ---------- 连线 ---------- */
 .flowchart_line_unlocked {
   fill: none;
-  stroke: #2B5F75;
-  stroke-width: 3px;
-  filter: drop-shadow(0px 0px 6px rgba(43, 95, 117, 0.28));
+  stroke: #e9b07c;
+  stroke-width: 2.5px;
+  filter: drop-shadow(0px 0px 6px rgba(233, 176, 124, 0.35));
   pointer-events: none;
 }
 
 .flowchart_line_locked {
   fill: none;
-  stroke: #a9b7c4;
-  stroke-width: 3px;
+  stroke: rgba(236, 230, 244, 0.25);
+  stroke-width: 2px;
   stroke-dasharray: 7px 8px;
   pointer-events: none;
 }
 
 .flowchart_arrow_unlocked {
-  fill: #2B5F75;
+  fill: #e9b07c;
 }
 
 .flowchart_arrow_locked {
-  fill: #a9b7c4;
+  fill: rgba(236, 230, 244, 0.25);
 }
 
+/* ---------- 节点 ---------- */
 .flowchart_node {
-  font-family: "资源圆体", serif;
+  font-family: "思源宋体", serif;
   outline: none;
 }
 
@@ -193,42 +216,42 @@
 
 .flowchart_node.flowchart_node_locked {
   cursor: default;
-  opacity: 0.62;
+  opacity: 0.55;
 }
 
 .flowchart_node_rect {
-  transition: stroke 0.2s, filter 0.2s;
+  transition: stroke 0.2s, fill 0.2s, filter 0.2s;
 }
 
 .flowchart_node_rect.flowchart_node_rect_unlocked {
-  fill: url(#flowchart-node-unlocked);
-  stroke: #2B5F75;
-  stroke-width: 2px;
-  filter: url(#flowchart-node-glow);
+  fill: rgba(40, 32, 64, 0.95);
+  stroke: #e9b07c;
+  stroke-width: 1.5px;
+  filter: none;
 }
 
 .flowchart_node_unlocked:hover .flowchart_node_rect_unlocked,
 .flowchart_node_unlocked:focus-visible .flowchart_node_rect_unlocked {
-  stroke: #1f4e63;
-  filter: drop-shadow(0px 0px 10px rgba(43, 95, 117, 0.42));
+  fill: rgba(74, 46, 72, 0.95);
+  filter: drop-shadow(0px 0px 10px rgba(233, 176, 124, 0.45));
 }
 
 .flowchart_node_rect.flowchart_node_rect_locked {
-  fill: url(#flowchart-node-locked);
-  stroke: rgba(154, 174, 194, 0.8);
+  fill: rgba(20, 24, 46, 0.6);
+  stroke: rgba(236, 230, 244, 0.25);
   stroke-width: 1.5px;
+  stroke-dasharray: 5px 5px;
 }
 
 .flowchart_node_label {
-  fill: #243f4b;
+  fill: #ece6f4;
   font-size: 22px;
-  font-weight: bold;
-  stroke: rgba(255, 255, 255, 0.85);
-  stroke-width: 3px;
-  paint-order: stroke fill;
+  font-weight: normal;
+  letter-spacing: 0.05em;
+  stroke: none;
   pointer-events: none;
 }
 
 .flowchart_node_locked .flowchart_node_label {
-  fill: rgba(97, 115, 133, 0.72);
+  fill: rgba(236, 230, 244, 0.45);
 }

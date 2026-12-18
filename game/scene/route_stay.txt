@@ -32,6 +32,8 @@ changeFigure:chara_nanami_smile.png -next;
 七海:看不见的。你看不见，我也只能看见一点点。;
 七海:像是隔着一层起雾的玻璃，有人在外面，一直在看。;
 我:……听起来有点吓人。;
+七海:会吗？我倒觉得很安心。;
+七海:有人在看，就说明这里还没有被忘记。;
 七海:对了，能帮我把窗户打开吗？;
 我:你就坐在窗边啊。;
 七海:……我打不开。;
@@ -39,8 +41,6 @@ changeFigure:chara_nanami_smile.png -next;
 :我站起来，拉开了窗户。风一下子灌了进来，窗帘鼓成了一张帆。;
 :她的头发，却一根也没有动。;
 :我盯着看了一会儿，又觉得是自己看错了。;
-七海:会吗？我倒觉得很安心。;
-七海:有人在看，就说明这里还没有被忘记。;
 
 ;---------- 无关紧要的闲聊 ----------
 :之后，我们聊了很多无关紧要的事。;
@@ -66,7 +66,7 @@ changeFigure:chara_nanami_smile.png -next;
 :害怕这个「明天」，不会来。;
 
 changeFigure:chara_nanami_normal.png -next;
-七海:……我啊，下学期就不在这里了。;
+七海:……我啊，马上就不在这里了。;
 :她说得很轻，像是在说明天的天气。;
 我:……要去哪里？;
 七海:很远的地方。;
@@ -85,10 +85,14 @@ changeFigure:chara_nanami_normal.png -next;
 七海:……虽然「真正的那一天」，你没有。;
 我:什么意思？;
 :她没有回答。;
+; 【演出】蝉声停下的瞬间，世界褪色
+setTransform:\{"saturation":0.2\} -target=bg-main -duration=2000 -next;
 :窗外的蝉声，忽然全部停了。;
 
 changeFigure:chara_nanami_aware.png -next;
 七海:喂。;
+; 【演出】画面轻微晃动：她开始对屏幕外说话
+setAnimation:shake -target=stage-main -next;
 七海:不是你。是你。;
 :她的视线越过我的肩膀。;
 :——落在正在读这行字的你身上。;
@@ -128,6 +132,8 @@ jumpLabel:a_end;
 
 label:a_end;
 changeFigure:chara_nanami_normal.png -next;
+; 【演出】蝉声回来，颜色也回来
+setTransform:\{"saturation":1\} -target=bg-main -duration=1500 -next;
 :蝉声又响了起来。;
 :我眨了眨眼。七海正看着我，像是刚刚走了一会儿神。;
 七海:……啊，抱歉。刚才说到哪里了？;
@@ -144,8 +150,9 @@ changeFigure:chara_nanami_normal.png -next;
 七海:那就……下次见吧。;
 :下课铃响了。;
 
-changeFigure:none -next;
-changeBg:bg_00_black.png -next;
+; 【演出】慢慢暗下去
+changeFigure:none -duration=1500 -next;
+changeBg:bg_00_black.png -duration=2500 -next;
 :铃声好像响了很久很久。;
 :久到我忘记了，她最后说的是「下次见」，还是别的什么。;
 :—— 普通结局 A「黄昏的延长线」——;

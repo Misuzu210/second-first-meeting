@@ -1,0 +1,111 @@
+{
+  "flowcharts": [
+    {
+      "id": "main",
+      "name": "七月十四日",
+      "type": "main",
+      "nodes": [
+        {
+          "id": "start",
+          "type": "root",
+          "position": {
+            "x": 250,
+            "y": 0
+          },
+          "data": {
+            "label": "序章「黄昏」",
+            "sceneName": "start.txt",
+            "isRoot": true
+          }
+        },
+        {
+          "id": "stay",
+          "type": "ending",
+          "position": {
+            "x": 0,
+            "y": 140
+          },
+          "data": {
+            "label": "结局A「黄昏的延长线」",
+            "sceneName": "route_stay.txt"
+          }
+        },
+        {
+          "id": "leave",
+          "type": "ending",
+          "position": {
+            "x": 250,
+            "y": 140
+          },
+          "data": {
+            "label": "结局B「先走的人」",
+            "sceneName": "route_leave.txt"
+          }
+        },
+        {
+          "id": "true",
+          "type": "branch",
+          "position": {
+            "x": 500,
+            "y": 140
+          },
+          "data": {
+            "label": "「这不是第一次了」",
+            "sceneName": "route_true.txt"
+          }
+        },
+        {
+          "id": "loop",
+          "type": "ending",
+          "position": {
+            "x": 400,
+            "y": 280
+          },
+          "data": {
+            "label": "结局「明天还没有来」",
+            "sceneName": "end_loop.txt"
+          }
+        },
+        {
+          "id": "trueend",
+          "type": "ending",
+          "position": {
+            "x": 600,
+            "y": 280
+          },
+          "data": {
+            "label": "真结局「第二次的初次见面」",
+            "sceneName": "true_end.txt"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "e-start-stay",
+          "source": "start",
+          "target": "stay"
+        },
+        {
+          "id": "e-start-leave",
+          "source": "start",
+          "target": "leave"
+        },
+        {
+          "id": "e-start-true",
+          "source": "start",
+          "target": "true"
+        },
+        {
+          "id": "e-true-loop",
+          "source": "true",
+          "target": "loop"
+        },
+        {
+          "id": "e-true-trueend",
+          "source": "true",
+          "target": "trueend"
+        }
+      ]
+    }
+  ]
+}

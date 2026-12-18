@@ -1,3 +1,8 @@
+/* =========================================================
+   回想（对话记录）——《第二次的初次见面》风格
+   原版样式备份：同一文件夹的 style.original.scss
+   ========================================================= */
+
 .Backlog_main {
   font-family: "思源宋体", serif;
   position: absolute;
@@ -6,7 +11,8 @@
   width: 2560px;
   height: 1440px;
   z-index: 10;
-  background: rgba(0, 0, 0, 0.7);
+  background-image: linear-gradient(160deg, rgba(20, 24, 46, 0.95) 0%, rgba(58, 36, 80, 0.95) 100%);
+  backdrop-filter: blur(30px);
   padding: 51.2px 0px;
   box-sizing: border-box;
   animation: backlog_soft_in 0.7s ease-out forwards;
@@ -43,16 +49,24 @@
 .Backlog_title {
   height: 100%;
   line-height: 100%;
-  font-size: 92.16px;
-  font-weight: bold;
-  color: transparent;
-  background: linear-gradient(150deg, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 1) 35%, rgba(165, 212, 228, 1) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
+  font-size: 80px;
+  font-weight: normal;
+  letter-spacing: 0.3em;
+  color: #ece6f4;
+}
+
+/* 标题旁边的小号英文 */
+.Backlog_title::after {
+  content: "LOG";
+  margin-left: 20px;
+  font-size: 30px;
+  letter-spacing: 0.5em;
+  color: #e9b07c;
+  opacity: 0.85;
 }
 
 .Backlog_content {
-  font-family: "资源圆体", "WebgalUI", serif;
+  font-family: "思源宋体", serif;
   position: absolute;
   left: 0px;
   top: 185px;
@@ -96,27 +110,26 @@
   cursor: pointer;
   padding: 0.42px 31.68px 0px 31.68px;
   margin: 0px 0px 0px 21.12px;
-  background: rgba(255, 255, 255, 0.075);
-  border-radius: 7px;
-  border: 0px solid transparent;
+  background: transparent;
+  border-radius: 4px;
+  border: 1px solid rgba(236, 230, 244, 0.22);
   display: flex;
-  color: #ffffff;
+  color: rgba(236, 230, 244, 0.75);
 }
 
 .Backlog_item_action:hover {
-  background: rgba(255, 255, 255, 0.25);
+  border-color: #e9b07c;
+  color: #e9b07c;
 }
 
 .Backlog_item_action.active {
-  background: rgba(255, 255, 255, 0.25);
+  border-color: #e9b07c;
+  color: #e9b07c;
 }
 
 .Backlog_item_name {
-  font-weight: bold;
-  color: transparent;
-  background: linear-gradient(150deg, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 1) 35%, rgba(165, 212, 228, 1) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
+  font-weight: normal;
+  color: #e9b07c;
   margin: 0px 0px 0px auto;
   overflow-wrap: break-word;
   box-sizing: border-box;
@@ -129,8 +142,9 @@
 }
 
 .Backlog_item_text {
-  color: #ffffff;
-  font-size: 48.58px;
+  color: #ece6f4;
+  font-size: 46px;
+  line-height: 1.6;
   width: 82.5%;
   box-sizing: border-box;
   padding: 9.72px 0px 0px 48.58px;
