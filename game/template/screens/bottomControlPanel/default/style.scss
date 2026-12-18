@@ -12,6 +12,13 @@
   padding: 3.07px 35.84px;
   font-size: 20.48px;
   box-sizing: border-box;
+  opacity: 1;
+  transition: opacity 0.6s ease, visibility 0.6s;
+}
+
+/* 解锁时（鼠标静止约 2 秒）菜单栏淡出，一动鼠标就淡入 */
+.BottomControlPanel_main[style*="hidden"] {
+  opacity: 0;
 }
 
 .BottomControlPanel_fastSlWrapper {

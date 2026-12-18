@@ -176,16 +176,27 @@ const BOTTOM_CONTROL_PANEL_DEFAULT_CSS = `
   }
 }
 `.trim();
+let autoHideApplied = false;
 export function BottomControlPanelScreen(props) {
     const sdk = getUiSdk();
     const { rootProps } = sdk.useScreenParts('bottomControlPanel', BOTTOM_CONTROL_PANEL_PARTS, BOTTOM_CONTROL_PANEL_DEFAULT_CSS);
+    // 用鼠标玩时，默认解锁（菜单栏自动隐藏）。每次打开页面只做一次，玩家点小锁仍可固定。
+    // 只用 CSS 媒体查询判断“是不是鼠标设备”，不读取任何其他信息。
+    sdk.react.useEffect(() => {
+        if (autoHideApplied)
+            return;
+        autoHideApplied = true;
+        const hasMouse = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+        if (hasMouse && props.isControlsLocked)
+            props.onToggleControlsLock();
+    }, []);
     if (!props.visible)
         return null;
     const iconSize = 42;
     const strokeWidth = 2.5;
     const renderBtn = (key, icon, label, onClick, active = false) => (_jsxs("button", { type: "button", className: `BottomControlPanel_button${active ? ' active' : ''}`, onClick: onClick, onMouseEnter: props.playSe.enter, children: [_jsx("span", { className: "BottomControlPanel_button_icon", children: icon }), label !== '' && _jsx("span", { className: "BottomControlPanel_button_text", children: label })] }, key));
     const previewNode = props.quickSavePreview ? (_jsxs("div", { className: "BottomControlPanel_fastSlCard", children: [props.quickSavePreview.previewImage !== '' && (_jsx("img", { className: "BottomControlPanel_fastSlThumb", src: props.quickSavePreview.previewImage, alt: "quick-save-preview" })), _jsxs("div", { className: "BottomControlPanel_fastSlMeta", children: [_jsx("div", { className: "BottomControlPanel_fastSlSpeaker", children: sdk.renderRichText(props.quickSavePreview.nowStageState.showName, { replaceSpaceWithNbsp: false }) }), _jsx("div", { className: "BottomControlPanel_fastSlLine", children: sdk.renderRichText(props.quickSavePreview.nowStageState.showText, { replaceSpaceWithNbsp: false }) })] })] })) : (_jsx("div", { className: "BottomControlPanel_fastSlEmpty", children: props.t('gaming.noSaving') }));
-    return (_jsx("div", { ...rootProps, children: _jsxs("div", { className: "BottomControlPanel_main", style: { visibility: props.controlsVisible ? 'visible' : 'hidden' }, children: [renderBtn('toggle-textbox', props.isTextBoxVisible ? (_jsx(PreviewCloseOne, { theme: "outline", size: iconSize, fill: "#f5f5f7", strokeWidth: strokeWidth })) : (_jsx(PreviewOpen, { theme: "outline", size: iconSize, fill: "#f5f5f7", strokeWidth: strokeWidth })), props.t(props.isTextBoxVisible ? 'gaming.buttons.hide' : 'gaming.buttons.show'), () => {
+    return (_jsx("div", { ...rootProps, children: _jsxs("div", { className: "BottomControlPanel_main", style: { visibility: (props.controlsVisible || props.isControlsLocked) ? 'visible' : 'hidden' }, children: [renderBtn('toggle-textbox', props.isTextBoxVisible ? (_jsx(PreviewCloseOne, { theme: "outline", size: iconSize, fill: "#f5f5f7", strokeWidth: strokeWidth })) : (_jsx(PreviewOpen, { theme: "outline", size: iconSize, fill: "#f5f5f7", strokeWidth: strokeWidth })), props.t(props.isTextBoxVisible ? 'gaming.buttons.hide' : 'gaming.buttons.show'), () => {
                     props.playSe.click();
                     props.onToggleTextBox();
                 }), renderBtn('backlog', _jsx(AlignTextLeftOne, { theme: "outline", size: iconSize, fill: "#f5f5f7", strokeWidth: strokeWidth }), props.t('gaming.buttons.backlog'), () => {
