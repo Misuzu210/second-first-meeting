@@ -17,6 +17,9 @@
 :但是我已经走到了门口。;
 
 ; 【演出】走出门的一瞬间，硬切到夜晚
+; 【声音】蝉声和音乐一起消失，只剩寂静
+playEffect:none -id=higurashi -next;
+bgm:none -enter=300 -next;
 changeFigure:none -duration=200 -next;
 changeBg:bg_02_corridor_night.png -duration=250 -next;
 :走廊里已经是夜晚了。明明教室里还是黄昏。;
@@ -44,11 +47,15 @@ changeFigure:chara_hinata_normal.png -next;
 :可是走廊窗外的天，已经完全黑了。;
 
 changeBg:bg_06_rooftop_night.png -next;
+; 【声音】天台的风
+playEffect:se_wind_loop.m4a -id=wind -volume=45 -next;
 :日向没有直接回家，而是把我拉上了新校舍的天台。;
 :风很大。远处的城市亮着一片一片的灯。;
 :他在楼梯口的自动贩卖机买了两罐咖啡，丢给我一罐。罐子是热的。;
 :七月的晚上，喝热咖啡。;
 日向:贩卖机里只剩热的了，不知道谁忘了换季。将就一下。;
+; 天台上的谈话：日向换成担心的表情
+changeFigure:chara_hinata_worried.png -next;
 日向:……我说，你最近是不是没睡好？;
 我:还好。;
 日向:骗人。上周的模拟考，你数学交了白卷。;
@@ -73,6 +80,7 @@ setTempAnimation:[\{"duration":0\},\{"brightness":2.6,"contrast":0.3,"duration":
 :风把他的声音吹得断断续续。;
 日向:七海啊。;
 ; 【演出】心跳
+playEffect:se_heartbeat.m4a -volume=90 -next;
 setAnimation:shake -target=stage-main -next;
 :心脏重重地跳了一下。;
 我:……你认识七海？;
@@ -80,6 +88,8 @@ setAnimation:shake -target=stage-main -next;
 日向:你们俩不是挺要好的吗。每天放学都在教室里磨蹭，我叫你去打球你都不来。;
 日向:……她已经不在了啊。;
 ; 【演出】「不在了」：世界褪色
+; 【声音】哀伤的钢琴
+bgm:bgm_gymnopedie3.m4a -volume=45 -enter=3000 -next;
 setTransform:\{"saturation":0.3\} -target=bg-main -duration=2500 -next;
 :风停了一下。;
 :不在了。;
@@ -122,6 +132,9 @@ changeFigure:none -next;
 :……奇怪。这些事，我好像早就知道了。 -when=endB==1;
 :像是有谁，已经替我读过一遍。 -when=endB==1;
 
+; 【声音】风和音乐慢慢消失
+playEffect:none -id=wind -next;
+bgm:none -enter=2500 -next;
 changeFigure:none -duration=1500 -next;
 changeBg:bg_00_black.png -duration=2500 -next;
 :—— 普通结局 B「先走的人」——;

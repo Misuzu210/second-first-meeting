@@ -17,6 +17,9 @@
 ; 新开一局：标记为「新的一次」。读档不会经过这一行，所以读档回来时 fresh 保持原样。
 setVar:fresh=1 -global;
 
+; 【声音】进入游戏时，先让标题曲安静下来
+bgm:none -enter=1500 -next;
+
 changeBg:bg_00_black.png -next;
 intro:这是一个很短的故事。|短到你大概会玩不止一次。 -when=met!=1;
 intro:欢迎回来。|这个故事，你已经读过了。 -when=met==1&&trueEnd!=1;
@@ -24,6 +27,8 @@ intro:你又来了。|这一次，没有什么需要你带过去的了。|……
 
 ; 【演出】黄昏的教室从黑暗里慢慢浮现
 changeBg:bg_01_classroom_dusk.png -duration=2500 -next;
+; 【声音】暮蝉（ヒグラシ）的叫声，一直循环
+playEffect:se_higurashi_loop.m4a -id=higurashi -volume=55 -next;
 :放学后的教室。黄昏把每一张课桌都染成了同一种颜色。;
 :窗外的蝉还在叫。叫得很用力，像是怕谁听不见。;
 :我不记得自己为什么还留在这里。;
@@ -49,6 +54,8 @@ changeBg:bg_01_classroom_dusk.png -duration=2500 -next;
 
 ; 【演出】七海慢慢浮现（「刚才明明没有人的」）
 changeFigure:chara_nanami_normal.png -duration=1800 -next;
+; 【声音】七海出现时，钢琴轻轻淡入
+bgm:bgm_gymnopedie1.m4a -volume=45 -enter=4000 -next;
 :靠窗的位置坐着一个女生。她转过头来。;
 :刚才明明没有人的。;
 :或者说，刚才我明明「没有看见」。;

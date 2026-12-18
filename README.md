@@ -49,13 +49,26 @@
 
 ## 当前状态
 
-这是一个 **Demo 版本**：剧情完整，但图片仍是**占位素材**（纯色背景和剪影立绘），暂无音乐。正式素材制作中。
+这是一个 **Demo 版本**：剧情完整，标题画面、序章背景和七海的立绘已经换成正式素材，其余图片仍是**占位素材**，正在陆续替换。
 
 ## 制作
 
 - 剧本 / 制作：Misuzu210
 - 引擎：[WebGAL](https://github.com/OpenWebGAL/WebGAL) 4.7.0（MPL-2.0 许可证）
 - 字体：思源宋体（Source Han Serif，SIL Open Font License），随 WebGAL 引擎附带
+
+### 音乐
+- "Gymnopedie No. 1"、"Gymnopedie No. 3"（作曲：Erik Satie）、"Promises to Keep"
+  Kevin MacLeod (incompetech.com)
+  Licensed under Creative Commons: By Attribution 4.0 License
+  http://creativecommons.org/licenses/by/4.0/
+  *（为减小体积，已转换为 AAC 格式）*
+
+### 音效
+- 暮蝉（ヒグラシ）的叫声："Tanna japonensis v01.ogg" by Σ64, Wikimedia Commons, [CC BY 4.0](http://creativecommons.org/licenses/by/4.0/)
+  https://commons.wikimedia.org/wiki/File:Tanna_japonensis_v01.ogg
+  *（已剪去首尾、做成循环片段，并转换为 AAC 格式）*
+- 下课铃、心跳声、风声：本作原创合成
 
 ---
 

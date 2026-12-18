@@ -86,6 +86,9 @@ changeFigure:chara_nanami_normal.png -next;
 我:什么意思？;
 :她没有回答。;
 ; 【演出】蝉声停下的瞬间，世界褪色
+; 【声音】蝉声和音乐一起停下
+playEffect:none -id=higurashi -next;
+bgm:none -enter=1500 -next;
 setTransform:\{"saturation":0.2\} -target=bg-main -duration=2000 -next;
 :窗外的蝉声，忽然全部停了。;
 
@@ -133,6 +136,9 @@ jumpLabel:a_end;
 label:a_end;
 changeFigure:chara_nanami_normal.png -next;
 ; 【演出】蝉声回来，颜色也回来
+; 【声音】蝉声和音乐回来
+playEffect:se_higurashi_loop.m4a -id=higurashi -volume=55 -next;
+bgm:bgm_gymnopedie1.m4a -volume=45 -enter=3000 -next;
 setTransform:\{"saturation":1\} -target=bg-main -duration=1500 -next;
 :蝉声又响了起来。;
 :我眨了眨眼。七海正看着我，像是刚刚走了一会儿神。;
@@ -148,6 +154,10 @@ setTransform:\{"saturation":1\} -target=bg-main -duration=1500 -next;
 七海:啊……要响了。;
 七海:你还是会点下一句的。大家都会。;
 七海:那就……下次见吧。;
+; 【声音】下课铃。蝉声停下，音乐慢慢消失
+playEffect:none -id=higurashi -next;
+playEffect:se_school_chime.m4a -volume=80 -next;
+bgm:none -enter=3000 -next;
 :下课铃响了。;
 
 ; 【演出】慢慢暗下去

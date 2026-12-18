@@ -5,3 +5,4 @@ Enable_Appreciation:false;
 Enable_Continue:true;
 Enable_flowchart:true;
 Default_Language:zh_CN;
+Title_bgm:bgm_gymnopedie1.m4a;

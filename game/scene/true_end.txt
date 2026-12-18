@@ -4,6 +4,8 @@
 ; 看完后：标题画面换成 bg_title_after.png，序章开头的话也会改变。
 ;=========================================================
 
+; 【声音】说出「明天见」的瞬间，音乐响起，一直持续到最后
+bgm:bgm_promises_to_keep.m4a -volume=50 -enter=4000 -next;
 :「明天见。」;
 :……;
 :我抬起头。;
@@ -136,10 +138,15 @@ changeFigure:chara_nanami_smile.png -next;
 :这是我们的，第一个早上。;
 
 ; 【演出】最后慢慢暗下去
+bgm:none -enter=5000 -next;
 changeFigure:none -duration=2000 -next;
 changeBg:bg_00_black.png -duration=4000 -next;
 :—— 真结局「第二次的初次见面」——;
 :谢谢你，替他们把那句话带了过来。;
+
+;---------- 制作信息（CC BY 4.0 素材的署名） ----------
+intro:—— 制作信息 ——| |音乐|Kevin MacLeod (incompetech.com)|Gymnopedie No. 1 ／ Gymnopedie No. 3（作曲 Erik Satie）／ Promises to Keep|Licensed under Creative Commons By Attribution 4.0 -hold;
+intro:音效|暮蝉的叫声 —— Σ64，Wikimedia Commons，CC BY 4.0（已剪辑为循环片段）|下课铃、心跳声、风声 —— 原创合成| |引擎 —— WebGAL -hold;
 
 ;---------- 通关记录 ＋ 标题画面改变 ----------
 setVar:trueEnd=1 -global;
