@@ -8,11 +8,15 @@
 setTransform:\{"saturation":0.15\} -target=bg-main -duration=2000 -next;
 七海:……不是这句呢。;
 七海:没关系。我会在黄昏里等你。;
-七海:也许在那边，你漏听了什么。;
+; 还没有在 A 线答应七海：只含蓄地指向「那个黄昏」
+七海:那天我想说的话，你大概还没有听到吧。 -when=heardWord!=1;
+; 已经听过那句话，却选了别的：提醒玩家「你已经知道了」
+七海:……你明明已经知道的。那天，我拜托你记住的那一句。 -when=heardWord==1;
 changeFigure:none -duration=1500 -next;
 changeBg:bg_00_black.png -duration=2500 -next;
 :—— 结局「明天还没有来」——;
-:【提示】在「留下来」的那个黄昏里，七海有一句话想拜托你。;
+:【提示】有些话，只有留在那个黄昏里的人才听得到。 -when=heardWord!=1;
+:【提示】把你听到的那句话，带到这里来。 -when=heardWord==1;
 setVar:fresh=0 -global;
 end;
 
