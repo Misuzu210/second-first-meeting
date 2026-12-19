@@ -12,7 +12,7 @@ changeFigure:chara_nanami_aware.png -next;
 ; 【声音】蝉声消失，换成哀伤的钢琴
 playEffect:none -id=higurashi -next;
 bgm:bgm_gymnopedie3.m4a -volume=40 -enter=3000 -next;
-changeBg:bg_04_void_white.png -duration=3000 -next;
+changeBg:bg_04_void_white.jpg -duration=3000 -next;
 :教室消失了。黄昏也消失了。;
 :只剩下一片白色，和站在白色里的她。;
 七海:你看完了一个结局，回到了标题，又按了一次「开始游戏」。;
@@ -77,7 +77,7 @@ changeFigure:chara_nanami_aware.png -next;
 ; 【声音】一年后的旧教室：只有寂静
 bgm:none -enter=2500 -next;
 changeFigure:none -duration=1200 -next;
-changeBg:bg_05_classroom_night.png -duration=2500 -next;
+changeBg:bg_05_classroom_night.jpg -duration=2500 -next;
 :——旧校舍。二年三班。;
 :窗外已经完全黑了。;
 :我坐在靠窗的位置上。那是她的座位。;

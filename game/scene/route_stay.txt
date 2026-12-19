@@ -97,6 +97,10 @@ changeFigure:chara_nanami_aware.png -next;
 ; 【演出】画面轻微晃动：她开始对屏幕外说话
 setAnimation:shake -target=stage-main -next;
 七海:不是你。是你。;
+; 【演出】CG「她看见了你」
+changeFigure:none -duration=300 -next;
+changeBg:cg_02_she_sees_you.jpg -duration=1200 -next;
+setTransform:\{"saturation":0.2\} -target=bg-main -duration=0 -next;
 :她的视线越过我的肩膀。;
 :——落在正在读这行字的你身上。;
 七海:你一直在看吧。从「这是一个很短的故事」那一句开始。;
@@ -134,6 +138,8 @@ label:a_no;
 jumpLabel:a_end;
 
 label:a_end;
+; 【演出】从 CG 回到教室
+changeBg:bg_01_classroom_dusk.jpg -duration=1500 -next;
 changeFigure:chara_nanami_normal.png -next;
 ; 【演出】蝉声回来，颜色也回来
 ; 【声音】蝉声和音乐回来

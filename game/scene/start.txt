@@ -26,7 +26,7 @@ intro:欢迎回来。|这个故事，你已经读过了。 -when=met==1&&trueEnd
 intro:你又来了。|这一次，没有什么需要你带过去的了。|……不过，谢谢你还记得这里。 -when=trueEnd==1;
 
 ; 【演出】黄昏的教室从黑暗里慢慢浮现
-changeBg:bg_01_classroom_dusk.png -duration=2500 -next;
+changeBg:bg_01_classroom_dusk.jpg -duration=2500 -next;
 ; 【声音】暮蝉（ヒグラシ）的叫声，一直循环
 playEffect:se_higurashi_loop.m4a -id=higurashi -volume=55 -next;
 :放学后的教室。黄昏把每一张课桌都染成了同一种颜色。;
@@ -52,13 +52,16 @@ playEffect:se_higurashi_loop.m4a -id=higurashi -volume=55 -next;
 :……不对。;
 :这间教室里，有人。;
 
-; 【演出】七海慢慢浮现（「刚才明明没有人的」）
-changeFigure:chara_nanami_normal.png -duration=1800 -next;
+; 【演出】七海慢慢浮现（「刚才明明没有人的」）：CG「初次见面」
+changeBg:cg_01_first_meeting.jpg -duration=1800 -next;
 ; 【声音】七海出现时，钢琴轻轻淡入
 bgm:bgm_gymnopedie1.m4a -volume=45 -enter=4000 -next;
 :靠窗的位置坐着一个女生。她转过头来。;
 :刚才明明没有人的。;
 :或者说，刚才我明明「没有看见」。;
+; 【演出】从 CG 回到教室，七海换成立绘
+changeBg:bg_01_classroom_dusk.jpg -duration=800 -next;
+changeFigure:chara_nanami_normal.png -duration=800 -next;
 :夕阳从她身后照进来，把每一张课桌的影子都拉得很长。;
 :只有她的座位底下，什么也没有。;
 :——是光线的关系吧。我这么告诉自己。;
