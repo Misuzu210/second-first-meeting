@@ -19,5 +19,6 @@ changeBg:bg_00_black.png -duration=2500 -next;
 :【提示】有些话，只有留在那个黄昏里的人才听得到。 -when=heardWord!=1;
 :【提示】把你听到的那句话，带到这里来。 -when=heardWord==1;
 setVar:fresh=0 -global;
+setVar:lastEnd=3 -global;
 end;
 

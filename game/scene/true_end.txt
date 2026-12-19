@@ -11,7 +11,7 @@ bgm:bgm_promises_to_keep.m4a -volume=50 -enter=4000 -next;
 :我抬起头。;
 :有人说话了。;
 :不是我，也不是七海。;
-:是一个我看不见的人，用一个我非常熟悉的声音，说了一句我非常熟悉的话。;
+:是一个我看不见的人。声音很陌生，说的却是一句我再熟悉不过的话。;
 :明天见。;
 :那天她想说，却没能说出口的话。;
 :那天我说了「明天再说」，却没有给她一个明天。;
@@ -22,23 +22,25 @@ changeFigure:chara_nanami_smile.png -next;
 setTempAnimation:[\{"duration":0\},\{"brightness":2.6,"contrast":0.3,"duration":180\},\{"brightness":1,"contrast":1,"duration":1400\}] -target=bg-main -next;
 setTempAnimation:[\{"duration":0\},\{"brightness":2.6,"contrast":0.3,"duration":180\},\{"brightness":1,"contrast":1,"duration":1400\}] -target=fig-center -next -parallel;
 :窗外，有什么东西亮了一下。;
-; 【演出】天亮了：慢慢亮起来
+; 【演出】记忆里的黄昏终于过去，天亮了（这是他记忆里的教室；现实中仍是夜晚）
 changeFigure:none -duration=1200 -next;
 changeBg:bg_03_rooftop_sky.jpg -duration=3500 -next;
 :是天。;
-:天亮了。;
-:——我第一次知道，这间教室在早上是什么样子。;
-:我只记得它黄昏的样子。记了一整年。;
+:那个停了一整年的黄昏，终于落了下去。;
+:然后，天亮了。;
 changeFigure:chara_nanami_smile.png -next;
-七海:那么……;
-七海:这次真的要说再见了。;
+七海:那么……这次真的要说再见了。;
 七海:不是对他。是对你。;
 七海:在这个故事里，我只能活在你读它的时候。;
-七海:所以，谢谢你读了这么多遍。;
 七海:谢谢你，一次又一次地来见我。;
 
-changeFigure:none -next;
-changeBg:bg_00_black.png -next;
+; 【演出】回到现实：夜晚的旧教室
+changeFigure:none -duration=1200 -next;
+changeBg:bg_05_classroom_night.jpg -duration=2500 -next;
+:回过神来，我还坐在夜晚的旧教室里。;
+:走廊里传来脚步声。是校工大叔，来敲门了。;
+:这一次，我没有等他开口，自己站了起来。;
+changeBg:bg_00_black.png -duration=1500 -next;
 :那天晚上，我回到家，写了一封信。;
 :寄给一个要坐一整天电车才能到的地方。;
 :信的第一行，只写了三个字。;
@@ -50,7 +52,7 @@ changeBg:bg_07_school_gate_spring.jpg -duration=2500 -next;
 pixiInit;
 pixiPerform:cherryBlossoms;
 :——第二年，三月。;
-:毕业典礼结束之后，校门口的樱花开得乱七八糟。;
+:毕业典礼结束之后，校门口那几棵早开的樱花，开得乱七八糟。;
 changeFigure:chara_hinata_graduation.png -next;
 :日向抱着一大束花，从人群里挤了过来。;
 日向:喂，你怎么回事。典礼一结束就跑到校门口站着。;
@@ -64,8 +66,8 @@ changeFigure:none -next;
 :他头也不回地走进了人群。;
 :我在原地站了一会儿。;
 :那封信寄出去之后，我们写了很多封信。;
-:写期末考试，写炸面包，写数学老师终于学会了念「因此」。;
-:写她那边的海，写我这边的樱花。;
+:写期末考试，写炸面包，写数学老师终于画出了一个像样的圆。;
+:写她那边的海，写我这边校门口的樱花树，什么时候才肯开。;
 :每一封信的最后一行，都是同一句话。;
 :然后，我看见了她。;
 changeFigure:chara_nanami_spring.png -next;
@@ -85,19 +87,18 @@ changeFigure:chara_nanami_spring.png -next;
 我:那有点可惜。;
 七海:嗯？;
 我:我还挺喜欢写信的。;
-:她愣了一下，然后笑了。笑得和满树的樱花一样，乱七八糟的。;
+:她愣了一下，然后笑了。笑得一塌糊涂，和满树的樱花一样。;
 :风吹过来，樱花落了她一肩膀。;
 :她伸手拍掉花瓣，然后像是想起了什么，从包里拿出一样东西。;
 ; 【演出】CG「第二次的初次见面」
 changeFigure:none -duration=300 -next;
 changeBg:cg_03_second_first_meeting.jpg -duration=1200 -next;
 :是一本很旧的文库本。书脊上的字已经磨得看不清了。;
-七海:这个，还给你。;
+七海:这个，给你。;
 七海:那天放在抽屉里，忘了拿走。后来被班主任寄了过来。;
 我:……那是你的书吧。;
 七海:是我的。可是我想让你读完它。;
-七海:主角每天都过着同一天。每一天，他都会遇见同一个人。;
-七海:最后一页，他终于说了一句不一样的话。;
+七海:最后一页，那个每天过着同一天的主角，终于说了一句不一样的话。;
 我:什么话？;
 七海:自己读啊。;
 changeBg:bg_07_school_gate_spring.jpg -duration=1000 -next;
@@ -155,6 +156,7 @@ intro:音效|暮蝉的叫声 —— Σ64，Wikimedia Commons，CC BY 4.0（已�
 
 ;---------- 通关记录 ＋ 标题画面改变 ----------
 setVar:trueEnd=1 -global;
+setVar:lastEnd=3 -global;
 ; 把标题画面换成通关后的版本（全局保存，以后每次打开都是新标题）
 setVar:Title_img=bg_title_after.png -global;
 setVar:fresh=0 -global;
