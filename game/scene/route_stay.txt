@@ -13,42 +13,50 @@
 七海:刚才那个黄昏，你是不是也陪我待到了最后？ -when=fresh==0&&lastEnd==1;
 
 :我拉开她前面那张椅子，坐了下来。;
-:椅子腿在地板上刮出一声很长的「吱——」。在这么安静的教室里，那声音大得有点不好意思。;
+:椅子腿在地板上刮出一声很长的「吱——」，响得让人有点不好意思。;
 七海:……谢谢。;
 七海:很多人会直接走掉。因为他们知道，黄昏结束之后，就什么都没有了。;
 我:很多人？;
 七海:嗯。很多很多个「你」。;
-:我不太明白她的意思。但她好像也没打算解释。;
+:我不太明白她的意思。她好像也没打算解释。;
 :不知道为什么，我觉得自己应该好好记住这个黄昏。 -when=endB==1;
-:像是在很远很远的地方，我已经失去过它一次。 -when=endB==1;
+:很远很远的地方，我已经失去过它一次。 -when=endB==1;
 :窗外的颜色一点也没有变。;
-:太阳好像被谁按住了，停在快要落下去的位置。;
-七海:你知道吗？这里的时间，只有在有人「往下读」的时候才会前进。;
+:太阳停在快要落下去的位置，被谁按住了似的。;
+七海:你知道吗？这里的时间，只有在有人往下读的时候才会前进。;
 七海:就像那本书。只要不翻到下一页，这个黄昏就永远不会结束。;
 我:……什么意思？;
 七海:没什么。;
-changeFigure:chara_nanami_smile.png -next;
-:她笑了一下，把下巴搁在交叠的手臂上。;
-:然后，她看了一眼我的身后。;
+changeFigure:chara_nanami_smile.png -transform=\{"colorRed":255,"colorGreen":226,"colorBlue":205,"brightness":0.97\} -next;
+:她笑了一下。;
+:然后，看了一眼我的身后。;
 七海:……有人在看哦。;
 :我回头。;
 :身后只有空荡荡的课桌，和一块擦得不太干净的黑板。;
-七海:看不见的。你看不见，我也只能看见一点点。;
+七海:你看不见的。我也只能看见一点点。;
 七海:像是隔着一层起雾的玻璃，有人在外面，一直在看。;
 我:……听起来有点吓人。;
 七海:会吗？我倒觉得很安心。;
 七海:有人在看，就说明这里还没有被忘记。;
+changeFigure:chara_nanami_normal.png -transform=\{"colorRed":255,"colorGreen":226,"colorBlue":205,"brightness":0.97\} -next;
 七海:对了，能帮我把窗户打开吗？;
 我:你就坐在窗边啊。;
 七海:……我打不开。;
 :她说得很平静，好像那是一件理所当然的事。;
-:我站起来，拉开了窗户。风一下子灌了进来，窗帘鼓成了一张帆。;
+; 【演出】打开窗户：窗帘鼓起来（换成「风起」版的教室）
+; 【声音】推窗，然后是风
+playEffect:se_window_open.m4a -volume=70 -next;
+:我站起来，拉开了窗户。;
+changeBg:bg_09_classroom_dusk_wind.jpg -duration=900 -next;
+playEffect:se_wind_loop.m4a -id=wind -volume=22 -next;
+:风一下子灌了进来，窗帘鼓成了一张帆。;
 :她的头发，却一根也没有动。;
-:我盯着看了一会儿，又觉得是自己看错了。;
+:我盯着看了一会儿，觉得是自己看错了。;
 
 ;---------- 无关紧要的闲聊 ----------
+changeFigure:chara_nanami_smile.png -transform=\{"colorRed":255,"colorGreen":226,"colorBlue":205,"brightness":0.97\} -next;
 :之后，我们聊了很多无关紧要的事。;
-:期末考试的范围。食堂新出的炸面包。;
+:期末考试的分数。贩卖部新出的炸面包。;
 :数学老师在黑板上画的圆，永远像一个土豆。;
 :日向上周在体育课上摔了一跤，非说是操场的错。;
 :每一件都很普通。普通得让人想一直这样聊下去。;
@@ -60,7 +68,7 @@ changeFigure:chara_nanami_smile.png -next;
 七海:我也是。;
 七海:不过，我想过「明天」要做什么。;
 我:明天？;
-七海:明天早上，想早一点到学校。在你来之前，把窗户打开。;
+七海:明天早上，我想早一点到学校。在你来之前，把窗户打开。;
 七海:这样你进教室的时候，第一眼看到的就是风。;
 :她说完，自己先笑了。;
 七海:很奇怪吧。明明是这么小的事。;
@@ -69,9 +77,9 @@ changeFigure:chara_nanami_smile.png -next;
 :因为我忽然很害怕。;
 :害怕这个「明天」，不会来。;
 
-changeFigure:chara_nanami_normal.png -next;
+changeFigure:chara_nanami_normal.png -transform=\{"colorRed":255,"colorGreen":226,"colorBlue":205,"brightness":0.97\} -next;
 七海:……我啊，马上就不在这里了。;
-:她说得很轻，像是在说明天的天气。;
+:她说得很轻，好像在说明天的天气。;
 我:……要去哪里？;
 七海:很远的地方。;
 七海:远到……我也不知道，还能不能再回来。;
@@ -82,7 +90,7 @@ changeFigure:chara_nanami_normal.png -next;
 :可是这句话，我一点也没有觉得奇怪。;
 我:……什么时候走？;
 七海:明天。;
-:窗外的蝉叫了一声，又停了。;
+:窗外的蝉声，好像远了一点。;
 七海:所以，今天是最后一个黄昏。;
 七海:不过，没关系了。;
 七海:因为在这里，你留下来了。;
@@ -90,21 +98,23 @@ changeFigure:chara_nanami_normal.png -next;
 我:什么意思？;
 :她没有回答。;
 ; 【演出】蝉声停下的瞬间，世界褪色
-; 【声音】蝉声和音乐一起停下
+; 【声音】蝉声、风声和音乐一起停下
 playEffect:none -id=higurashi -next;
+playEffect:none -id=wind -next;
 bgm:none -enter=1500 -next;
 setTransform:\{"saturation":0.2\} -target=bg-main -duration=2000 -next;
 :窗外的蝉声，忽然全部停了。;
 
+; 夕阳的颜色从她身上褪掉了：整个世界里，只有她是本来的颜色
 changeFigure:chara_nanami_aware.png -next;
 七海:喂。;
 ; 【演出】画面轻微晃动：她开始对屏幕外说话
 setAnimation:shake -target=stage-main -next;
 七海:不是你。是你。;
-; 【演出】CG「她看见了你」
+; 【演出】CG「她看见了你」（近乎黑白），镜头很慢地推近
 changeFigure:none -duration=300 -next;
-changeBg:cg_02_she_sees_you.jpg -duration=1200 -next;
-setTransform:\{"saturation":0.2\} -target=bg-main -duration=0 -next;
+changeBg:cg_02_she_sees_you.jpg -duration=1200 -transform=\{"saturation":0.2\} -unlockname=她看见了你 -order=2 -next;
+setTransform:\{"scale":\{"x":1.07,"y":1.07\}\} -target=bg-main -duration=20000 -parallel -keep -next;
 :她的视线越过我的肩膀。;
 :——落在正在读这行字的你身上。;
 七海:你一直在看吧。从「这是一个很短的故事」那一句开始。;
@@ -129,8 +139,8 @@ setVar:heardWord=1 -global;
 :她的声音很轻，轻得没有落进那间教室里。;
 :只有你听见了。;
 七海:「明天见」。;
-七海:就这一句。那天，我没能说出口的一句。;
-七海:很简单吧？可是那天，我怎么也说不出来。;
+七海:就这一句。那天，我只来得及说出第一个字。;
+七海:很简单吧？可是剩下的两个字，我怎么也说不出口。;
 七海:因为我知道，我们没有明天了。;
 七海:……记住了吗？那就好。;
 jumpLabel:a_end;
@@ -142,46 +152,52 @@ label:a_no;
 jumpLabel:a_end;
 
 label:a_end;
-; 【演出】从 CG 回到教室
-changeBg:bg_01_classroom_dusk.jpg -duration=1500 -next;
-changeFigure:chara_nanami_normal.png -next;
-; 【演出】蝉声回来，颜色也回来
-; 【声音】蝉声和音乐回来
+; 【演出】从 CG 回到教室，颜色也回来
+changeBg:bg_09_classroom_dusk_wind.jpg -duration=1500 -next;
+changeFigure:chara_nanami_normal.png -duration=1200 -transform=\{"colorRed":255,"colorGreen":226,"colorBlue":205,"brightness":0.97\} -next;
+; 【声音】蝉声、风声和音乐回来
 playEffect:se_higurashi_loop.m4a -id=higurashi -volume=55 -next;
+playEffect:se_wind_loop.m4a -id=wind -volume=22 -next;
 bgm:bgm_gymnopedie1.m4a -volume=45 -enter=3000 -next;
-setTransform:\{"saturation":1\} -target=bg-main -duration=1500 -next;
 :蝉声又响了起来。;
 :我眨了眨眼。七海正看着我，像是刚刚走了一会儿神。;
 七海:……啊，抱歉。刚才说到哪里了？;
 我:说到你明天要早一点到学校。;
+:中间好像还说了什么。可是我想不起来了。;
 七海:对。把窗户打开。;
 七海:……如果，我是说如果。;
 七海:如果明天我没能来，你能替我开一次窗吗？;
 我:你会来的吧。;
+changeFigure:chara_nanami_smile.png -transform=\{"colorRed":255,"colorGreen":226,"colorBlue":205,"brightness":0.97\} -next;
 :她没有回答，只是笑了一下。;
+; 【声音】秒针
+playEffect:se_clock_tick.m4a -volume=75 -next;
 :墙上的钟，秒针动了一格。;
-:五点四十二分。;
+:六点四十五分。;
 七海:啊……要响了。;
 七海:你还是会点下一句的。大家都会。;
 七海:那就……下次见吧。;
-; 【声音】下课铃。蝉声停下，音乐慢慢消失
+; 【声音】放学铃。蝉声停下，音乐慢慢消失
 playEffect:none -id=higurashi -next;
+playEffect:none -id=wind -next;
 playEffect:se_school_chime.m4a -volume=80 -next;
 bgm:none -enter=3000 -next;
-:下课铃响了。;
+:最后一次放学铃，响了。;
 
 ; 【演出】慢慢暗下去
 changeFigure:none -duration=1500 -next;
 changeBg:bg_00_black.png -duration=2500 -next;
-:铃声好像响了很久很久。;
+:铃声响了很久很久。;
 :久到我忘记了，她最后说的是「下次见」，还是别的什么。;
-:—— 普通结局 A「黄昏的延长线」——;
 
 ;---------- 记录结局 ----------
+; jumped：上一次看完结局后没有新开一局（fresh 还是 0），说明是读档过来的
+setVar:jumped=1 -global -when=fresh==0;
 setVar:endA=1 -global;
 setVar:lastEnd=1 -global;
 setVar:bothEnds=1 -global -when=endB==1;
 setVar:fresh=0 -global;
-:【提示】回到标题，再点一次「开始游戏」看看。 -when=endB!=1;
-:【提示】两个结局都看过了。回到标题，再开始一次吧。 -when=endB==1;
+; 【演出】结局卡：先出结局名，停一会儿，再出提示（最后多出的一个 | 是给自动播放的玩家留的阅读时间）
+intro:—— 普通结局 A ——|「黄昏的延长线」| |【提示】回到标题，再点一次「开始游戏」看看。| -fontSize=small -delayTime=1600 -hold -when=endB!=1;
+intro:—— 普通结局 A ——|「黄昏的延长线」| |【提示】两个结局都看过了。回到标题，再开始一次吧。| -fontSize=small -delayTime=1600 -hold -when=endB==1;
 end;

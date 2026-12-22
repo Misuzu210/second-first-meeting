@@ -5,7 +5,15 @@
     <link rel="icon" type="image/x-icon" href="./icons/favicon.ico" />
     <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
     <link rel="manifest" href="./manifest.json" />
-    <title>WebGAL</title>
+    <title>第二次的初次见面</title>
+    <!-- 分享链接时显示的标题、说明和图片 -->
+    <meta name="description" content="一个很短的故事。短到你大概会玩不止一次。——免费网页视觉小说，浏览器打开就能玩。" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="第二次的初次见面" />
+    <meta property="og:description" content="一个很短的故事。短到你大概会玩不止一次。" />
+    <meta property="og:url" content="https://misuzu210.github.io/second-first-meeting/" />
+    <meta property="og:image" content="https://misuzu210.github.io/second-first-meeting/game/background/bg_01_classroom_dusk.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
     <style>
       html,
       body {
@@ -57,7 +65,10 @@
         height: 100%;
         width: 100%;
         position: absolute;
-        background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+        /* 开场画面：和标题、选项画面一样的夜色 */
+        background:
+          radial-gradient(ellipse at 78% 30%, rgba(233, 176, 124, 0.2) 0%, rgba(233, 176, 124, 0) 50%),
+          linear-gradient(160deg, #14182e 0%, #3a2450 100%);
         background-position: center;
         background-repeat: no-repeat;
         background-size: cover;
@@ -74,9 +85,9 @@
         opacity: 0;
         background: linear-gradient(
           165deg,
-          rgba(255, 255, 255, 0.25) 0%,
-          rgba(255, 255, 255, 1) 50%,
-          rgba(255, 255, 255, 0.25) 100%
+          rgba(233, 176, 124, 0.05) 0%,
+          rgba(233, 176, 124, 0.35) 50%,
+          rgba(233, 176, 124, 0.05) 100%
         );
         transition: opacity 1s;
       }
@@ -90,42 +101,49 @@
         font-size: 175%;
         transition: opacity 1s;
         z-index: 15;
-        font-family: '思源宋体', Georgia, serif;
+        font-family: '思源宋体', 'Source Han Serif SC', 'Noto Serif CJK SC', 'Songti SC', SimSun, serif;
       }
 
       .title-enter-container__center-text {
         width: 100%;
         height: 100%;
         display: none;
+        flex-flow: column;
         justify-content: center;
         align-items: center;
+        color: #ece6f4;
       }
 
       .title-enter-container__center-text > div {
-        letter-spacing: 0.25em;
-        padding: 2em 2em 2em 2em;
-        text-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
-        transition: text-shadow 1s;
-        font-size: 175%;
-        animation: title-enter-container__center-text--blink 4s infinite;
+        letter-spacing: 0.4em;
+        text-indent: 0.4em;
+        padding: 0.6em 2em;
+        font-size: 210%;
+        animation: title-enter-container__center-text--blink 4s ease-in-out infinite;
+      }
+
+      .title-enter-container__center-text > .title-enter-container__note {
+        letter-spacing: 0.2em;
+        text-indent: 0.2em;
+        font-size: 125%;
+        color: rgba(236, 230, 244, 0.55);
+        animation: none;
       }
 
       @keyframes title-enter-container__center-text--blink {
-        0% {
-          text-shadow: 0 0 15px rgba(0, 0, 0, 0.65);
+        0%,
+        100% {
+          opacity: 1;
         }
         50% {
-          text-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
-        }
-        100% {
-          text-shadow: 0 0 15px rgba(0, 0, 0, 0.65);
+          opacity: 0.45;
         }
       }
 
       .title-enter-container__link-to-github {
         position: absolute;
         bottom: 1em;
-        color: #999;
+        color: rgba(236, 230, 244, 0.4);
         font-size: 75%;
         display: flex;
         justify-content: center;
@@ -153,7 +171,8 @@
       <div class="title-enter__white-background"></div>
       <div class="title-enter__container">
         <div class="title-enter-container__center-text">
-          <div>PRESS THE SCREEN TO START</div>
+          <div>点击屏幕开始</div>
+          <div class="title-enter-container__note">建议打开声音 ／ 手机请横过来玩</div>
         </div>
         <div class="title-enter-container__link-to-github">
           <div>Powered by <a> WebGAL </a> Framework</div>

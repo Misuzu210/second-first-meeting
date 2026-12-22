@@ -12,6 +12,7 @@ const ROW_GAP = 170;
 const MARGIN_X = 90;
 const MARGIN_Y = 45;
 const CONNECTOR_GAP = 12;
+const CANVAS_SCALE = 1.35; // 整张流程图放大的倍数
 const FLOWCHART_PARTS = [
     { id: 'backdrop', name: '页面背景', selector: '.Flowchart_backdrop', kind: 'container', allowLayoutEdit: false },
     { id: 'main', name: '流程图页面容器', selector: '.Flowchart_main', kind: 'container', allowLayoutEdit: true },
@@ -327,7 +328,7 @@ function getConnectorSegmentsBySource(edges, flowchartId, unlockedSet, targetBen
         },
         {
             id: `${source.id}-bus`,
-            d: `M ${Math.min(...targetXs)} ${busY} H ${Math.max(...targetXs)}`,
+            d: `M ${Math.min(sx, ...targetXs)} ${busY} H ${Math.max(sx, ...targetXs)}`,
             unlocked: sourceUnlocked && hasUnlockedTarget,
             arrow: false,
             layerY: busY,
@@ -405,6 +406,11 @@ function layoutFlowchart(flowchart, unlockedSet, lockedNodeVisibility) {
     layers.forEach((layer, depth) => {
         const layerWidth = layerWidths[depth];
         let x = (width - layerWidth) / 2;
+        const layerParents = new Set(layer.flatMap((node) => parentMap.get(node.id) ?? []));
+        const onlyParent = layerParents.size === 1 ? layoutNodeMap.get([...layerParents][0]) : undefined;
+        if (onlyParent) {
+            x = onlyParent.x + onlyParent.width / 2 - layerWidth / 2;
+        }
         layer.forEach((node) => {
             const nodeWidth = nodeWidthMap.get(node.id) ?? NODE_MIN_WIDTH;
             const parentXs = (parentMap.get(node.id) ?? [])
@@ -424,7 +430,12 @@ function layoutFlowchart(flowchart, unlockedSet, lockedNodeVisibility) {
             x += nodeWidth + NODE_GAP;
         });
     });
-    const nodes = [...layoutNodeMap.values()];
+    const allNodes = [...layoutNodeMap.values()];
+    const minX = Math.min(...allNodes.map((node) => node.x));
+    const maxX = Math.max(...allNodes.map((node) => node.x + node.width));
+    allNodes.forEach((node) => { node.x += MARGIN_X - minX; });
+    const realWidth = maxX - minX + MARGIN_X * 2;
+    const nodes = allNodes;
     const edges = validEdges
         .map((edge) => ({
         ...edge,
@@ -432,7 +443,7 @@ function layoutFlowchart(flowchart, unlockedSet, lockedNodeVisibility) {
         targetNode: layoutNodeMap.get(edge.target),
     }))
         .filter((edge) => Boolean(edge.sourceNode && edge.targetNode));
-    return { nodes, edges, width, height: MARGIN_Y * 2 + NODE_HEIGHT + (layers.length - 1) * ROW_GAP };
+    return { nodes, edges, width: realWidth, height: MARGIN_Y * 2 + NODE_HEIGHT + (layers.length - 1) * ROW_GAP };
 }
 export function FlowchartDefaultScreen(props) {
     const { visible, flowcharts, unlockedNodeKeys, lockedNodeVisibility, t, playSe, onJumpToNode } = props;
@@ -507,7 +518,7 @@ export function FlowchartDefaultScreen(props) {
                                         playSe.click();
                                         setCurrentFlowchartId(flowchart.id);
                                     }, children: _jsx("span", { className: "flowchart_tab_text", children: flowchart.name }) }, flowchart.id));
-                            }) }), _jsx("div", { className: `flowchart_content${isDragging ? ' flowchart_content_dragging' : ''}`, onMouseDown: dragFlowchart, children: !currentFlowchart ? (_jsx("div", { className: "flowchart_empty", children: t('gaming.flowchart.empty') })) : (_jsxs("svg", { className: "flowchart_canvas", width: layout.width, height: layout.height, viewBox: `0 0 ${layout.width} ${layout.height}`, children: [_jsxs("defs", { children: [_jsxs("linearGradient", { id: "flowchart-node-unlocked", x1: "0%", y1: "0%", x2: "100%", y2: "100%", children: [_jsx("stop", { offset: "0%", stopColor: "#ffffff" }), _jsx("stop", { offset: "58%", stopColor: "#f8fbfc" }), _jsx("stop", { offset: "100%", stopColor: "#e4f0f5" })] }), _jsxs("linearGradient", { id: "flowchart-node-locked", x1: "0%", y1: "0%", x2: "100%", y2: "100%", children: [_jsx("stop", { offset: "0%", stopColor: "#ffffff" }), _jsx("stop", { offset: "100%", stopColor: "#f0f5f7" })] }), _jsx("filter", { id: "flowchart-node-glow", x: "-20%", y: "-35%", width: "140%", height: "170%", children: _jsx("feDropShadow", { dx: "0", dy: "5", stdDeviation: "5", floodColor: "#2B5F75", floodOpacity: "0.28" }) }), _jsx("marker", { id: "flowchart-arrow-unlocked", viewBox: "0 0 10 10", refX: "8", refY: "5", markerWidth: "5", markerHeight: "5", orient: "auto-start-reverse", children: _jsx("path", { className: "flowchart_arrow_unlocked", d: "M 0 0 L 10 5 L 0 10 z" }) }), _jsx("marker", { id: "flowchart-arrow-locked", viewBox: "0 0 10 10", refX: "8", refY: "5", markerWidth: "5", markerHeight: "5", orient: "auto-start-reverse", children: _jsx("path", { className: "flowchart_arrow_locked", d: "M 0 0 L 10 5 L 0 10 z" }) })] }), segments.map((segment) => (_jsx("path", { className: segment.unlocked ? 'flowchart_line_unlocked' : 'flowchart_line_locked', d: segment.d, markerEnd: segment.arrow
+                            }) }), _jsx("div", { className: `flowchart_content${isDragging ? ' flowchart_content_dragging' : ''}`, onMouseDown: dragFlowchart, children: !currentFlowchart ? (_jsx("div", { className: "flowchart_empty", children: t('gaming.flowchart.empty') })) : (_jsxs("svg", { className: "flowchart_canvas", width: layout.width * CANVAS_SCALE, height: layout.height * CANVAS_SCALE, viewBox: `0 0 ${layout.width} ${layout.height}`, children: [_jsxs("defs", { children: [_jsxs("linearGradient", { id: "flowchart-node-unlocked", x1: "0%", y1: "0%", x2: "100%", y2: "100%", children: [_jsx("stop", { offset: "0%", stopColor: "#ffffff" }), _jsx("stop", { offset: "58%", stopColor: "#f8fbfc" }), _jsx("stop", { offset: "100%", stopColor: "#e4f0f5" })] }), _jsxs("linearGradient", { id: "flowchart-node-locked", x1: "0%", y1: "0%", x2: "100%", y2: "100%", children: [_jsx("stop", { offset: "0%", stopColor: "#ffffff" }), _jsx("stop", { offset: "100%", stopColor: "#f0f5f7" })] }), _jsx("filter", { id: "flowchart-node-glow", x: "-20%", y: "-35%", width: "140%", height: "170%", children: _jsx("feDropShadow", { dx: "0", dy: "5", stdDeviation: "5", floodColor: "#2B5F75", floodOpacity: "0.28" }) }), _jsx("marker", { id: "flowchart-arrow-unlocked", viewBox: "0 0 10 10", refX: "8", refY: "5", markerWidth: "5", markerHeight: "5", orient: "auto-start-reverse", children: _jsx("path", { className: "flowchart_arrow_unlocked", d: "M 0 0 L 10 5 L 0 10 z" }) }), _jsx("marker", { id: "flowchart-arrow-locked", viewBox: "0 0 10 10", refX: "8", refY: "5", markerWidth: "5", markerHeight: "5", orient: "auto-start-reverse", children: _jsx("path", { className: "flowchart_arrow_locked", d: "M 0 0 L 10 5 L 0 10 z" }) })] }), segments.map((segment) => (_jsx("path", { className: segment.unlocked ? 'flowchart_line_unlocked' : 'flowchart_line_locked', d: segment.d, markerEnd: segment.arrow
                                             ? `url(#${segment.unlocked ? 'flowchart-arrow-unlocked' : 'flowchart-arrow-locked'})`
                                             : undefined }, segment.id))), layout.nodes.map((node) => {
                                         const unlocked = unlockedSet.has(`${currentFlowchart.id}-${node.id}`);
@@ -515,7 +526,7 @@ export function FlowchartDefaultScreen(props) {
                                         return (_jsxs("g", { className: `flowchart_node${unlocked ? ' flowchart_node_unlocked' : ' flowchart_node_locked'}`, role: unlocked ? 'button' : undefined, tabIndex: unlocked ? 0 : -1, onClick: () => unlocked && handleJump(node), onKeyDown: (event) => {
                                                 if (unlocked && (event.key === 'Enter' || event.key === ' '))
                                                     handleJump(node);
-                                            }, onMouseEnter: unlocked ? playSe.enter : undefined, children: [_jsx("title", { children: labelText || t('gaming.flowchart.locked') }), _jsx("rect", { className: `flowchart_node_rect${unlocked ? ' flowchart_node_rect_unlocked' : ' flowchart_node_rect_locked'}`, x: node.x, y: node.y, width: node.width, height: NODE_HEIGHT, rx: "8" }), _jsx("text", { className: "flowchart_node_label", x: node.x + 12, y: node.y + NODE_HEIGHT / 2, dominantBaseline: "middle", children: labelText })] }, node.id));
+                                            }, onMouseEnter: unlocked ? playSe.enter : undefined, children: [_jsx("title", { children: labelText || t('gaming.flowchart.locked') }), _jsx("rect", { className: `flowchart_node_rect${unlocked ? ' flowchart_node_rect_unlocked' : ' flowchart_node_rect_locked'}`, x: node.x, y: node.y, width: node.width, height: NODE_HEIGHT, rx: "8" }), _jsx("text", { className: "flowchart_node_label", x: node.x + node.width / 2, y: node.y + NODE_HEIGHT / 2, textAnchor: "middle", dominantBaseline: "middle", children: labelText })] }, node.id));
                                     })] })) })] })] }) }));
 }
 export const FLOWCHART_DEFAULT_VARIANT = {

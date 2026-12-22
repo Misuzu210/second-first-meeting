@@ -1,9 +1,9 @@
 {
-  "name": "WebGAL",
-  "short_name": "WebGAL",
+  "name": "第二次的初次见面",
+  "short_name": "初次见面",
   "start_url": ".",
   "display": "fullscreen",
-  "description": "WebGAL DEMO",
+  "description": "一个很短的故事。短到你大概会玩不止一次。",
   "dir": "auto",
   "orientation": "landscape",
   "icons": [

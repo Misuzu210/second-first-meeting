@@ -1,0 +1,18 @@
+/* =========================================================
+   自定义样式（WebGAL 会自动读取这个文件）
+   开场黑底字、结局卡、信件、制作信息：居中 ＋ 思源宋体
+   ========================================================= */
+#introContainer > div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  letter-spacing: 0.12em;
+  line-height: 1.95;
+}
+
+/* 每一行字；空行在引擎里高度是 0，这里给它一点高度 */
+#introContainer > div > div > div {
+  font-family: "思源宋体", serif;
+  min-height: 1em;
+}

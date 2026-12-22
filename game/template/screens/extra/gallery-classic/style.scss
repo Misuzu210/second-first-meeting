@@ -1,43 +1,28 @@
+/* =========================================================
+   鉴赏画面（CG ＋ 音乐）——《第二次的初次见面》风格
+   配色和选项、存档画面一致：深蓝 → 暗紫的夜色，强调色取黄昏的琥珀色。
+     背景深蓝  #14182e    背景暗紫  #3a2450
+     主文字    #ece6f4    强调琥珀  #e9b07c
+   原版样式备份在同一文件夹的 style.original.scss，
+   想恢复原样：删掉本文件，把备份改名为 style.scss。
+   ========================================================= */
+
 @keyframes Extra_cg_softIn {
-  0% {
-    opacity: 0;
-    transform: scale(1.15, 1.15) translate(-50px, -125px) rotateX(-25deg) rotateY(25deg) rotate(calc(var(--cg-tilt, 0deg) * -2));
-  }
-  70% {
-    opacity: 1;
-    transform: scale(1, 1) translate3d(0px, 0px, 0px) rotate(calc(var(--cg-tilt, 0deg) * 1.4));
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1, 1) translate3d(0px, 0px, 0px) rotate(var(--cg-tilt, 0deg));
-  }
+  0% { opacity: 0; transform: translateY(24px); }
+  100% { opacity: 1; transform: translateY(0px); }
 }
 
 @keyframes Extra_cg_stackIn {
-  0% {
-    opacity: 0;
-    transform: var(--cg-stack-start-transform, translate(0px, 0px));
-  }
-  20% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 1;
-    transform: var(--cg-stack-end-transform, translate(0px, 0px));
-  }
+  0% { opacity: 0; transform: var(--cg-stack-start-transform, translate(0px, 0px)); }
+  100% { opacity: 1; transform: var(--cg-stack-end-transform, translate(0px, 0px)); }
 }
 
 @keyframes Extra_fullCgIn {
-  0% {
-    opacity: 0;
-    transform: scale(1.05, 1.05) translate(-25px, -50px) rotateX(-10deg) rotateY(10deg);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1, 1) translate3d(0px, 0px, 0px);
-  }
+  0% { opacity: 0; transform: scale(1.02, 1.02); }
+  100% { opacity: 1; transform: scale(1, 1); }
 }
 
+/* ---------- 整体背景 ---------- */
 .Extra_main {
   position: absolute;
   left: 0px;
@@ -45,121 +30,118 @@
   width: 2560px;
   height: 1440px;
   z-index: 14;
-  background-image: linear-gradient(135deg, #93a5cf 0%, #e4efe9 100%);
+  background-color: #14182e;
+  background-image:
+    radial-gradient(ellipse at 85% 10%, rgba(233, 176, 124, 0.12) 0%, rgba(233, 176, 124, 0) 45%),
+    linear-gradient(160deg, #14182e 0%, #3a2450 100%);
   box-sizing: border-box;
-  padding: 51.2px;
   cursor: default;
+  font-family: "思源宋体", serif;
+  color: #ece6f4;
 }
 
+/* ---------- 顶部标题「鉴赏模式」 ---------- */
 .extra_top {
-  width: 100%;
-  height: 10%;
+  position: relative;
+  height: 220px;
+  margin: 0px 160px;
   display: flex;
-  align-items: flex-start;
+  align-items: flex-end;
+  padding: 0px 0px 24px 0px;
+  box-sizing: border-box;
+  border-bottom: 1px solid rgba(236, 230, 244, 0.14);
 }
 
 .extra_top_icon {
   cursor: pointer;
-  padding: 15.36px 15.36px 0px 15.36px;
+  position: absolute;
+  right: 0px;
+  bottom: 14px;
+  padding: 0px;
   border-radius: 1000px;
   border: none;
   background: transparent;
-  transform: translate(0px, -13px);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: background 0.33s;
+  opacity: 0.75;
+  transition: background 0.25s, opacity 0.25s;
 }
 
 .extra_top_icon:hover {
-  background: rgba(0, 0, 0, 0.25);
+  background: rgba(233, 176, 124, 0.18);
+  opacity: 1;
 }
 
 .extra_title {
   font-family: "思源宋体", serif;
-  height: 100%;
-  line-height: 100%;
-  font-size: 83.2px;
-  font-weight: bold;
-  color: transparent;
-  background: linear-gradient(150deg, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 1) 75%, #51A8DD 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
+  font-size: 84px;
+  line-height: 1.2;
+  font-weight: normal;
+  letter-spacing: 0.2em;
+  color: #ece6f4;
 }
 
+/* ---------- CG ---------- */
 .mainContainer {
-  padding: 0px 51.2px;
-  height: 92%;
+  padding: 0px 160px;
+  height: 1220px;
   display: flex;
   flex-flow: column;
   box-sizing: border-box;
 }
 
 .cgMain {
-  height: 88%;
+  height: 960px;
   width: 100%;
 }
 
 .cgShowDiv {
-  height: 8%;
+  height: 96px;
   width: 100%;
   display: flex;
-  flex-flow: row;
-  justify-content: center;
   align-items: flex-end;
 }
 
 .cgShowDivWrapper {
   display: flex;
-  flex-flow: row;
-  justify-content: flex-start;
-  align-items: flex-end;
-  border-radius: 7px;
-  padding: 12px 15px;
   width: 100%;
-  max-width: 100%;
   overflow-x: auto;
   overflow-y: hidden;
-  flex-wrap: nowrap;
 }
 
+/* 分页按钮：只有一页的时候不需要显示 */
 .cgNav {
-  margin: 0px 10.88px;
+  margin: 0px 16px 0px 0px;
   cursor: pointer;
-  background-color: rgba(255, 255, 255, 0.5);
-  padding: 5.22px 43.52px;
-  border-radius: 7px;
-  border: none;
+  background-color: rgba(236, 230, 244, 0.06);
+  border: 1px solid rgba(236, 230, 244, 0.18);
+  border-radius: 4px;
+  padding: 8px 44px;
   flex-shrink: 0;
-  transition: background-color 0.5s;
+  transition: background-color 0.25s, border-color 0.25s;
 }
 
-.cgNav:first-child {
-  margin-left: 0px;
+.cgNav:only-child {
+  display: none;
 }
 
-.cgNav:last-child {
-  margin-right: 0px;
-}
-
-.cgNav:hover {
-  background-color: rgba(255, 255, 255, 0.6);
-}
-
+.cgNav:hover,
 .cgNav.active {
-  background-color: rgba(255, 255, 255, 0.7);
+  background-color: rgba(233, 176, 124, 0.14);
+  border-color: rgba(233, 176, 124, 0.6);
 }
 
 .cgNav_text {
-  font-size: 43.52px;
+  font-family: "思源宋体", serif;
+  font-size: 42px;
   font-weight: normal;
-  color: #666666;
-  transition: color 0.5s;
+  color: #ece6f4;
 }
 
 .cgNav:hover .cgNav_text,
 .cgNav.active .cgNav_text {
-  color: #005CAF;
+  color: #e9b07c;
 }
 
 .cgContainer {
@@ -167,59 +149,62 @@
   flex-wrap: wrap;
   align-items: flex-start;
   align-content: flex-start;
-  height: 90%;
   width: 100%;
-  padding: 102.4px 0px 0px 51.2px;
+  padding: 0px;
   box-sizing: border-box;
 }
 
 .cgElement {
-  width: 22.5%;
-  height: 37.5%;
-  background-color: rgba(255, 255, 255, 0.75);
-  box-shadow: 0px 0px 15px 5px rgba(0, 0, 0, 0.35);
-  transition: transform 0.33s, background-color 0.33s, box-shadow 0.33s;
-  padding: 19.2px;
-  margin: 25.6px;
+  width: 704px;
+  height: 404px;
+  background-color: rgba(10, 12, 28, 0.5);
+  border: 1px solid rgba(236, 230, 244, 0.22);
+  border-radius: 4px;
+  box-shadow: 0px 12px 36px rgba(0, 0, 0, 0.35);
+  padding: 10px;
+  margin: 0px 64px 48px 0px;
   cursor: pointer;
   position: relative;
   box-sizing: border-box;
-  border: none;
   opacity: 0;
-  animation: Extra_cg_softIn 1.5s ease-out forwards;
+  animation: Extra_cg_softIn 0.8s ease-out forwards;
+  transition: border-color 0.25s, background-color 0.25s;
+}
+
+.cgElement:nth-child(3n) {
+  margin-right: 0px;
 }
 
 .cgElement:hover {
   z-index: 2;
-  background-color: #ffffff;
+  border-color: #e9b07c;
+  background-color: rgba(233, 176, 124, 0.12);
 }
 
 .cgElement.cgElementStack {
   background-color: transparent;
+  border-color: transparent;
   box-shadow: none;
   padding: 0px;
 }
 
-.cgElement.cgElementStack:hover {
-  background-color: transparent;
-  box-shadow: none;
-}
-
 .cgStackItem {
   position: absolute;
-  inset: 15.36px;
-  background-color: rgba(255, 255, 255, 0.85);
-  box-shadow: 0px 0px 15px 5px rgba(0, 0, 0, 0.28);
-  padding: 19.2px;
+  inset: 0px;
+  background-color: #1b1c36;
+  border: 1px solid rgba(236, 230, 244, 0.22);
+  border-radius: 4px;
+  box-shadow: 0px 8px 28px rgba(0, 0, 0, 0.4);
+  padding: 10px;
   box-sizing: border-box;
   transform-origin: center 70%;
   opacity: 0;
-  animation: Extra_cg_stackIn 1.5s ease-out both;
-  transition: background-color 0.33s, box-shadow 0.33s;
+  animation: Extra_cg_stackIn 0.8s ease-out both;
+  transition: border-color 0.25s;
 }
 
 .cgElement.cgElementStack:hover .cgStackItem {
-  background-color: #ffffff;
+  border-color: #e9b07c;
 }
 
 .cgMediaBg {
@@ -236,6 +221,7 @@
   display: block;
 }
 
+/* ---------- 点开后的大图 ---------- */
 .showFullContainer {
   position: absolute;
   z-index: 13;
@@ -246,33 +232,35 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  background: rgba(0, 0, 0, 0.1);
+  background: rgba(8, 9, 20, 0.92);
 }
 
 .showFullCgMain {
-  width: 80%;
-  height: 80%;
-  background-color: rgba(255, 255, 255, 0.95);
-  padding: 51.2px;
+  width: 100%;
+  height: 100%;
+  background-color: transparent;
+  padding: 0px;
   cursor: pointer;
   box-sizing: border-box;
-  animation: Extra_fullCgIn 0.5s ease-out forwards;
+  animation: Extra_fullCgIn 0.6s ease-out forwards;
   opacity: 0;
 }
 
+/* ---------- 底部音乐条 ---------- */
 .bgmContainer {
   position: absolute;
-  left: 50px;
-  right: 50px;
-  bottom: 30px;
+  left: 160px;
+  right: 160px;
+  bottom: 72px;
   z-index: 2;
   display: flex;
   flex-flow: column-reverse;
   align-content: center;
-  background-image: linear-gradient(315deg, rgba(163, 189, 237, 0.95) 0%, rgba(105, 145, 199, 0.95) 100%);
-  padding: 25.6px 51.2px;
+  background-color: rgba(16, 18, 38, 0.92);
+  border: 1px solid rgba(236, 230, 244, 0.18);
   border-radius: 4px;
-  color: #ffffff;
+  padding: 24px 40px;
+  color: #ece6f4;
   transition: max-height 0.5s;
   overflow: auto;
   box-sizing: border-box;
@@ -280,29 +268,32 @@
 
 .bgmPlayerMain {
   display: flex;
+  align-items: center;
 }
 
 .bgmControlButton {
   background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.5);
-  padding: 15.36px 30.72px 5.12px 30.72px;
-  margin: 0px 5px;
+  border: 1px solid rgba(236, 230, 244, 0.22);
+  padding: 14px 30px 6px 30px;
+  margin: 0px 12px 0px 0px;
   cursor: pointer;
   border-radius: 4px;
   flex-shrink: 0;
-  transition: background-color 0.33s, color 0.33s;
+  transition: background-color 0.25s, border-color 0.25s;
 }
 
 .bgmControlButton:hover {
-  box-shadow: 0px 0px 10px 5px rgba(255, 255, 255, 0.35);
+  background-color: rgba(233, 176, 124, 0.16);
+  border-color: rgba(233, 176, 124, 0.7);
 }
 
 .bgmName {
-  color: rgba(255, 255, 255, 0.8);
-  font-family: "资源圆体", serif;
-  font-size: 39.68px;
+  color: #ece6f4;
+  font-family: "思源宋体", serif;
+  font-size: 40px;
   font-weight: normal;
-  margin: 5px 5px 0px 15px;
+  letter-spacing: 0.06em;
+  margin: 0px 12px 0px 28px;
   padding: 0px;
   overflow: hidden;
 }
@@ -314,43 +305,42 @@
   flex-flow: row;
   justify-content: flex-start;
   align-items: flex-start;
-  margin: 0px 0px 15px 0px;
+  margin: 0px 0px 20px 0px;
   flex-wrap: wrap;
   overflow: auto;
   box-sizing: border-box;
 }
 
 .bgmElement {
-  font-family: "资源圆体", serif;
-  background-color: rgba(0, 0, 0, 0.1);
-  width: 28%;
-  padding: 16px 32px;
-  margin: 16px 32px 16px 16px;
+  font-family: "思源宋体", serif;
+  background-color: rgba(236, 230, 244, 0.05);
+  border: 1px solid rgba(236, 230, 244, 0.14);
+  width: 30%;
+  padding: 18px 32px;
+  margin: 12px 24px 12px 0px;
   cursor: pointer;
-  border: none;
-  border-radius: 5px;
+  border-radius: 4px;
   text-align: left;
   box-sizing: border-box;
   flex-shrink: 0;
   overflow: hidden;
-  transition: background-color 0.5s;
+  transition: background-color 0.25s, border-color 0.25s;
 }
 
-.bgmElement:hover {
-  background-color: rgba(255, 255, 255, 0.65);
-}
-
+.bgmElement:hover,
 .bgmElement.active {
-  background-color: rgba(255, 255, 255, 0.85);
+  background-color: rgba(233, 176, 124, 0.14);
+  border-color: rgba(233, 176, 124, 0.6);
 }
 
 .bgmElement_text {
-  font-size: 32px;
-  color: #ffffff;
-  transition: color 0.5s;
+  font-size: 34px;
+  color: #ece6f4;
+  letter-spacing: 0.04em;
+  transition: color 0.25s;
 }
 
 .bgmElement:hover .bgmElement_text,
 .bgmElement.active .bgmElement_text {
-  color: #666666;
+  color: #e9b07c;
 }

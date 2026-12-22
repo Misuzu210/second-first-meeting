@@ -1,7 +1,7 @@
 Game_name:第二次的初次见面 Demo;
 Game_key:nkmDemo2nd;
 Title_img:bg_title.png;
-Enable_Appreciation:false;
+Enable_Appreciation:true;
 Enable_Continue:true;
 Enable_flowchart:true;
 Default_Language:zh_CN;
