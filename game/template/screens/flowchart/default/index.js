@@ -117,7 +117,7 @@ const FLOWCHART_DEFAULT_CSS = `
 }
 
 .flowchart_tab {
-  font-family: "资源圆体", serif;
+  font-family: "思源宋体", serif;
   display: block;
   width: 100%;
   border: 1px solid rgba(255, 255, 255, 0.55);
@@ -217,7 +217,7 @@ const FLOWCHART_DEFAULT_CSS = `
 }
 
 .flowchart_node {
-  font-family: "资源圆体", serif;
+  font-family: "思源宋体", serif;
   outline: none;
 }
 

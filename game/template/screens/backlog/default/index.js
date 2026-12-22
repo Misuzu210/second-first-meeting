@@ -73,7 +73,7 @@ const BACKLOG_DEFAULT_CSS = `
 }
 
 .Backlog_content {
-  font-family: "资源圆体", "WebgalUI", serif;
+  font-family: "思源宋体", serif;
   position: absolute;
   left: 0px;
   top: 185px;

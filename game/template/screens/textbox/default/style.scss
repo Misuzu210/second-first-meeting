@@ -179,3 +179,12 @@
   position: relative;
   opacity: 1;
 }
+
+/* 手机上底部菜单变大了，对话框整体往上让一点 */
+@media (max-width: 500px), (max-height: 500px) {
+  .TextBox_Background,
+  .TextBox_main {
+    min-height: 500px;
+    max-height: 500px;
+  }
+}

@@ -5,6 +5,9 @@
     <link rel="icon" type="image/x-icon" href="./icons/favicon.ico" />
     <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
     <link rel="manifest" href="./manifest.json" />
+    <!-- 提前下载：核心字体和标题图，避免标题画面出现空白 -->
+    <link rel="preload" as="font" type="font/woff" crossorigin href="./assets/sfm-serif-core-0c88d727.woff" />
+    <link rel="preload" as="image" href="./game/background/bg_title.webp" />
     <title>第二次的初次见面</title>
     <!-- 分享链接时显示的标题、说明和图片 -->
     <meta name="description" content="一个很短的故事。短到你大概会玩不止一次。——免费网页视觉小说，浏览器打开就能玩。" />
@@ -156,9 +159,13 @@
         padding: 0 0 0.25em 0;
       }
 
+      .title-enter-container__link-to-github a {
+        color: inherit;
+      }
+
     </style>
     <script type="module" crossorigin src="./assets/index-D9DupsMp.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-D7I98d3d.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-sfm54798839.css">
   </head>
   <body>
     <!-- 背景模糊 -->

@@ -32,7 +32,7 @@
   height: 100%;
   display: inline-block;
   color: #ffffff;
-  font-family: "WebgalUI", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: "思源宋体", serif;
   font-size: 30.72px;
   padding: 9.22px 9.22px 0px 4.61px;
   transition: background-color 0.5s;
@@ -74,10 +74,11 @@
   position: absolute;
   top: -250px;
   right: 0px;
-  background: linear-gradient(315deg, rgba(253, 251, 251, 0.9) 0%, rgba(235, 237, 238, 0.85) 100%);
+  background: linear-gradient(160deg, rgba(20, 24, 46, 0.96) 0%, rgba(58, 36, 80, 0.96) 100%);
+  border: 1px solid rgba(233, 176, 124, 0.35);
   width: 900px;
   height: 230px;
-  color: #005caf;
+  color: #ece6f4;
   border-radius: 5px;
   display: none;
   animation: fastSlEnter 0.33s;
@@ -120,7 +121,7 @@
 
 .BottomControlPanel_fastSlLine {
   font-size: 23.04px;
-  color: rgb(55, 60, 56);
+  color: rgba(236, 230, 244, 0.75);
 }
 
 .BottomControlPanel_fastSlEmpty {
@@ -138,5 +139,53 @@
   }
   100% {
     opacity: 1;
+  }
+}
+
+/* 说话人的名字用琥珀色，和对话框一致 */
+.BottomControlPanel_fastSlSpeaker {
+  color: #e9b07c;
+}
+
+/* 「重播」是重播配音用的。本作没有配音，先藏起来；以后加了配音，删掉这一段就会回来 */
+.BottomControlPanel_button.BottomControlPanel_key_replay {
+  display: none;
+}
+
+/* ---------- 手机：只留常用的几个按钮，放大，方便用手指点 ----------
+   藏起来的「流程图」「标题」在存档、选项画面的底部都能找到，
+   「全屏」在「选项 → 显示」里 */
+@media (max-width: 500px), (max-height: 500px) {
+  .BottomControlPanel_main {
+    height: 164px;
+    right: 40px;
+    bottom: 0px;
+  }
+
+  .BottomControlPanel_button.BottomControlPanel_key_flowchart,
+  .BottomControlPanel_button.BottomControlPanel_key_title,
+  .BottomControlPanel_button.BottomControlPanel_key_fullscreen,
+  .BottomControlPanel_button.BottomControlPanel_key_lock,
+  .BottomControlPanel_fastSlWrapper {
+    display: none;
+  }
+
+  .BottomControlPanel_button {
+    display: inline-flex;
+    align-items: center;
+    padding: 0px 30px;
+    margin: 0px 4px;
+  }
+
+  .BottomControlPanel_button_icon {
+    top: 4px;
+    transform: scale(1.35);
+    margin-right: 14px;
+  }
+
+  .BottomControlPanel_button_text {
+    bottom: 0px;
+    font-size: 52px;
+    letter-spacing: 0.06em;
   }
 }

@@ -37,6 +37,7 @@
 - **点击画面**前进。底部菜单里的「回想」可以查看之前的对话。
 - 底部菜单可以**存档、读档、快进**；「选项」里可以调整文字速度、字体和音量。
 - 用电脑玩时，鼠标停下约 2 秒，底部菜单会**自动隐藏**，动一下鼠标就会出现；点菜单最右边的**小锁**，可以让它一直显示。
+- 用手机玩时，底部只显示常用的几个大按钮；「流程图」和「标题」在存档、选项画面的底部。
 - 这个故事**需要玩不止一次**。看完一个结局之后，请回到标题，再开始一次。
 - 看过某个结局后，可以在「**流程图**」里查看已经走过的路线，并直接跳回去。
 - 看过的 CG 和听过的音乐，会收进标题画面的「**鉴赏模式**」。
@@ -57,7 +58,8 @@
 
 - 剧本 / 制作：Misuzu210
 - 引擎：[WebGAL](https://github.com/OpenWebGAL/WebGAL) 4.7.0（MPL-2.0 许可证）
-- 字体：思源宋体（Source Han Serif，SIL Open Font License），随 WebGAL 引擎附带
+- 字体：思源宋体（Source Han Serif，© 2017 Adobe，[SIL Open Font License 1.1](https://scripts.sil.org/OFL)），随 WebGAL 引擎附带
+  *（为加快加载，按字符切成了多个小字体文件 `assets/sfm-serif-*.woff`，它们同样以 SIL Open Font License 1.1 授权）*
 
 ### 音乐
 - "Gymnopedie No. 1"、"Gymnopedie No. 3"（作曲：Erik Satie）、"Promises to Keep"

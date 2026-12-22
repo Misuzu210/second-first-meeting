@@ -337,7 +337,7 @@ const EXTRA_CLASSIC_DEFAULT_CSS = `
 
 .bgmName {
   color: rgba(255, 255, 255, 0.8);
-  font-family: "资源圆体", serif;
+  font-family: "思源宋体", serif;
   font-size: 39.68px;
   font-weight: normal;
   margin: 5px 5px 0px 15px;
@@ -359,7 +359,7 @@ const EXTRA_CLASSIC_DEFAULT_CSS = `
 }
 
 .bgmElement {
-  font-family: "资源圆体", serif;
+  font-family: "思源宋体", serif;
   background-color: rgba(0, 0, 0, 0.1);
   width: 28%;
   padding: 16px 32px;

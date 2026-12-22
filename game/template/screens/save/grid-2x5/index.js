@@ -250,7 +250,7 @@ const SAVE_GRID_DEFAULT_CSS = `
   width: 100%;
   height: 12%;
   display: flex;
-  font-family: "资源圆体", serif;
+  font-family: "思源宋体", serif;
 }
 
 .Save_Load_content_element_top_index {
@@ -278,7 +278,7 @@ const SAVE_GRID_DEFAULT_CSS = `
 }
 
 .Save_Load_content_element_top_date_text {
-  font-family: "WebgalUI", serif;
+  font-family: "思源宋体", serif;
   letter-spacing: 0.1em;
   font-size: 29.44px;
   color: #ffffff;
@@ -298,7 +298,7 @@ const SAVE_GRID_DEFAULT_CSS = `
 }
 
 .Save_Load_content_text {
-  font-family: "WebgalUI", sans-serif;
+  font-family: "思源宋体", sans-serif;
   width: 100%;
   height: 40%;
   background: linear-gradient(-45deg, rgba(255, 255, 255, 0.75) 0%, rgba(255, 255, 255, 1) 100%);

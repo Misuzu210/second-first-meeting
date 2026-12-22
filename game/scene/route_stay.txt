@@ -27,7 +27,7 @@
 七海:就像那本书。只要不翻到下一页，这个黄昏就永远不会结束。;
 我:……什么意思？;
 七海:没什么。;
-changeFigure:chara_nanami_smile.png -transform=\{"colorRed":255,"colorGreen":226,"colorBlue":205,"brightness":0.97\} -next;
+changeFigure:chara_nanami_smile.webp -transform=\{"colorRed":255,"colorGreen":226,"colorBlue":205,"brightness":0.97\} -next;
 :她笑了一下。;
 :然后，看了一眼我的身后。;
 七海:……有人在看哦。;
@@ -38,7 +38,7 @@ changeFigure:chara_nanami_smile.png -transform=\{"colorRed":255,"colorGreen":226
 我:……听起来有点吓人。;
 七海:会吗？我倒觉得很安心。;
 七海:有人在看，就说明这里还没有被忘记。;
-changeFigure:chara_nanami_normal.png -transform=\{"colorRed":255,"colorGreen":226,"colorBlue":205,"brightness":0.97\} -next;
+changeFigure:chara_nanami_normal.webp -transform=\{"colorRed":255,"colorGreen":226,"colorBlue":205,"brightness":0.97\} -next;
 七海:对了，能帮我把窗户打开吗？;
 我:你就坐在窗边啊。;
 七海:……我打不开。;
@@ -54,7 +54,7 @@ playEffect:se_wind_loop.m4a -id=wind -volume=22 -next;
 :我盯着看了一会儿，觉得是自己看错了。;
 
 ;---------- 无关紧要的闲聊 ----------
-changeFigure:chara_nanami_smile.png -transform=\{"colorRed":255,"colorGreen":226,"colorBlue":205,"brightness":0.97\} -next;
+changeFigure:chara_nanami_smile.webp -transform=\{"colorRed":255,"colorGreen":226,"colorBlue":205,"brightness":0.97\} -next;
 :之后，我们聊了很多无关紧要的事。;
 :期末考试的分数。贩卖部新出的炸面包。;
 :数学老师在黑板上画的圆，永远像一个土豆。;
@@ -77,7 +77,7 @@ changeFigure:chara_nanami_smile.png -transform=\{"colorRed":255,"colorGreen":226
 :因为我忽然很害怕。;
 :害怕这个「明天」，不会来。;
 
-changeFigure:chara_nanami_normal.png -transform=\{"colorRed":255,"colorGreen":226,"colorBlue":205,"brightness":0.97\} -next;
+changeFigure:chara_nanami_normal.webp -transform=\{"colorRed":255,"colorGreen":226,"colorBlue":205,"brightness":0.97\} -next;
 七海:……我啊，马上就不在这里了。;
 :她说得很轻，好像在说明天的天气。;
 我:……要去哪里？;
@@ -106,7 +106,7 @@ setTransform:\{"saturation":0.2\} -target=bg-main -duration=2000 -next;
 :窗外的蝉声，忽然全部停了。;
 
 ; 夕阳的颜色从她身上褪掉了：整个世界里，只有她是本来的颜色
-changeFigure:chara_nanami_aware.png -next;
+changeFigure:chara_nanami_aware.webp -next;
 七海:喂。;
 ; 【演出】画面轻微晃动：她开始对屏幕外说话
 setAnimation:shake -target=stage-main -next;
@@ -154,7 +154,7 @@ jumpLabel:a_end;
 label:a_end;
 ; 【演出】从 CG 回到教室，颜色也回来
 changeBg:bg_09_classroom_dusk_wind.jpg -duration=1500 -next;
-changeFigure:chara_nanami_normal.png -duration=1200 -transform=\{"colorRed":255,"colorGreen":226,"colorBlue":205,"brightness":0.97\} -next;
+changeFigure:chara_nanami_normal.webp -duration=1200 -transform=\{"colorRed":255,"colorGreen":226,"colorBlue":205,"brightness":0.97\} -next;
 ; 【声音】蝉声、风声和音乐回来
 playEffect:se_higurashi_loop.m4a -id=higurashi -volume=55 -next;
 playEffect:se_wind_loop.m4a -id=wind -volume=22 -next;
@@ -168,7 +168,7 @@ bgm:bgm_gymnopedie1.m4a -volume=45 -enter=3000 -next;
 七海:……如果，我是说如果。;
 七海:如果明天我没能来，你能替我开一次窗吗？;
 我:你会来的吧。;
-changeFigure:chara_nanami_smile.png -transform=\{"colorRed":255,"colorGreen":226,"colorBlue":205,"brightness":0.97\} -next;
+changeFigure:chara_nanami_smile.webp -transform=\{"colorRed":255,"colorGreen":226,"colorBlue":205,"brightness":0.97\} -next;
 :她没有回答，只是笑了一下。;
 ; 【声音】秒针
 playEffect:se_clock_tick.m4a -volume=75 -next;

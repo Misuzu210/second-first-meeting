@@ -34,7 +34,7 @@ const TITLE_DEFAULT_CSS = `
 }
 
 .Title_buttonList {
-  font-family: "资源圆体", serif;
+  font-family: "思源宋体", serif;
   position: absolute;
   left: 0px;
   top: 0px;
@@ -88,7 +88,7 @@ const TITLE_DEFAULT_CSS = `
   padding: 0.08em 0.55em 0.12em 0.35em;
   font-size: 51.2px;
   font-weight: bold;
-  font-family: "资源圆体", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: "思源宋体", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   letter-spacing: 0.16em;
   line-height: 1.2;
   white-space: nowrap;
@@ -106,9 +106,9 @@ export function TitleScreen(props) {
     if (!props.visible)
         return null;
     const backgroundStyle = props.backgroundUrl === ''
-        ? { background: 'linear-gradient(135deg, #fdfbfb 0%, #dcddde 100%)' }
+        ? { background: 'linear-gradient(160deg, #14182e 0%, #3a2450 100%)' }
         : {
-            backgroundImage: `url("${props.backgroundUrl}"), linear-gradient(135deg, #fdfbfb 0%, #dcddde 100%)`,
+            backgroundImage: `url("${props.backgroundUrl}"), linear-gradient(160deg, #14182e 0%, #3a2450 100%)`,
             backgroundSize: 'cover',
         };
     const renderButton = (key, label, onClick, disabled = false) => (_jsx("button", { type: "button", disabled: disabled, className: `Title_button${disabled ? ' Title_button_disabled' : ''}`, onClick: () => {

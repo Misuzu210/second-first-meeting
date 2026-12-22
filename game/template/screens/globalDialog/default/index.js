@@ -41,7 +41,7 @@ const GLOBAL_DIALOG_DEFAULT_CSS = `
   display: flex;
   justify-content: center;
   align-items: center;
-  font-family: "资源圆体", "WebgalUI", serif;
+  font-family: "思源宋体", serif;
 }
 
 .GlobalDialog_container {

@@ -67,7 +67,7 @@ const BOTTOM_CONTROL_PANEL_DEFAULT_CSS = `
   height: 100%;
   display: inline-block;
   color: #ffffff;
-  font-family: "WebgalUI", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: "思源宋体", serif;
   font-size: 30.72px;
   padding: 9.22px 9.22px 0px 4.61px;
   transition: background-color 0.5s;
@@ -194,7 +194,7 @@ export function BottomControlPanelScreen(props) {
         return null;
     const iconSize = 42;
     const strokeWidth = 2.5;
-    const renderBtn = (key, icon, label, onClick, active = false) => (_jsxs("button", { type: "button", className: `BottomControlPanel_button${active ? ' active' : ''}`, onClick: onClick, onMouseEnter: props.playSe.enter, children: [_jsx("span", { className: "BottomControlPanel_button_icon", children: icon }), label !== '' && _jsx("span", { className: "BottomControlPanel_button_text", children: label })] }, key));
+    const renderBtn = (key, icon, label, onClick, active = false) => (_jsxs("button", { type: "button", className: `BottomControlPanel_button BottomControlPanel_key_${key}${active ? ' active' : ''}`, onClick: onClick, onMouseEnter: props.playSe.enter, children: [_jsx("span", { className: "BottomControlPanel_button_icon", children: icon }), label !== '' && _jsx("span", { className: "BottomControlPanel_button_text", children: label })] }, key));
     const previewNode = props.quickSavePreview ? (_jsxs("div", { className: "BottomControlPanel_fastSlCard", children: [props.quickSavePreview.previewImage !== '' && (_jsx("img", { className: "BottomControlPanel_fastSlThumb", src: props.quickSavePreview.previewImage, alt: "quick-save-preview" })), _jsxs("div", { className: "BottomControlPanel_fastSlMeta", children: [_jsx("div", { className: "BottomControlPanel_fastSlSpeaker", children: sdk.renderRichText(props.quickSavePreview.nowStageState.showName, { replaceSpaceWithNbsp: false }) }), _jsx("div", { className: "BottomControlPanel_fastSlLine", children: sdk.renderRichText(props.quickSavePreview.nowStageState.showText, { replaceSpaceWithNbsp: false }) })] })] })) : (_jsx("div", { className: "BottomControlPanel_fastSlEmpty", children: props.t('gaming.noSaving') }));
     return (_jsx("div", { ...rootProps, children: _jsxs("div", { className: "BottomControlPanel_main", style: { visibility: (props.controlsVisible || props.isControlsLocked) ? 'visible' : 'hidden' }, children: [renderBtn('toggle-textbox', props.isTextBoxVisible ? (_jsx(PreviewCloseOne, { theme: "outline", size: iconSize, fill: "#f5f5f7", strokeWidth: strokeWidth })) : (_jsx(PreviewOpen, { theme: "outline", size: iconSize, fill: "#f5f5f7", strokeWidth: strokeWidth })), props.t(props.isTextBoxVisible ? 'gaming.buttons.hide' : 'gaming.buttons.show'), () => {
                     props.playSe.click();

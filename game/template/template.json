@@ -18,8 +18,18 @@
   },
   "fonts": [
     {
-      "font-family": "思源宋体（推荐）",
-      "url": "fonts/../../../assets/SourceHanSerifCN-Regular-B_f-kQ2u.ttf",
+      "font-family": "思源宋体",
+      "url": "fonts/../../../assets/sfm-serif-core-0c88d727.woff",
+      "type": "woff"
+    },
+    {
+      "font-family": "资源圆体",
+      "url": "fonts/../../../assets/ResourceHanRoundedCN-Regular-C1HdCLVq.ttf",
+      "type": "truetype"
+    },
+    {
+      "font-family": "黑体",
+      "url": "fonts/../../../assets/OPPOSans-R-tAcFw8I3.ttf",
       "type": "truetype"
     }
   ]

@@ -25,6 +25,8 @@
 
 ; 新开一局：标记为「新的一次」。读档不会经过这一行，所以读档回来时 fresh 保持原样。
 setVar:fresh=1 -global;
+; 以前已经通关的玩家，记录里存的是旧的标题图（png），这里顺手换成压缩过的新图
+setVar:Title_img=bg_title_after.webp -global -when=trueEnd==1;
 
 ; 【声音】进入游戏时，先让标题曲安静下来
 bgm:none -enter=1500 -next;
@@ -76,7 +78,7 @@ bgm:bgm_gymnopedie1.m4a -volume=45 -enter=4000 -unlockname=Gymnopedie No. 1 -nex
 :或者说，刚才我明明「没有看见」。;
 ; 【演出】从 CG 回到教室，七海换成立绘（-transform 里的颜色是黄昏的环境光）
 changeBg:bg_01_classroom_dusk.jpg -duration=800 -next;
-changeFigure:chara_nanami_normal.png -duration=800 -transform=\{"colorRed":255,"colorGreen":226,"colorBlue":205,"brightness":0.97\} -next;
+changeFigure:chara_nanami_normal.webp -duration=800 -transform=\{"colorRed":255,"colorGreen":226,"colorBlue":205,"brightness":0.97\} -next;
 :夕阳从她身后照进来，把每一张课桌的影子都拉得很长。;
 :只有她的座位底下，什么也没有。;
 :——是光线的关系吧。我这么告诉自己。;

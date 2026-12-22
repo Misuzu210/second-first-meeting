@@ -8,7 +8,7 @@
 ;=========================================================
 
 七海:……;
-changeFigure:chara_nanami_aware.png -transform=\{"colorRed":255,"colorGreen":226,"colorBlue":205,"brightness":0.97\} -next;
+changeFigure:chara_nanami_aware.webp -transform=\{"colorRed":255,"colorGreen":226,"colorBlue":205,"brightness":0.97\} -next;
 七海:嗯。不是第一次了。;
 ; 【演出】教室慢慢溶进白色，她身上的夕阳也一起褪掉
 ; 【声音】蝉声消失，换成哀伤的钢琴
@@ -37,13 +37,13 @@ jumpLabel:t_again -when=trueSeen==1&&trueEnd!=1;
 七海:黄昏的教室，没有影子的女生，打不开的窗户，没有人用的旧校舍。;
 七海:还有那句「她已经不在了」。;
 七海:读过很多这种故事的人，大概很早就这么猜了吧。;
-changeFigure:chara_nanami_normal.png -next;
+changeFigure:chara_nanami_normal.webp -next;
 :她轻轻摇了摇头。;
 七海:不是哦。;
 七海:我没有死。我只是转学了。;
 七海:去了一个要坐一整天电车才能到的地方。;
 七海:「不在了」，只是不在这所学校了而已。;
-changeFigure:chara_nanami_aware.png -next;
+changeFigure:chara_nanami_aware.webp -next;
 七海:是他自己，把我留在了那个黄昏里。;
 七海:留得太久，久到连他自己都快要以为，我真的已经不在这个世界上了。;
 七海:而「留下来」……是他后来每天每天，在那间旧教室里想象的事。;
@@ -72,7 +72,7 @@ setTransform:\{"blur":5\} -target=fig-center -duration=1200 -next;
 七海:……所以，你回来的时候，我真的很高兴。;
 七海:哪怕你每次都会走掉。;
 ; 【演出】换成笑容，轮廓重新变清楚
-changeFigure:chara_nanami_smile.png -next;
+changeFigure:chara_nanami_smile.webp -next;
 :她抬起头，笑了。;
 :和教室里那个只会说「初次见面」的笑容，有一点点不一样。;
 七海:好了，说正事。;
@@ -139,7 +139,7 @@ label:t_key;
 setVar:trueSeen=1 -global;
 :——身后，好像有人。;
 ; 【演出】七海非常慢地浮现。她不在这间教室里，所以是半透明的
-changeFigure:chara_nanami_normal.png -duration=2500 -transform=\{"alpha":0.72,"colorRed":190,"colorGreen":205,"colorBlue":250\} -next;
+changeFigure:chara_nanami_normal.webp -duration=2500 -transform=\{"alpha":0.72,"colorRed":190,"colorGreen":205,"colorBlue":250\} -next;
 :不。;
 :不是身后。;
 :是更后面。更远一点的地方。;

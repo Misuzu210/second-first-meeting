@@ -1,7 +1,7 @@
 ;=========================================================
 ; true_end.txt —— 真结局「第二次的初次见面」
 ; 在真线最后选了「明天见。」时来到这里。
-; 看完后：标题画面换成 bg_title_after.png，序章开头的话也会改变。
+; 看完后：标题画面换成 bg_title_after.webp，序章开头的话也会改变。
 ;=========================================================
 
 ; 【声音】说出「明天见」的瞬间，音乐响起，一直持续到最后
@@ -16,7 +16,7 @@ bgm:bgm_promises_to_keep.m4a -volume=50 -enter=4000 -unlockname=Promises to Keep
 :「明——」。;
 :剩下的两个字，我走得太快，没有听完。;
 :原来，是「明天见」。;
-changeFigure:chara_nanami_smile.png -transform=\{"alpha":0.85,"colorRed":190,"colorGreen":205,"colorBlue":250\} -next;
+changeFigure:chara_nanami_smile.webp -transform=\{"alpha":0.85,"colorRed":190,"colorGreen":205,"colorBlue":250\} -next;
 七海:……谢谢你。;
 七海:你把它带过来了。;
 ; 【演出】时间重新开始走：秒针、白闪
@@ -31,7 +31,7 @@ changeBg:bg_03_rooftop_sky.jpg -duration=3500 -next;
 playEffect:se_wind_loop.m4a -id=wind -volume=18 -next;
 :停了一整年的黄昏，终于落了下去。;
 :然后，天亮了。;
-changeFigure:chara_nanami_smile.png -duration=1500 -transform=\{"colorRed":255,"colorGreen":238,"colorBlue":226\} -next;
+changeFigure:chara_nanami_smile.webp -duration=1500 -transform=\{"colorRed":255,"colorGreen":238,"colorBlue":226\} -next;
 :窗户开着。不知道是什么时候打开的。;
 :风吹进来。这一次，她的头发动了。;
 七海:……啊。;
@@ -73,7 +73,7 @@ pixiInit;
 pixiPerform:cherryBlossoms;
 :——第二年，三月。;
 :毕业典礼结束之后，校门口那几棵早开的樱花，开得乱七八糟。;
-changeFigure:chara_hinata_graduation.png -next;
+changeFigure:chara_hinata_graduation.webp -next;
 :日向抱着一大束花，从人群里挤了过来。;
 日向:喂，你怎么回事。典礼一结束就跑到校门口站着。;
 我:等人。;
@@ -93,7 +93,7 @@ changeFigure:none -next;
 :有些话，好像就是要在路上走一整天，才刚刚好。;
 :每一封信的最后一行，都是同一句话。;
 :然后，我看见了她。;
-changeFigure:chara_nanami_spring.png -duration=1200 -next;
+changeFigure:chara_nanami_spring.webp -duration=1200 -next;
 :她站在樱花树下。头发比记忆里长了一点，穿着不是我们学校的制服。;
 :她看着我，确认了好一会儿。;
 :然后，她笑了。;
@@ -128,7 +128,7 @@ setTransform:\{"scale":\{"x":1.05,"y":1.05\}\} -target=bg-main -duration=16000 -
 changeBg:bg_07_school_gate_spring.jpg -duration=1000 -next;
 :她把书塞进我手里，转身朝校门外走去。;
 :走了几步，又回过头来。;
-changeFigure:chara_nanami_spring.png -next;
+changeFigure:chara_nanami_spring.webp -next;
 七海:——明天见！;
 七海:明天早上，旧校舍，二年三班。不许迟到哦！;
 :这一次，我没有说「明天再说」。;
@@ -155,7 +155,7 @@ changeBg:bg_04_void_white.jpg -duration=1500 -transform=\{"blur":16,"brightness"
 playEffect:se_wind_loop.m4a -id=wind -volume=18 -next;
 changeBg:bg_08_classroom_morning.jpg -duration=2500 -next;
 :是风。;
-changeFigure:chara_nanami_spring.png -duration=1000 -next;
+changeFigure:chara_nanami_spring.webp -duration=1000 -next;
 七海:你来晚了。;
 七海:我说过的吧。想在你来之前，把窗户打开。;
 :她站在黑板前，手里捏着一截粉笔。;
@@ -190,7 +190,7 @@ changeBg:bg_00_black.png -duration=4000 -next;
 setVar:trueEnd=1 -global;
 setVar:lastEnd=3 -global;
 ; 把标题画面换成通关后的版本（全局保存，以后每次打开都是新标题）
-setVar:Title_img=bg_title_after.png -global;
+setVar:Title_img=bg_title_after.webp -global;
 setVar:fresh=0 -global;
 
 ; 【演出】结局卡
