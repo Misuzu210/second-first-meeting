@@ -168,7 +168,8 @@ bgm:bgm_gymnopedie1.m4a -volume=45 -enter=3000 -next;
 七海:……如果，我是说如果。;
 七海:如果明天我没能来，你能替我开一次窗吗？;
 我:你会来的吧。;
-changeFigure:chara_nanami_smile.webp -transform=\{"colorRed":255,"colorGreen":226,"colorBlue":205,"brightness":0.97\} -next;
+; 忍着眼泪的笑
+changeFigure:chara_nanami_tears.webp -transform=\{"colorRed":255,"colorGreen":226,"colorBlue":205,"brightness":0.97\} -next;
 :她没有回答，只是笑了一下。;
 ; 【声音】秒针
 playEffect:se_clock_tick.m4a -volume=75 -next;

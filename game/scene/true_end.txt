@@ -37,6 +37,8 @@ changeFigure:chara_nanami_smile.webp -duration=1500 -transform=\{"colorRed":255,
 七海:……啊。;
 七海:原来风，是这样的啊。;
 :她安静地站着，让风吹了一会儿。;
+; 忍着眼泪的笑
+changeFigure:chara_nanami_tears.webp -transform=\{"colorRed":255,"colorGreen":238,"colorBlue":226\} -next;
 七海:那么……这次真的要说再见了。;
 七海:不是对他。是对你。;
 七海:在这个故事里，我只能活在你读它的时候。;
@@ -93,7 +95,7 @@ changeFigure:none -next;
 :有些话，好像就是要在路上走一整天，才刚刚好。;
 :每一封信的最后一行，都是同一句话。;
 :然后，我看见了她。;
-changeFigure:chara_nanami_spring.webp -duration=1200 -next;
+changeFigure:chara_nanami_spring_smile.webp -duration=1200 -next;
 :她站在樱花树下。头发比记忆里长了一点，穿着不是我们学校的制服。;
 :她看着我，确认了好一会儿。;
 :然后，她笑了。;
@@ -128,6 +130,7 @@ setTransform:\{"scale":\{"x":1.05,"y":1.05\}\} -target=bg-main -duration=16000 -
 changeBg:bg_07_school_gate_spring.jpg -duration=1000 -next;
 :她把书塞进我手里，转身朝校门外走去。;
 :走了几步，又回过头来。;
+; 挥手的立绘，只用在这一刻
 changeFigure:chara_nanami_spring.webp -next;
 七海:——明天见！;
 七海:明天早上，旧校舍，二年三班。不许迟到哦！;
@@ -155,7 +158,8 @@ changeBg:bg_04_void_white.jpg -duration=1500 -transform=\{"blur":16,"brightness"
 playEffect:se_wind_loop.m4a -id=wind -volume=18 -next;
 changeBg:bg_08_classroom_morning.jpg -duration=2500 -next;
 :是风。;
-changeFigure:chara_nanami_spring.webp -duration=1000 -next;
+; 手里拿着粉笔的立绘
+changeFigure:chara_nanami_spring_chalk.webp -duration=1000 -next;
 七海:你来晚了。;
 七海:我说过的吧。想在你来之前，把窗户打开。;
 :她站在黑板前，手里捏着一截粉笔。;
@@ -172,6 +176,10 @@ playEffect:se_chalk_write.m4a -volume=60 -next;
 :我也拿起一截粉笔，在日期旁边写上了值日生的名字。;
 :两个名字。;
 :七海看着黑板，看了很久。;
+; 【演出】CG「第一个早上」，镜头很慢地推近
+changeFigure:none -duration=300 -next;
+changeBg:cg_04_first_morning.jpg -duration=1500 -unlockname=第一个早上 -order=4 -next;
+setTransform:\{"scale":\{"x":1.05,"y":1.05\}\} -target=bg-main -duration=20000 -parallel -keep -next;
 :然后她转过身来——像是第一次见面那样，又像是已经见过一千次那样——对我笑了。;
 七海:早上好。;
 :昨天晚上，我把那本书读完了。;

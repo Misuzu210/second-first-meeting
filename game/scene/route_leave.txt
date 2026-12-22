@@ -109,11 +109,15 @@ setTransform:\{"saturation":0.3\} -target=bg-main -duration=2500 -next;
 日向:去年的今天。她一个人在教室里，一直坐到铃响。;
 日向:我社团结束，回去拿东西，看见她还在那儿。;
 日向:我问她在等谁。她说没有，在看风。;
+; 低头的日向
+changeFigure:chara_hinata_serious.webp -transform=\{"colorRed":200,"colorGreen":205,"colorBlue":240,"brightness":0.92\} -next;
 :日向低着头，转着手里的咖啡罐。;
 日向:……我当时，就该给你打个电话的。;
 日向:第二天，她的座位就空了。;
 日向:班主任只说「七海同学因为家里的事，不会再来学校了」，别的什么都没说。;
 日向:后来班上传了很多奇怪的话……算了，都是乱说的。;
+; 日向抬起头，看着「我」
+changeFigure:chara_hinata_worried.webp -transform=\{"colorRed":200,"colorGreen":205,"colorBlue":240,"brightness":0.92\} -next;
 日向:你跟我说过吧。那天你对她说的最后一句话，是「明天再说吧」。;
 :——我记得。;
 :我刚刚才说过这句话。就在几分钟前，在那间黄昏的教室里。;
