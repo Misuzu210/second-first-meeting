@@ -36,7 +36,7 @@ changeFigure:chara_nanami_normal.webp -transform=\{"colorRed":255,"colorGreen":2
 changeFigure:chara_nanami_smile.webp -transform=\{"colorRed":255,"colorGreen":226,"colorBlue":205,"brightness":0.97\} -next;
 :她笑了一下。;
 :然后，看了一眼我的身后。;
-changeFigure:chara_nanami_tease.webp -transform=\{"colorRed":255,"colorGreen":226,"colorBlue":205,"brightness":0.97\} -next;
+changeFigure:chara_nanami_gentle.webp -transform=\{"colorRed":255,"colorGreen":226,"colorBlue":205,"brightness":0.97\} -next;
 七海:……有人在看哦。;
 :我回头。;
 :身后只有空荡荡的课桌，和一块擦得不太干净的黑板。;
@@ -56,7 +56,7 @@ changeFigure:chara_nanami_down.webp -transform=\{"colorRed":255,"colorGreen":226
 ; 【声音】推窗，然后是风
 playEffect:se_window_open.m4a -volume=70 -next;
 :我站起来，拉开了窗户。;
-changeBg:bg_09_classroom_dusk_wind.jpg -duration=900 -next;
+changeBg:bg_09_classroom_dusk_wind.jpg -duration=900 -exitDuration=4500 -next;
 playEffect:se_wind_loop.m4a -id=wind -volume=22 -next;
 :风一下子灌了进来，窗帘鼓成了一张帆。;
 changeFigure:chara_nanami_normal.webp -transform=\{"colorRed":255,"colorGreen":226,"colorBlue":205,"brightness":0.97\} -next;
@@ -133,7 +133,7 @@ setAnimation:shake -target=stage-main -next;
 七海:不是你。是你。;
 ; 【演出】CG「她看见了你」（近乎黑白），镜头很慢地推近
 changeFigure:none -duration=300 -next;
-changeBg:cg_02_she_sees_you.jpg -duration=1200 -transform=\{"saturation":0.2\} -unlockname=她看见了你 -order=2 -next;
+changeBg:cg_02_she_sees_you.jpg -duration=1200 -transform=\{"saturation":0.2\} -unlockname=她看见了你 -order=2 -exitDuration=4500 -next;
 setTransform:\{"scale":\{"x":1.07,"y":1.07\}\} -target=bg-main -duration=20000 -parallel -keep -next;
 :她的视线越过我的肩膀。;
 :——落在正在读这行字的你身上。;
@@ -173,7 +173,7 @@ jumpLabel:a_end;
 
 label:a_end;
 ; 【演出】从 CG 回到教室，颜色也回来
-changeBg:bg_09_classroom_dusk_wind.jpg -duration=1500 -next;
+changeBg:bg_09_classroom_dusk_wind.jpg -duration=1500 -exitDuration=4500 -next;
 changeFigure:chara_nanami_normal.webp -duration=1200 -transform=\{"colorRed":255,"colorGreen":226,"colorBlue":205,"brightness":0.97\} -next;
 ; 【声音】蝉声、风声和音乐回来
 playEffect:se_higurashi_loop.m4a -id=higurashi -volume=55 -next;
@@ -213,7 +213,7 @@ bgm:none -volume=45 -enter=3000 -next;
 
 ; 【演出】慢慢暗下去
 changeFigure:none -duration=1500 -next;
-changeBg:bg_00_black.png -duration=2500 -next;
+changeBg:bg_00_black.png -duration=2500 -exitDuration=4500 -next;
 :铃声响了很久很久。;
 :久到我忘记了，她最后说的是「下次见」，还是别的什么。;
 

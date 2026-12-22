@@ -16,7 +16,7 @@ changeFigure:chara_nanami_aware.webp -transform=\{"colorRed":255,"colorGreen":22
 ; 【声音】蝉声消失，换成舒曼《童年情景》最后两首：《入睡的孩子》《诗人的话》
 playEffect:none -id=higurashi -next;
 bgm:bgm_kinderszenen_12_13.m4a -volume=42 -enter=3000 -unlockname=Kinderszenen No. 12 & 13 -next;
-changeBg:bg_04_void_white.jpg -duration=3000 -next;
+changeBg:bg_04_void_white.jpg -duration=3000 -exitDuration=4500 -next;
 setTransform:\{"colorRed":255,"colorGreen":255,"colorBlue":255,"brightness":1\} -target=fig-center -duration=3000 -next;
 jumpLabel:t_again -when=trueSeen==1&&trueEnd!=1;
 
@@ -34,7 +34,7 @@ jumpLabel:t_again -when=trueSeen==1&&trueEnd!=1;
 七海:「留下来」和「先离开」，不是同一天的两种可能。;
 七海:「先离开」，是真正发生过的事。去年的七月十四日，他真的走了。;
 七海:那天他走了。第二天，我也走了。;
-changeFigure:chara_nanami_tease.webp -next;
+changeFigure:chara_nanami_gentle.webp -next;
 七海:……你是不是以为，我已经死了？;
 七海:黄昏的教室，没有影子的女生，打不开的窗户，没有人用的旧校舍。;
 七海:还有那句「她已经不在了」。;
@@ -56,7 +56,7 @@ changeFigure:chara_nanami_normal.webp -next;
 七海:我，就是那个黄昏里的七海——他记忆里的七海。;
 七海:他记得我翻书的样子，所以我可以翻书。;
 七海:他没有见过我打开窗户，所以我打不开。;
-changeFigure:chara_nanami_tease.webp -next;
+changeFigure:chara_nanami_gentle.webp -next;
 七海:影子嘛……他大概从来没有留意过吧。;
 changeFigure:chara_nanami_laugh.webp -next;
 :她说到这里，好像觉得有点好笑。;
@@ -104,7 +104,7 @@ label:t_again;
 七海:那么，走吧。他还坐在那里。;
 bgm:none -volume=42 -enter=2500 -next;
 changeFigure:none -duration=1200 -next;
-changeBg:bg_05_classroom_night.jpg -duration=2500 -next;
+changeBg:bg_05_classroom_night.jpg -duration=2500 -exitDuration=4500 -next;
 :——旧校舍。二年三班。;
 :我坐在靠窗的最后一个座位上。那是她的座位。;
 :黑板上的日期，还停在星期四。;
@@ -115,7 +115,7 @@ label:t_night;
 ; 【声音】只有寂静
 bgm:none -volume=42 -enter=2500 -next;
 changeFigure:none -duration=1200 -next;
-changeBg:bg_05_classroom_night.jpg -duration=2500 -next;
+changeBg:bg_05_classroom_night.jpg -duration=2500 -exitDuration=4500 -next;
 :——旧校舍。二年三班。;
 :和日向分开之后，我没有回家，又一个人走回了这里。;
 :我坐在靠窗的最后一个座位上。那是她的座位。;
@@ -124,14 +124,14 @@ changeBg:bg_05_classroom_night.jpg -duration=2500 -next;
 :每天放学，我都会来这里。;
 :坐到天黑。坐到校工大叔来敲门。;
 ; 【演出】回忆：第一次见到她（第一张 CG 做成的褪色画面，去掉了黑板上的日期）
-changeBg:cg_01_memory.jpg -duration=1800 -next;
+changeBg:cg_01_memory.jpg -duration=1800 -exitDuration=4500 -next;
 :四月，开学第一天，她就是从这个座位上转过头来，对我说了第一句话。;
 :「你好，初次见面。我叫七海。」;
 :我当时是怎么回答的，已经想不起来了。大概，只是点了点头。;
 :后来她常常说，想早一点到学校，在我来之前把窗户打开。;
 :说了好几次，一次也没有做到过。;
 ; 从回忆回到夜晚的教室
-changeBg:bg_05_classroom_night.jpg -duration=1500 -next;
+changeBg:bg_05_classroom_night.jpg -duration=1500 -exitDuration=4500 -next;
 :然后就到了那一天。;
 :她在我身后，说了一个「明」字。我没有等她说完。;
 :我以为，明天再听也来得及。;
@@ -161,7 +161,7 @@ changeFigure:chara_nanami_normal.webp -duration=2500 -transform=\{"alpha":0.72,"
 :是更后面。更远一点的地方。;
 ; 【演出】CG「隔着玻璃」：镜头就是玩家的位置
 changeFigure:none -duration=600 -next;
-changeBg:cg_07_behind_the_glass.jpg -duration=2000 -unlockname=隔着玻璃 -order=5 -next;
+changeBg:cg_07_behind_the_glass.jpg -duration=2000 -unlockname=隔着玻璃 -order=5 -exitDuration=4500 -next;
 :隔着一层起雾的玻璃，有人在外面，一直在看。;
 七海:他看不见我。;
 七海:他也看不见你。;

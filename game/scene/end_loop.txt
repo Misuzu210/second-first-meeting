@@ -14,7 +14,7 @@ setTransform:\{"saturation":0.15\} -target=bg-main -duration=2000 -next;
 ; 已经听过那句话，却选了别的：提醒玩家「你已经知道了」
 七海:……你明明已经知道的。那天，我拜托你记住的那一句。 -when=heardWord==1;
 changeFigure:none -duration=1500 -next;
-changeBg:bg_00_black.png -duration=2500 -next;
+changeBg:bg_00_black.png -duration=2500 -exitDuration=4500 -next;
 :今天，还是七月十四日，星期四。;
 
 ;---------- 记录结局 ----------

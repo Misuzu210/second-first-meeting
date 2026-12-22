@@ -27,20 +27,21 @@
 setVar:fresh=1 -global;
 ; 以前已经通关的玩家，记录里存的是旧的标题图（png），这里顺手换成压缩过的新图
 setVar:Title_img=bg_title_after.webp -global -when=trueEnd==1;
+setVar:Title_bgm=bgm_kinderszenen_1_7.m4a -global -when=trueEnd==1;
 
 ; 【声音】进入游戏时，先让标题曲安静下来
 ; 标题曲收进「鉴赏模式」
 unlockBgm:bgm_pavane.m4a -name=Pavane pour une infante défunte;
 bgm:none -volume=100 -enter=1500 -next;
 
-changeBg:bg_00_black.png -next;
+changeBg:bg_00_black.png -exitDuration=4500 -next;
 intro:这是一个很短的故事。|短到你大概会玩不止一次。 -when=met!=1;
 intro:欢迎回来。|那个黄昏，还没有结束。 -when=met==1&&bothEnds!=1;
 intro:欢迎回来。|这个故事，你差不多已经读完了。|——除了最后一点点。 -when=bothEnds==1&&trueEnd!=1;
 intro:你又来了。|这一次，没有什么需要你带过去的了。|……不过，谢谢你还记得这里。 -when=trueEnd==1;
 
 ; 【演出】黄昏的教室从黑暗里慢慢浮现
-changeBg:bg_01_classroom_dusk.jpg -duration=2500 -next;
+changeBg:bg_01_classroom_dusk.jpg -duration=2500 -exitDuration=4500 -next;
 ; 【声音】暮蝉（ヒグラシ）的叫声，一直循环
 playEffect:se_higurashi_loop.m4a -id=higurashi -volume=55 -next;
 :放学后的教室。黄昏把每一张课桌都染成了同一种颜色。;
@@ -70,7 +71,7 @@ playEffect:se_higurashi_loop.m4a -id=higurashi -volume=55 -next;
 :这间教室里，有人。;
 
 ; 【演出】CG「初次见面」慢慢浮现，镜头很慢地推近
-changeBg:cg_01_first_meeting.jpg -duration=1800 -unlockname=初次见面 -order=1 -next;
+changeBg:cg_01_first_meeting.jpg -duration=1800 -unlockname=初次见面 -order=1 -exitDuration=4500 -next;
 setTransform:\{"scale":\{"x":1.05,"y":1.05\}\} -target=bg-main -duration=14000 -parallel -keep -next;
 ; 【声音】七海出现时，钢琴轻轻淡入
 bgm:bgm_gymnopedie1.m4a -volume=45 -enter=4000 -unlockname=Gymnopedie No. 1 -next;
@@ -79,7 +80,7 @@ bgm:bgm_gymnopedie1.m4a -volume=45 -enter=4000 -unlockname=Gymnopedie No. 1 -nex
 :刚才明明没有人的。;
 :或者说，刚才我明明「没有看见」。;
 ; 【演出】从 CG 回到教室，七海换成立绘（-transform 里的颜色是黄昏的环境光）
-changeBg:bg_01_classroom_dusk.jpg -duration=800 -next;
+changeBg:bg_01_classroom_dusk.jpg -duration=800 -exitDuration=4500 -next;
 changeFigure:chara_nanami_normal.webp -duration=800 -transform=\{"colorRed":255,"colorGreen":226,"colorBlue":205,"brightness":0.97\} -next;
 :夕阳从她身后照进来，把每一张课桌的影子都拉得很长。;
 :只有她的座位底下，什么也没有。;
@@ -100,7 +101,7 @@ changeFigure:chara_nanami_normal.webp -duration=800 -transform=\{"colorRed":255,
 七海:嗯。从四月开始，就是同班。;
 七海:我坐在这里。你坐在那里。;
 :她指了指教室中间的一个座位。桌上还放着我的书包。;
-changeFigure:chara_nanami_tease.webp -transform=\{"colorRed":255,"colorGreen":226,"colorBlue":205,"brightness":0.97\} -next;
+changeFigure:chara_nanami_gentle.webp -transform=\{"colorRed":255,"colorGreen":226,"colorBlue":205,"brightness":0.97\} -next;
 七海:你每天第一节课都会打瞌睡。数学课的时候会偷偷看窗外。;
 七海:午休的时候，你总是和日向一起去贩卖部抢炸面包。;
 我:你怎么知道这些？;
@@ -137,7 +138,7 @@ changeFigure:chara_nanami_down.webp -transform=\{"colorRed":255,"colorGreen":226
 changeFigure:chara_nanami_normal.webp -transform=\{"colorRed":255,"colorGreen":226,"colorBlue":205,"brightness":0.97\} -next;
 七海:可是读的人知道，那不是同一天。;
 我:为什么？;
-changeFigure:chara_nanami_tease.webp -transform=\{"colorRed":255,"colorGreen":226,"colorBlue":205,"brightness":0.97\} -next;
+changeFigure:chara_nanami_gentle.webp -transform=\{"colorRed":255,"colorGreen":226,"colorBlue":205,"brightness":0.97\} -next;
 七海:因为读的人，会翻页。;
 我:……最后呢？;
 七海:最后一页，要自己读才行。;
