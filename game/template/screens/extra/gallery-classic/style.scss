@@ -155,14 +155,15 @@
 }
 
 .cgElement {
-  width: 704px;
-  height: 404px;
+  /* 一页最多 8 张：一排 4 张，两排，不会被底部的音乐条挡住 */
+  width: 524px;
+  height: 304px;
   background-color: rgba(10, 12, 28, 0.5);
   border: 1px solid rgba(236, 230, 244, 0.22);
   border-radius: 4px;
   box-shadow: 0px 12px 36px rgba(0, 0, 0, 0.35);
   padding: 10px;
-  margin: 0px 64px 48px 0px;
+  margin: 0px 48px 64px 0px;
   cursor: pointer;
   position: relative;
   box-sizing: border-box;
@@ -171,7 +172,7 @@
   transition: border-color 0.25s, background-color 0.25s;
 }
 
-.cgElement:nth-child(3n) {
+.cgElement:nth-child(4n) {
   margin-right: 0px;
 }
 

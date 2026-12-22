@@ -8,6 +8,8 @@
 bgm:bgm_promises_to_keep.m4a -volume=50 -enter=4000 -unlockname=Promises to Keep -next;
 :「明天见。」;
 :……;
+; 从 CG 回到夜晚的教室
+changeBg:bg_05_classroom_night.jpg -duration=1500 -next;
 :我抬起头。;
 :有人说话了。;
 :不是我。教室里，明明只有我一个人。;
@@ -33,12 +35,17 @@ playEffect:se_wind_loop.m4a -id=wind -volume=18 -next;
 :然后，天亮了。;
 changeFigure:chara_nanami_smile.webp -duration=1500 -transform=\{"colorRed":255,"colorGreen":238,"colorBlue":226\} -next;
 :窗户开着。不知道是什么时候打开的。;
+; 【演出】CG「原来风是这样的」，镜头很慢地推近
+changeFigure:none -duration=300 -next;
+changeBg:cg_06_the_wind.jpg -duration=1800 -unlockname=原来风是这样的 -order=6 -next;
+setTransform:\{"scale":\{"x":1.05,"y":1.05\}\} -target=bg-main -duration=18000 -parallel -keep -next;
 :风吹进来。这一次，她的头发动了。;
 七海:……啊。;
 七海:原来风，是这样的啊。;
 :她安静地站着，让风吹了一会儿。;
-; 忍着眼泪的笑
-changeFigure:chara_nanami_tears.webp -transform=\{"colorRed":255,"colorGreen":238,"colorBlue":226\} -next;
+; 从 CG 回到教室。忍着眼泪的笑
+changeBg:bg_03_rooftop_sky.jpg -duration=1200 -next;
+changeFigure:chara_nanami_tears.webp -duration=900 -transform=\{"colorRed":255,"colorGreen":238,"colorBlue":226\} -next;
 七海:那么……这次真的要说再见了。;
 七海:不是对他。是对你。;
 七海:在这个故事里，我只能活在你读它的时候。;
@@ -95,9 +102,10 @@ changeFigure:none -next;
 :有些话，好像就是要在路上走一整天，才刚刚好。;
 :每一封信的最后一行，都是同一句话。;
 :然后，我看见了她。;
-changeFigure:chara_nanami_spring_smile.webp -duration=1200 -next;
+changeFigure:chara_nanami_spring_surprised.webp -duration=1200 -next;
 :她站在樱花树下。头发比记忆里长了一点，穿着不是我们学校的制服。;
 :她看着我，确认了好一会儿。;
+changeFigure:chara_nanami_spring_smile.webp -next;
 :然后，她笑了。;
 七海:你好。;
 七海:初次见面。我叫七海。;
@@ -112,13 +120,15 @@ changeFigure:chara_nanami_spring_smile.webp -duration=1200 -next;
 我:那有点可惜。;
 七海:嗯？;
 我:我还挺喜欢写信的。;
+changeFigure:chara_nanami_spring_laugh.webp -next;
 :她愣了一下，然后笑出了声。;
 :那笑声和头顶的樱花一样，乱糟糟的，一下子全开了。;
 :风吹过来，花瓣落了她一肩膀。;
+changeFigure:chara_nanami_spring_smile.webp -next;
 :她伸手去拍，拍到一半，想起了什么，从包里拿出一样东西。;
 ; 【演出】CG「第二次的初次见面」，镜头很慢地推近
 changeFigure:none -duration=300 -next;
-changeBg:cg_03_second_first_meeting.jpg -duration=1200 -unlockname=第二次的初次见面 -order=3 -next;
+changeBg:cg_03_second_first_meeting.jpg -duration=1200 -unlockname=第二次的初次见面 -order=7 -next;
 setTransform:\{"scale":\{"x":1.05,"y":1.05\}\} -target=bg-main -duration=16000 -parallel -keep -next;
 :是一本很旧的文库本。书脊上的字已经磨得看不清了。;
 七海:这个，给你。;
@@ -178,7 +188,7 @@ playEffect:se_chalk_write.m4a -volume=60 -next;
 :七海看着黑板，看了很久。;
 ; 【演出】CG「第一个早上」，镜头很慢地推近
 changeFigure:none -duration=300 -next;
-changeBg:cg_04_first_morning.jpg -duration=1500 -unlockname=第一个早上 -order=4 -next;
+changeBg:cg_04_first_morning.jpg -duration=1500 -unlockname=第一个早上 -order=8 -next;
 setTransform:\{"scale":\{"x":1.05,"y":1.05\}\} -target=bg-main -duration=20000 -parallel -keep -next;
 :然后她转过身来——像是第一次见面那样，又像是已经见过一千次那样——对我笑了。;
 七海:早上好。;
@@ -190,7 +200,7 @@ setTransform:\{"scale":\{"x":1.05,"y":1.05\}\} -target=bg-main -duration=20000 -
 
 ; 【演出】最后慢慢暗下去
 playEffect:none -id=wind -next;
-bgm:none -enter=6000 -next;
+bgm:none -volume=50 -enter=6000 -next;
 changeFigure:none -duration=2000 -next;
 changeBg:bg_00_black.png -duration=4000 -next;
 ;---------- 通关记录 ＋ 标题画面改变 ----------
@@ -205,7 +215,8 @@ setVar:fresh=0 -global;
 intro:—— 真结局 ——|「第二次的初次见面」| |谢谢你，替他们把那句话带了过来。| -fontSize=small -delayTime=1800 -hold;
 
 ;---------- 制作信息（CC BY 4.0 素材的署名） ----------
-intro:—— 制作信息 ——| |剧本 ／ 制作|Misuzu210| |引擎|WebGAL -fontSize=small -delayTime=700 -hold;
+intro:—— 制作信息 ——| |剧本 ／ 制作|Misuzu210| |插画|AI 生成| |引擎|WebGAL -fontSize=small -delayTime=700 -hold;
 intro:音乐|Kevin MacLeod (incompetech.com)|Gymnopedie No. 1 ／ Gymnopedie No. 3|（作曲 Erik Satie）|Promises to Keep|Licensed under CC BY 4.0|creativecommons.org/licenses/by/4.0 -fontSize=small -delayTime=700 -hold;
+intro:古典钢琴（均有剪辑）|《悼念公主的帕凡舞曲》 拉威尔|钢琴 Thérèse Dussaut（CC BY-SA 2.0）|《童年情景》第 1、7、12、13 首 舒曼|钢琴 Gregory Tait（CC BY 4.0）|《升c小调前奏曲》 拉赫玛尼诺夫|钢琴 German Kitkin（CC BY-SA 4.0） -fontSize=small -delayTime=700 -hold;
 intro:音效|暮蝉的叫声|Σ64，Wikimedia Commons，CC BY 4.0|（已剪辑为循环片段）| |放学铃、心跳、风、门窗、钟、粉笔|原创合成 -fontSize=small -delayTime=700 -hold;
 end;

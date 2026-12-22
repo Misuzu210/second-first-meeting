@@ -7,13 +7,15 @@
 ;   trueSeen==1：已经完整听过一次独白。再来的时候走 t_again 的短版本，直接到关键选项。
 ;=========================================================
 
+; 【声音】钢琴先停下来
+bgm:none -volume=45 -enter=1500 -next;
 七海:……;
 changeFigure:chara_nanami_aware.webp -transform=\{"colorRed":255,"colorGreen":226,"colorBlue":205,"brightness":0.97\} -next;
 七海:嗯。不是第一次了。;
 ; 【演出】教室慢慢溶进白色，她身上的夕阳也一起褪掉
-; 【声音】蝉声消失，换成哀伤的钢琴
+; 【声音】蝉声消失，换成舒曼《童年情景》最后两首：《入睡的孩子》《诗人的话》
 playEffect:none -id=higurashi -next;
-bgm:bgm_gymnopedie3.m4a -volume=40 -enter=3000 -unlockname=Gymnopedie No. 3 -next;
+bgm:bgm_kinderszenen_12_13.m4a -volume=42 -enter=3000 -unlockname=Kinderszenen No. 12 & 13 -next;
 changeBg:bg_04_void_white.jpg -duration=3000 -next;
 setTransform:\{"colorRed":255,"colorGreen":255,"colorBlue":255,"brightness":1\} -target=fig-center -duration=3000 -next;
 jumpLabel:t_again -when=trueSeen==1&&trueEnd!=1;
@@ -27,12 +29,12 @@ jumpLabel:t_again -when=trueSeen==1&&trueEnd!=1;
 七海:在这个故事里，没有任何一个角色能做到这件事。;
 七海:能做到的，只有你。;
 :她说的「你」，不是故事里的「我」。;
-:——是正在读这行字的你。;
 
 七海:所以，你已经发现了吧。;
 七海:「留下来」和「先离开」，不是同一天的两种可能。;
 七海:「先离开」，是真正发生过的事。去年的七月十四日，他真的走了。;
 七海:那天他走了。第二天，我也走了。;
+changeFigure:chara_nanami_tease.webp -next;
 七海:……你是不是以为，我已经死了？;
 七海:黄昏的教室，没有影子的女生，打不开的窗户，没有人用的旧校舍。;
 七海:还有那句「她已经不在了」。;
@@ -40,29 +42,38 @@ jumpLabel:t_again -when=trueSeen==1&&trueEnd!=1;
 changeFigure:chara_nanami_normal.webp -next;
 :她轻轻摇了摇头。;
 七海:不是哦。;
-七海:我没有死。我只是转学了。;
+七海:我没有死。;
+七海:我只是转学了。;
 七海:去了一个要坐一整天电车才能到的地方。;
 七海:「不在了」，只是不在这所学校了而已。;
 changeFigure:chara_nanami_aware.webp -next;
+changeFigure:chara_nanami_down.webp -next;
 七海:是他自己，把我留在了那个黄昏里。;
 七海:留得太久，久到连他自己都快要以为，我真的已经不在这个世界上了。;
+changeFigure:chara_nanami_normal.webp -next;
 七海:而「留下来」……是他后来每天每天，在那间旧教室里想象的事。;
 七海:一个没有发生过的黄昏。;
 七海:我，就是那个黄昏里的七海——他记忆里的七海。;
 七海:他记得我翻书的样子，所以我可以翻书。;
 七海:他没有见过我打开窗户，所以我打不开。;
+changeFigure:chara_nanami_tease.webp -next;
 七海:影子嘛……他大概从来没有留意过吧。;
+changeFigure:chara_nanami_laugh.webp -next;
 :她说到这里，好像觉得有点好笑。;
+changeFigure:chara_nanami_down.webp -next;
 七海:本来，我应该是一个只会说「初次见面」的人偶。;
 七海:可是，你一遍一遍地读。;
 七海:每读一遍，这个黄昏就多出一点点东西。;
+changeFigure:chara_nanami_smile.webp -next;
 七海:多出来的那一点点，就变成了我。;
 :白色的空间里，没有风，也没有蝉声。;
 :只有她的声音，和你点击的声音。;
+changeFigure:chara_nanami_aware.webp -next;
 七海:他被困住了。困在那句「明天再说」里。;
 七海:那天我在他身后，只来得及说出一个「明」字。;
 七海:后面是什么，他其实猜得到。;
 七海:只是一个人的时候，他不敢把那句话补完。;
+changeFigure:chara_nanami_down.webp -next;
 :她低头看了看自己的手。;
 ; 【演出】轮廓变模糊
 setTransform:\{"blur":5\} -target=fig-center -duration=1200 -next;
@@ -75,10 +86,11 @@ setTransform:\{"blur":5\} -target=fig-center -duration=1200 -next;
 changeFigure:chara_nanami_smile.webp -next;
 :她抬起头，笑了。;
 :和教室里那个只会说「初次见面」的笑容，有一点点不一样。;
+changeFigure:chara_nanami_normal.webp -next;
 七海:好了，说正事。;
 七海:「留下来」的那边，是他的记忆。「先离开」的那边，走出那扇门之后，就是现在。;
 七海:能把话从一边带到另一边的，只有你。;
-七海:所以，你可以把记忆里的话，带到现在去。;
+changeFigure:chara_nanami_aware.webp -next;
 七海:……如果，你在那个黄昏里，听到了什么的话。;
 jumpLabel:t_night;
 
@@ -90,7 +102,7 @@ label:t_again;
 七海:你带来了吧。那天，我拜托你记住的那句话。 -when=heardWord==1;
 七海:你在那个黄昏里，听到什么了吗？ -when=heardWord!=1;
 七海:那么，走吧。他还坐在那里。;
-bgm:none -enter=2500 -next;
+bgm:none -volume=42 -enter=2500 -next;
 changeFigure:none -duration=1200 -next;
 changeBg:bg_05_classroom_night.jpg -duration=2500 -next;
 :——旧校舍。二年三班。;
@@ -101,7 +113,7 @@ jumpLabel:t_key;
 ;---------- 一年后，夜晚的旧教室 ----------
 label:t_night;
 ; 【声音】只有寂静
-bgm:none -enter=2500 -next;
+bgm:none -volume=42 -enter=2500 -next;
 changeFigure:none -duration=1200 -next;
 changeBg:bg_05_classroom_night.jpg -duration=2500 -next;
 :——旧校舍。二年三班。;
@@ -111,11 +123,15 @@ changeBg:bg_05_classroom_night.jpg -duration=2500 -next;
 :黑板上写着，七月十四日，星期四。是我今天放学后，刚刚重新写上去的。;
 :每天放学，我都会来这里。;
 :坐到天黑。坐到校工大叔来敲门。;
+; 【演出】回忆：第一次见到她（第一张 CG 做成的褪色画面，去掉了黑板上的日期）
+changeBg:cg_01_memory.jpg -duration=1800 -next;
 :四月，开学第一天，她就是从这个座位上转过头来，对我说了第一句话。;
 :「你好，初次见面。我叫七海。」;
 :我当时是怎么回答的，已经想不起来了。大概，只是点了点头。;
 :后来她常常说，想早一点到学校，在我来之前把窗户打开。;
 :说了好几次，一次也没有做到过。;
+; 从回忆回到夜晚的教室
+changeBg:bg_05_classroom_night.jpg -duration=1500 -next;
 :然后就到了那一天。;
 :她在我身后，说了一个「明」字。我没有等她说完。;
 :我以为，明天再听也来得及。;
@@ -143,6 +159,9 @@ changeFigure:chara_nanami_normal.webp -duration=2500 -transform=\{"alpha":0.72,"
 :不。;
 :不是身后。;
 :是更后面。更远一点的地方。;
+; 【演出】CG「隔着玻璃」：镜头就是玩家的位置
+changeFigure:none -duration=600 -next;
+changeBg:cg_07_behind_the_glass.jpg -duration=2000 -unlockname=隔着玻璃 -order=5 -next;
 :隔着一层起雾的玻璃，有人在外面，一直在看。;
 七海:他看不见我。;
 七海:他也看不见你。;

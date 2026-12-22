@@ -29,7 +29,9 @@ setVar:fresh=1 -global;
 setVar:Title_img=bg_title_after.webp -global -when=trueEnd==1;
 
 ; 【声音】进入游戏时，先让标题曲安静下来
-bgm:none -enter=1500 -next;
+; 标题曲收进「鉴赏模式」
+unlockBgm:bgm_pavane.m4a -name=Pavane pour une infante défunte;
+bgm:none -volume=100 -enter=1500 -next;
 
 changeBg:bg_00_black.png -next;
 intro:这是一个很短的故事。|短到你大概会玩不止一次。 -when=met!=1;
@@ -98,13 +100,16 @@ changeFigure:chara_nanami_normal.webp -duration=800 -transform=\{"colorRed":255,
 七海:嗯。从四月开始，就是同班。;
 七海:我坐在这里。你坐在那里。;
 :她指了指教室中间的一个座位。桌上还放着我的书包。;
+changeFigure:chara_nanami_tease.webp -transform=\{"colorRed":255,"colorGreen":226,"colorBlue":205,"brightness":0.97\} -next;
 七海:你每天第一节课都会打瞌睡。数学课的时候会偷偷看窗外。;
 七海:午休的时候，你总是和日向一起去贩卖部抢炸面包。;
 我:你怎么知道这些？;
+changeFigure:chara_nanami_smile.webp -transform=\{"colorRed":255,"colorGreen":226,"colorBlue":205,"brightness":0.97\} -next;
 七海:因为我一直坐在这里啊。;
 七海:坐在窗边的人，可以看见整个教室。;
 :她说得理所当然。;
 :我却想不起来，这个座位上坐过谁。;
+changeFigure:chara_nanami_aware.webp -transform=\{"colorRed":255,"colorGreen":226,"colorBlue":205,"brightness":0.97\} -next;
 七海:你看起来，像是刚刚才「开始」的样子。;
 我:……开始什么？;
 七海:开始读。;
@@ -121,18 +126,24 @@ changeFigure:chara_nanami_normal.webp -duration=800 -transform=\{"colorRed":255,
 
 ; 【声音】风翻书页
 playEffect:se_page_flutter.m4a -volume=60 -next;
+changeFigure:chara_nanami_normal.webp -transform=\{"colorRed":255,"colorGreen":226,"colorBlue":205,"brightness":0.97\} -next;
 :窗户没有关严。一阵风从窗缝里钻进来，把桌上的书页吹得哗啦啦地翻。;
 :七海伸手按住了书页。;
 :那是一本很旧的文库本。书脊上的字已经磨得看不清了。;
 我:你在看什么书？;
+changeFigure:chara_nanami_down.webp -transform=\{"colorRed":255,"colorGreen":226,"colorBlue":205,"brightness":0.97\} -next;
 七海:一个故事。;
 七海:主角每天都过着同一天。每一天，他都会遇见同一个人，说同样的话。;
+changeFigure:chara_nanami_normal.webp -transform=\{"colorRed":255,"colorGreen":226,"colorBlue":205,"brightness":0.97\} -next;
 七海:可是读的人知道，那不是同一天。;
 我:为什么？;
+changeFigure:chara_nanami_tease.webp -transform=\{"colorRed":255,"colorGreen":226,"colorBlue":205,"brightness":0.97\} -next;
 七海:因为读的人，会翻页。;
 我:……最后呢？;
 七海:最后一页，要自己读才行。;
+changeFigure:chara_nanami_down.webp -transform=\{"colorRed":255,"colorGreen":226,"colorBlue":205,"brightness":0.97\} -next;
 :她合上书，把它放进了抽屉。;
+changeFigure:chara_nanami_aware.webp -transform=\{"colorRed":255,"colorGreen":226,"colorBlue":205,"brightness":0.97\} -next;
 七海:我问你一件事。;
 七海:这个黄昏，再过一会儿就会结束。;
 七海:等六点四十五分，最后一次放学铃响起来，今天就会过去。;
@@ -141,6 +152,7 @@ playEffect:se_page_flutter.m4a -volume=60 -next;
 :可是我盯着它看了很久，它都没有走到下一格。;
 :我好像在这里待了很久了。 -when=met==1;
 :久到连「很久」这个词，都开始变得陌生。 -when=met==1;
+changeFigure:chara_nanami_smile.webp -transform=\{"colorRed":255,"colorGreen":226,"colorBlue":205,"brightness":0.97\} -next;
 七海:如果你知道这个黄昏一定会结束，你会留下来，还是先走？;
 
 ; 序章读完了：记下「见过七海」。（放在这里，是为了让上面所有 met==1 的台词在第一次时都不显示）

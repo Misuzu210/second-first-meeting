@@ -34,15 +34,17 @@
   left: 0px;
   right: -2px;
   bottom: -2px;
-  min-height: 430px;
-  max-height: 430px;
+  min-height: 540px;
+  max-height: 540px;
   z-index: 2;
   border-radius: 0px;
   background-image: linear-gradient(
     to bottom,
     rgba(18, 20, 40, 0) 0%,
-    rgba(18, 20, 40, 0.72) 22%,
-    rgba(26, 22, 46, 0.9) 100%
+    rgba(18, 20, 40, 0.2) 7%,
+    rgba(18, 20, 40, 0.6) 16%,
+    rgba(18, 20, 40, 0.9) 27%,
+    rgba(26, 22, 46, 1) 100%
   );
   box-sizing: border-box;
   transition: left 0.33s;
@@ -54,7 +56,7 @@
   position: absolute;
   left: 15%;
   right: 15%;
-  top: 92px;
+  top: 202px;
   height: 1px;
   background: linear-gradient(to right, rgba(233, 176, 124, 0), rgba(233, 176, 124, 0.45) 50%, rgba(233, 176, 124, 0));
 }
@@ -159,7 +161,7 @@
 
 /* 已经读过的句子，颜色稍微暗一点 */
 .TextBox_text.TextBox_text_read {
-  color: #c9c2d6;
+  color: #dcd5e8;
 }
 
 .TextBox_text ruby rt {
@@ -182,9 +184,13 @@
 
 /* 手机上底部菜单变大了，对话框整体往上让一点 */
 @media (max-width: 500px), (max-height: 500px) {
-  .TextBox_Background,
   .TextBox_main {
     min-height: 500px;
     max-height: 500px;
+  }
+
+  .TextBox_Background {
+    min-height: 610px;
+    max-height: 610px;
   }
 }

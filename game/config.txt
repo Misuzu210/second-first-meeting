@@ -1,8 +1,8 @@
-Game_name:第二次的初次见面 Demo;
+Game_name:第二次的初次见面;
 Game_key:nkmDemo2nd;
 Title_img:bg_title.webp;
 Enable_Appreciation:true;
 Enable_Continue:true;
 Enable_flowchart:true;
 Default_Language:zh_CN;
-Title_bgm:bgm_gymnopedie1.m4a;
+Title_bgm:bgm_pavane.m4a;

@@ -5,7 +5,7 @@
 ;=========================================================
 
 ; 【演出】没有说对的话：世界褪色
-bgm:none -enter=3000 -next;
+bgm:none -volume=42 -enter=3000 -next;
 setTransform:\{"saturation":0.15\} -target=bg-main -duration=2000 -next;
 七海:……不是这句呢。;
 七海:没关系。我会在黄昏里等你。;
@@ -21,6 +21,7 @@ changeBg:bg_00_black.png -duration=2500 -next;
 setVar:fresh=0 -global;
 setVar:lastEnd=3 -global;
 ; 【演出】结局卡
-intro:—— 结局 ——|「明天还没有来」| |【提示】有些话，只有留在那个黄昏里、|并且愿意替她记住的人，才听得到。| -fontSize=small -delayTime=1600 -hold -when=heardWord!=1;
-intro:—— 结局 ——|「明天还没有来」| |【提示】把你听到的那句话，带到这里来。| -fontSize=small -delayTime=1600 -hold -when=heardWord==1;
+intro:—— 结局 ——|「明天还没有来」| |【提示】有些话，只有留在那个黄昏里、|并且愿意替她记住的人，才听得到。| -fontSize=small -delayTime=1600 -hold -when=heardWord!=1&&trueEnd!=1;
+intro:—— 结局 ——|「明天还没有来」| |【提示】把你听到的那句话，带到这里来。| -fontSize=small -delayTime=1600 -hold -when=heardWord==1&&trueEnd!=1;
+intro:—— 结局 ——|「明天还没有来」| |……这一次，你是故意的吧？| -fontSize=small -delayTime=1600 -hold -when=trueEnd==1;
 end;
