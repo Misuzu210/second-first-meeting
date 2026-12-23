@@ -68,6 +68,8 @@ playEffect:se_wind_loop.m4a -id=wind -volume=22 -next;
 changeFigure:none -duration=300 -next;
 changeBg:bg_06_rooftop_night.jpg -duration=1500 -exitDuration=4500 -next;
 :日向没有直接回家，而是把我拉上了新校舍的天台。;
+; 【动画】天上的云被风吹着走
+changeBg:live_13_rooftop_night.mp4 -duration=500 -exitDuration=4500 -next;
 :风很大。远处的城市亮着一片一片的灯。;
 :他在楼梯口的自动贩卖机买了两罐咖啡，丢给我一罐。罐子是热的。;
 :七月的晚上，喝热咖啡。;
@@ -112,7 +114,8 @@ changeFigure:chara_hinata_serious.webp -transform=\{"colorRed":200,"colorGreen":
 ; 【演出】「不在了」：世界褪色
 ; 【声音】风停了，什么声音也没有
 playEffect:none -id=wind -next;
-setTransform:\{"saturation":0.3\} -target=bg-main -duration=2500 -next;
+; 【动画】云也停住（换回静止图），同时褪色
+changeBg:bg_06_rooftop_night.jpg -duration=2500 -transform=\{"saturation":0.3\} -exitDuration=4500 -next;
 :风停了一下。;
 ; 【声音】拉赫玛尼诺夫前奏曲的开头：三个音，对应「不在了」三个字。只放慢的那一段，后面是安静
 bgm:bgm_prelude_opening.m4a -volume=100 -unlockname=Prelude in C-sharp minor -next;

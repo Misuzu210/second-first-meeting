@@ -58,6 +58,9 @@ playEffect:se_window_open.m4a -volume=70 -next;
 :我站起来，拉开了窗户。;
 changeBg:bg_09_classroom_dusk_wind.jpg -duration=900 -exitDuration=4500 -next;
 playEffect:se_wind_loop.m4a -id=wind -volume=22 -next;
+; 【动画】先出静止图，约一秒后窗帘真的鼓起来
+wait:900;
+changeBg:live_09_dusk_wind.mp4 -duration=500 -exitDuration=4500 -next;
 :风一下子灌了进来，窗帘鼓成了一张帆。;
 changeFigure:chara_nanami_normal.webp -transform=\{"colorRed":255,"colorGreen":226,"colorBlue":205,"brightness":0.97\} -next;
 :她的头发，却一根也没有动。;
@@ -122,7 +125,8 @@ changeFigure:chara_nanami_down.webp -transform=\{"colorRed":255,"colorGreen":226
 playEffect:none -id=higurashi -next;
 playEffect:none -id=wind -next;
 bgm:none -volume=100 -enter=1500 -next;
-setTransform:\{"saturation":0.2\} -target=bg-main -duration=2000 -next;
+; 【动画】窗帘也跟着停住（换回静止图），同时褪色
+changeBg:bg_09_classroom_dusk_wind.jpg -duration=2000 -transform=\{"saturation":0.2\} -exitDuration=4500 -next;
 :窗外的蝉声，忽然全部停了。;
 
 ; 夕阳的颜色从她身上褪掉了：整个世界里，只有她是本来的颜色
@@ -134,8 +138,10 @@ setAnimation:shake -target=stage-main -next;
 ; 【演出】CG「她看见了你」（近乎黑白），镜头很慢地推近
 changeFigure:none -duration=300 -next;
 changeBg:cg_02_she_sees_you.jpg -duration=1200 -transform=\{"saturation":0.2\} -unlockname=她看见了你 -order=2 -exitDuration=4500 -next;
-setTransform:\{"scale":\{"x":1.07,"y":1.07\}\} -target=bg-main -duration=20000 -parallel -keep -next;
 :她的视线越过我的肩膀。;
+; 【动画】从静止图换成会眨眼的版本（同样褪色）
+changeBg:live_16_she_sees_you.mp4 -duration=500 -transform=\{"saturation":0.2\} -exitDuration=4500 -next;
+setTransform:\{"scale":\{"x":1.07,"y":1.07\}\} -target=bg-main -duration=20000 -parallel -keep -next;
 :——落在正在读这行字的你身上。;
 七海:你一直在看吧。从「这是一个很短的故事」那一句开始。;
 七海:他听不见我们说话。现在，这里只有你和我。;
@@ -180,6 +186,7 @@ playEffect:se_higurashi_loop.m4a -id=higurashi -volume=40 -next;
 playEffect:se_wind_loop.m4a -id=wind -volume=22 -next;
 bgm:bgm_gymnopedie1.m4a -volume=100 -enter=3000 -next;
 :蝉声又响了起来。;
+changeBg:live_09_dusk_wind.mp4 -duration=500 -exitDuration=4500 -next;
 :我眨了眨眼。七海正看着我，像是刚刚走了一会儿神。;
 changeFigure:chara_nanami_surprised.webp -transform=\{"colorRed":255,"colorGreen":226,"colorBlue":205,"brightness":0.97\} -next;
 七海:……啊，抱歉。刚才说到哪里了？;
@@ -209,6 +216,8 @@ playEffect:none -id=higurashi -next;
 playEffect:none -id=wind -next;
 playEffect:se_school_chime.m4a -volume=80 -next;
 bgm:none -volume=100 -enter=3000 -next;
+; 【动画】铃声一响，窗帘停住
+changeBg:bg_09_classroom_dusk_wind.jpg -duration=1200 -exitDuration=4500 -next;
 :最后一次放学铃，响了。;
 
 ; 【演出】慢慢暗下去

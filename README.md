@@ -57,7 +57,7 @@
 ## 制作
 
 - 剧本 / 制作：Misuzu210
-- 插画（背景、立绘、CG）：AI 生成
+- 插画（背景、立绘、CG）和动画：AI 生成
 - 引擎：[WebGAL](https://github.com/OpenWebGAL/WebGAL) 4.7.0（MPL-2.0 许可证）
 - 字体：思源宋体（Source Han Serif，© 2017 Adobe，[SIL Open Font License 1.1](https://scripts.sil.org/OFL)），随 WebGAL 引擎附带
   *（为加快加载，按字符切成了多个小字体文件 `assets/sfm-serif-*.woff`，它们同样以 SIL Open Font License 1.1 授权）*

@@ -499,6 +499,62 @@
         }
       })();
     </script>
+    <!-- 动画背景的「垫底图」：动画还没下载完（或下载不了）时，先在画布后面放同一张静止图，避免变成黑屏 -->
+    <script>
+      (() => {
+        const dir = './game/background/';
+        // 动画文件: [对应的静止图, 需要的颜色效果]
+        const stills = {
+          'live_01_wind.mp4': ['cg_06_the_wind.jpg'],
+          'live_02_sakura.mp4': ['cg_03_second_first_meeting.jpg'],
+          'live_03_first_morning.mp4': ['cg_04_first_morning.jpg'],
+          'live_09_dusk_wind.mp4': ['bg_09_classroom_dusk_wind.jpg'],
+          'live_10_school_gate.mp4': ['bg_07_school_gate_spring.jpg'],
+          'live_11_morning_classroom.mp4': ['bg_08_classroom_morning.jpg'],
+          'live_12_dawn_window.mp4': ['bg_03_rooftop_sky.jpg'],
+          'live_13_rooftop_night.mp4': ['bg_06_rooftop_night.jpg'],
+          'live_16_she_sees_you.mp4': ['cg_02_she_sees_you.jpg', 'saturate(0.2)'],
+          'live_17_first_meeting.mp4': ['cg_01_first_meeting.jpg'],
+        };
+        let layer = null;
+        let current = '';
+        let loadedAt = 0;
+        const show = (name) => {
+          const host = document.getElementById('pixiContianer')?.parentElement;
+          if (!host) return;
+          if (!layer) {
+            layer = document.createElement('div');
+            layer.style.cssText = 'position:absolute;inset:0;z-index:0;pointer-events:none;background:center/cover no-repeat;';
+          }
+          if (layer.parentElement !== host) host.appendChild(layer);
+          layer.style.backgroundImage = `url("${dir}${stills[name][0]}")`;
+          layer.style.filter = stills[name][1] || '';
+          layer.style.display = 'block';
+          current = name;
+        };
+        const hide = () => {
+          if (layer) layer.style.display = 'none';
+          current = '';
+        };
+        setInterval(() => {
+          const bg = window.PIXIapp?.backgroundObjects?.find((item) => item.key === 'bg-main');
+          const name = bg?.sourceUrl?.split('/').pop() || '';
+          if (!stills[name]) {
+            loadedAt = 0;
+            if (current) hide();
+            return;
+          }
+          if (!bg.pixiContainer?.children.length) {
+            loadedAt = 0;
+            if (current !== name) show(name);
+          } else if (current) {
+            // 动画已经出现：等它完全盖住之后再收起垫底图
+            loadedAt = loadedAt || Date.now();
+            if (current !== name || Date.now() - loadedAt > 1500) hide();
+          }
+        }, 100);
+      })();
+    </script>
     <!-- 加载IIFE插件 -->
     <script>
       (() => {

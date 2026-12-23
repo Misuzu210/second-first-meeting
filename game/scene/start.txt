@@ -72,10 +72,12 @@ playEffect:se_higurashi_loop.m4a -id=higurashi -volume=40 -next;
 
 ; 【演出】CG「初次见面」慢慢浮现，镜头很慢地推近
 changeBg:cg_01_first_meeting.jpg -duration=1800 -unlockname=初次见面 -order=1 -exitDuration=4500 -next;
-setTransform:\{"scale":\{"x":1.05,"y":1.05\}\} -target=bg-main -duration=14000 -parallel -keep -next;
 ; 【声音】七海出现时，钢琴轻轻淡入
 bgm:bgm_gymnopedie1.m4a -volume=100 -enter=4000 -unlockname=Gymnopedie No. 1 -next;
 :就在我刚刚看过的那张桌子后面，坐着一个女生。;
+; 【动画】从静止图换成会眨眼的版本（只有眼睛在动，头发和窗帘不动）
+changeBg:live_17_first_meeting.mp4 -duration=500 -exitDuration=4500 -next;
+setTransform:\{"scale":\{"x":1.05,"y":1.05\}\} -target=bg-main -duration=14000 -parallel -keep -next;
 :她转过头来。;
 :刚才明明没有人的。;
 :或者说，刚才我明明「没有看见」。;

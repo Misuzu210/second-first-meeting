@@ -32,12 +32,17 @@ changeFigure:none -duration=1200 -next;
 changeBg:bg_03_rooftop_sky.jpg -duration=3500 -exitDuration=4500 -next;
 playEffect:se_wind_loop.m4a -id=wind -volume=18 -next;
 :停了一整年的黄昏，终于落了下去。;
+; 【动画】天亮了，窗帘开始动
+changeBg:live_12_dawn_window.mp4 -duration=500 -exitDuration=4500 -next;
 :然后，天亮了。;
 :窗户开着。不知道是什么时候打开的。;
 ; 【演出】CG「原来风是这样的」，空窗户前，她和风一起慢慢出现；镜头很慢地推近
 changeBg:cg_06_the_wind.jpg -duration=2600 -unlockname=原来风是这样的 -order=6 -exitDuration=4500 -next;
+:风吹进来。;
+; 【动画】从静止图换成会动的版本：时间停住的世界里，她的头发第一次动了
+changeBg:live_01_wind.mp4 -duration=500 -exitDuration=4500 -next;
 setTransform:\{"scale":\{"x":1.05,"y":1.05\}\} -target=bg-main -duration=18000 -parallel -keep -next;
-:风吹进来。这一次，她的头发动了。;
+:这一次，她的头发动了。;
 七海:……啊。;
 七海:原来风，是这样的啊。;
 :她安静地站着，让风吹了一会儿。;
@@ -46,6 +51,7 @@ setTempAnimation:[\{"duration":0\},\{"brightness":2.6,"contrast":0.3,"duration":
 changeBg:bg_03_rooftop_sky.jpg -duration=850 -ease=easeIn -exitDuration=4500 -next;
 changeFigure:chara_nanami_tears.webp -duration=850 -ease=easeIn -transform=\{"colorRed":255,"colorGreen":238,"colorBlue":226\} -next;
 七海:那么……这次真的要说再见了。;
+changeBg:live_12_dawn_window.mp4 -duration=500 -exitDuration=4500 -next;
 七海:不是对他。是对你。;
 七海:在这个故事里，我只能活在你读它的时候。;
 七海:所以，谢谢你，一次又一次地来见我。;
@@ -88,6 +94,8 @@ changeBg:bg_07_school_gate_spring.jpg -duration=2500 -exitDuration=4500 -next;
 pixiInit;
 pixiPerform:cherryBlossoms;
 :——第二年，三月。;
+; 【动画】风吹过樱花树
+changeBg:live_10_school_gate.mp4 -duration=500 -exitDuration=4500 -next;
 :毕业典礼结束之后，校门口那几棵早开的樱花，开得乱七八糟。;
 changeFigure:chara_hinata_graduation.webp -next;
 :日向抱着一大束花，从人群里挤了过来。;
@@ -136,8 +144,10 @@ changeFigure:chara_nanami_spring_smile.webp -next;
 ; 【演出】CG「第二次的初次见面」，镜头很慢地推近
 changeFigure:none -duration=300 -next;
 changeBg:cg_03_second_first_meeting.jpg -duration=1200 -unlockname=第二次的初次见面 -order=7 -exitDuration=4500 -next;
+:是一本很旧的文库本。;
+changeBg:live_02_sakura.mp4 -duration=500 -exitDuration=4500 -next;
 setTransform:\{"scale":\{"x":1.05,"y":1.05\}\} -target=bg-main -duration=16000 -parallel -keep -next;
-:是一本很旧的文库本。书脊上的字已经磨得看不清了。;
+:书脊上的字已经磨得看不清了。;
 七海:这个，给你。;
 七海:那天放在抽屉里，忘了拿走。后来班主任替我寄了过来。;
 我:……那是你的书吧。;
@@ -146,6 +156,7 @@ setTransform:\{"scale":\{"x":1.05,"y":1.05\}\} -target=bg-main -duration=16000 -
 七海:自己读啊。;
 changeBg:bg_07_school_gate_spring.jpg -duration=1000 -exitDuration=4500 -next;
 :她把书塞进我手里，转身朝校门外走去。;
+changeBg:live_10_school_gate.mp4 -duration=500 -exitDuration=4500 -next;
 :走了几步，又回过头来。;
 ; 挥手的立绘，只用在这一刻
 changeFigure:chara_nanami_spring.webp -next;
@@ -173,7 +184,10 @@ changeBg:bg_04_void_white.jpg -duration=1500 -transform=\{"blur":16,"brightness"
 :我走进教室，第一眼看到的——;
 ; 【声音】早上的风
 playEffect:se_wind_loop.m4a -id=wind -volume=18 -next;
-changeBg:bg_08_classroom_morning.jpg -duration=2500 -exitDuration=4500 -next;
+changeBg:bg_08_classroom_morning.jpg -duration=1500 -exitDuration=4500 -next;
+; 【动画】从白光里看清教室的那一刻，窗帘动了起来
+wait:1500;
+changeBg:live_11_morning_classroom.mp4 -duration=500 -exitDuration=4500 -next;
 :是风。;
 ; 手里拿着粉笔的立绘
 changeFigure:chara_nanami_spring_chalk.webp -duration=1000 -next;
@@ -196,8 +210,10 @@ playEffect:se_chalk_write.m4a -volume=60 -next;
 ; 【演出】CG「第一个早上」，镜头很慢地推近
 changeFigure:none -duration=300 -next;
 changeBg:cg_04_first_morning.jpg -duration=1500 -unlockname=第一个早上 -order=8 -exitDuration=4500 -next;
-setTransform:\{"scale":\{"x":1.05,"y":1.05\}\} -target=bg-main -duration=20000 -parallel -keep -next;
 :然后她转过身来——像是第一次见面那样，又像是已经见过一千次那样——对我笑了。;
+; 【动画】窗帘和她的头发都在动
+changeBg:live_03_first_morning.mp4 -duration=500 -exitDuration=4500 -next;
+setTransform:\{"scale":\{"x":1.05,"y":1.05\}\} -target=bg-main -duration=20000 -parallel -keep -next;
 七海:早上好。;
 :昨天晚上，我把那本书读完了。;
 :每天都说着同样的话的主角，在最后一页，终于说了一句不一样的。;
@@ -223,7 +239,7 @@ setVar:fresh=0 -global;
 intro:—— 真结局 ——|「第二次的初次见面」| |谢谢你，替他们把那句话带了过来。| -fontSize=small -delayTime=1800 -hold;
 
 ;---------- 制作信息（CC BY 4.0 素材的署名） ----------
-intro:—— 制作信息 ——| |剧本 ／ 制作|Misuzu210| |插画|AI 生成| |引擎|WebGAL -fontSize=small -delayTime=700 -hold;
+intro:—— 制作信息 ——| |剧本 ／ 制作|Misuzu210| |插画 ／ 动画|AI 生成| |引擎|WebGAL -fontSize=small -delayTime=700 -hold;
 intro:音乐|Kevin MacLeod (incompetech.com)|Gymnopedie No. 1 ／ Gymnopedie No. 3|（作曲 Erik Satie）|Promises to Keep|Licensed under CC BY 4.0（音量有调整）|creativecommons.org/licenses/by/4.0 -fontSize=small -delayTime=700 -hold;
 intro:古典钢琴（均有剪辑）|《悼念公主的帕凡舞曲》 拉威尔|钢琴 Thérèse Dussaut（CC BY-SA 2.0）|《童年情景》第 1、7、12、13 首 舒曼|钢琴 Gregory Tait（CC BY 4.0）|《升c小调前奏曲》 拉赫玛尼诺夫|钢琴 German Kitkin（CC BY-SA 4.0） -fontSize=small -delayTime=700 -hold;
 intro:音效|暮蝉的叫声|Σ64，Wikimedia Commons，CC BY 4.0|（已剪辑为循环片段）| |放学铃、心跳、风、门窗、钟、粉笔|原创合成 -fontSize=small -delayTime=700 -hold;
