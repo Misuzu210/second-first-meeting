@@ -499,58 +499,122 @@
         }
       })();
     </script>
-    <!-- 动画背景的「垫底图」：动画还没下载完（或下载不了）时，先在画布后面放同一张静止图，避免变成黑屏 -->
+    <!-- 背景的「垫底图」：背景图或动画还没下载完（或下载不了）时，先在画布后面放同一张小图，避免变成黑屏 -->
     <script>
       (() => {
-        const dir = './game/background/';
-        // 动画文件: [对应的静止图, 需要的颜色效果]
-        const stills = {
-          'live_01_wind.mp4': ['cg_06_the_wind.jpg'],
-          'live_02_sakura.mp4': ['cg_03_second_first_meeting.jpg'],
-          'live_03_first_morning.mp4': ['cg_04_first_morning.jpg'],
-          'live_09_dusk_wind.mp4': ['bg_09_classroom_dusk_wind.jpg'],
-          'live_10_school_gate.mp4': ['bg_07_school_gate_spring.jpg'],
-          'live_11_morning_classroom.mp4': ['bg_08_classroom_morning.jpg'],
-          'live_12_dawn_window.mp4': ['bg_03_rooftop_sky.jpg'],
-          'live_13_rooftop_night.mp4': ['bg_06_rooftop_night.jpg'],
-          'live_16_she_sees_you.mp4': ['cg_02_she_sees_you.jpg', 'saturate(0.2)'],
-          'live_17_first_meeting.mp4': ['cg_01_first_meeting.jpg'],
+        // [背景图名字, 由它做成的动画, 模糊底色]，按下载顺序排列。小图文件是 game/background/small_名字.webp
+        // 两封信的字图本来就很小，直接用原图
+        const list = [
+          ['bg_01_classroom_dusk', '', 'UklGRsAAAABXRUJQVlA4ILQAAACQBQCdASogABIAPrVQoEwnJKMiKAqo4BaJYgCsMuusmn/AvI6Tn9ITqdRhXyLOuoZ+BC74kAD++RdM57CsttYFRGYe/j94rPWsXsdSbx5XI50C9Ss8IG28mLF3//ntUAdtswcZkfBHbvBorr0I7JYKWJzeEDcizEHbwpoPbvgW/KgeFABi5CrVjFN9PrgGPPSShfQ5ITx+9Er4jPTABS+KGPQUl/AxkSBSwywEzzKdS8AAAAA='],
+          ['cg_01_first_meeting', 'live_17_first_meeting.mp4', 'UklGRv4AAABXRUJQVlA4IPIAAABQBgCdASogABIAPrVOo0unJCMhqAqo4BaJaACpFMoJFLIBH5sbkKK6JHiQHG/dhj/fWjlena0+q0hP4AD+9X6F/wIlszvVEeZTKKADRF95Co5lAP6kJYFE11pjeCVjCCMR4mZHtAPbJ+QYGfzELmIMjcbaTK1Zz1zme6BLklvlHLFHuJN2rZTS2dHwYu7moHNM82ibQOzN2OYstx2ArQyoW2K6Owyy+HuPkhPJicTwP5AgyLhdJw3NNKtV4hErvP89MTwpcjM0Eo5yj2lGjymc7NPfoz3akmp1VWr7JF+RtMfG1MsbHSzBMTJ9tG9STayAAA=='],
+          ['text_letter_01_see_you', '', ''],
+          ['text_letter_02_you_heard', '', ''],
+          ['bg_09_classroom_dusk_wind', 'live_09_dusk_wind.mp4', 'UklGRsAAAABXRUJQVlA4ILQAAABwBQCdASogABIAPrVQoEynJKMiKAqo4BaJYgCsMuusmn/AvI6Tn9ID764sPXwAoP3Vb4tYAP75F0znsKy21gVEZh7+P3is9axex1JvHlcjnQL1KzwglaMIxMa4nIa64o099uzPmWOHNTKtDWZdJe2C3Z68s2HEzOmqi7e3ek3JAQRQLPPQNj57Nmlhzm4w8wh08oCO4B10kqP+W9WkaVfu+7cmZRVGNuLPNZ/8Ur7uw7AAAAA='],
+          ['bg_02_corridor_night', '', 'UklGRqAAAABXRUJQVlA4IJQAAADwBACdASogABIAPq1ImkmmJCIhMAwAwBWJQBgbhCmNhXTecYS8RqSE5EPkjUljmgAA/vbdiK5MR/CUp9TfpNGbsTTSr5zih7A6+MzyHfVVnC1BX9uUXFnY31fu4NIVarZ+siAaQLxNHoq0dkg5ypNzQFUG7Xs/9ZDZL0A9ZrgvMfG6UdSxOFqO9+7hF4w7D7TYAAAA'],
+          ['bg_05_classroom_night', '', 'UklGRnIAAABXRUJQVlA4IGYAAAAQBACdASogABIAPrVOn0snJCKhsBgIAOAWiWUAguUObK8UoFB1tM2VQAD+8r3tJmbAlz2kF7JP4Dv6s5Zm2RcTvLzNpVgwIIK5FCrfq5OmMJH0jqGcEezUWXiknU7BAW1fAeEbAAA='],
+          ['cg_02_she_sees_you', 'live_16_she_sees_you.mp4', 'UklGRv4AAABXRUJQVlA4IPIAAABQBgCdASogABIAPrVQn0qnJSKhsBgIAOAWiWQAnTNaO08zNrQuq+7nUl5Y41tIJ9ds//lH/OpDDGd7AAD+7KzOFalveS1Kq4LE5M2H5Opeaw92ldAheqKAJDMoRQn7wwOobvn3HrC4UEZbhohVZIbiC1OC9a8ccWmis2I6xglYcMpV+LS8XEgCQmmSb/PCYVo2ru1Dl/3u3eKrIleWe/xp9YSMl3FnheK+sLfda2qLgl8eYgUi04BxAOFIlj9QVG5Lc3dGMdPpvoQuANQufAivp8obBINCpWYod2LsK7q2f9FftEIKGVeGaRwKh1AFWeAAAA=='],
+          ['bg_06_rooftop_night', 'live_13_rooftop_night.mp4', 'UklGRpIAAABXRUJQVlA4IIYAAABwBACdASogABIAPrVMn0snJCKhsBgIAOAWiUAWI3gQWhNqQPcrUbM4V/CtgAD+935LTS7F17XPHxdIasQWGKnrXfpsMQxuJaWOnIdd7x93nmyZCNsP0QHGkLW3ydygVbJSrszG0F8jtCCNB7+0KNBKhdk24j150Y+0TiV1MWErJ7H2YWegAA=='],
+          ['cg_08_rooftop', '', 'UklGRsoAAABXRUJQVlA4IL4AAABQBQCdASogABIAPrVOoUwnJCMiKAqo4BaJQAB8ombha9bIcdOr71KciG9a+00ovLYuUdAA/vrsE03Gzl+JUaPRV3cv4x7d9WmlfW/D84IDRLqbn/9uP+FE4O4Fh/8GyQZmKl6fNLHya98l3tQ544K3yyvc36Wb/u/QWGWVkJVV1XvBIomP3k4BOGHFF1/J2y6bZ6JGA1CxUBSVr9rIzik5il95+IroZv64eyjXPyYWgSfFcy2UxhELuXjNgAAA'],
+          ['cg_05_still_thursday', '', 'UklGRsYAAABXRUJQVlA4ILoAAACQBQCdASogABIAPrVUo00nJKMiKAgA4BaJYgCdMoM20L0BCKUqFzzfk69PdkWK+bJsVNlOoAD++2sA7Ib29XzeIaP1gPH1CLwMQbBfriQaz251nK2tx+LheyNyiGupD2PxpofeHFiTYm8m7KoDNYi8h3NU7jeyl3d16Dx/orqsa1Ru2Y91nQ758FySA53/Sa8SXKgPrhO24sUpod1QWt6Dm8+7cbOQsycYZxJe7W8qOO/5mvJ6M5QAAAA='],
+          ['bg_04_void_white', '', 'UklGRjYAAABXRUJQVlA4ICoAAADQAgCdASogABIAPrVUo00nJKMlqAgA4BaJaQAAPaOgAP702HHoUyAAAAA='],
+          ['cg_01_memory', '', 'UklGRqQAAABXRUJQVlA4IJgAAAAwBQCdASogABIAPrVQokwnJKMiKAqo4BaJZwDI1DX0jshL1ScwP61izPoV228cANoksAD+xCosoQKKSj7maxSi7meHW20N6o+RPNvij2b0e422lEtssDvyop3x5j/ZZktpCAfvYIwA+m0CKeAav2cctUrYKRVemImf/uaA2rgk2xpmHEHkpZ/CYjJ2+E5p8FKj4TCdH1QAAA=='],
+          ['cg_07_behind_the_glass', '', 'UklGRpoAAABXRUJQVlA4II4AAADwBACdASogABIAPrVInUmnJCKhMAgA4BaJZQCdAB6Ogt+AUzWfpPEIIvKXTuTW2AAA/u9OtsDW6PzGUhZFS+BNRv1sBjIZgNDz35kM8uBBPgP+/VisH8ZaEQxMndc4cgBIpc0hYUlmtx5YktaN5j6FoC+bfb3VjrOoD3y78vJbj0lu7TfIxfafoXNXNHAA'],
+          ['bg_03_rooftop_sky', 'live_12_dawn_window.mp4', 'UklGRvQAAABXRUJQVlA4IOgAAAAwBgCdASogABIAPrVQn0ynJKKiKAqo4BaJaACdMoR5itpj/YTFLYK1tKij2zMFNfQwcPzDRFXgEhjwAP7Q1txwaz2j8K3nckMZslQPIKQm/iPOSaKh7diVqcWnxEK6M4N7TcKBFlrvVnztURDeJjWkUivwwWTYZbj3Qp2h60rKLavzIzkY9zohPQRGVkwNBkwKFkMuoa32Xbls1sIDz+l7cP6r1ZYYNh0kuo5xaMzabtNLUCwHQ40rwV9xJeU6FfaltNgxjz/rRAxCWZtr7GLGLC7f5sm6sRzHpjJGc5gIk65YPhwHgAAA'],
+          ['cg_06_the_wind', 'live_01_wind.mp4', 'UklGRhIBAABXRUJQVlA4IAYBAACwBgCdASogABIAPrVMnkmnJCKhMAgA4BaJZgCdMt7CvzW4EGAoAAbNJF02AKk4FKlG1bSyhCRXEh54zng8AAD+0NbA4618dO6RcW1fuFcuPOyJDn2ZPGtedbdE4NLZcWoJ9Xzrw6ED7vPPHpKAr6eDMezF6NwDAfoWFscoxsYXi4eukyXYsZ+3y5iJNPkeaiEedSzqaj9UVmVYU3oKIefZXEYT+0DpgqTtQD/xYlvKcR4ldBQ2116K0gLxTCjhHHtvIr3G76cqA8Y9jkOET5A8cSBP4xoqQx2M08g4WQhiPBRTl+5LWfK71Lq11P/X1b2kEoC8Q7/M6F0umvRnNHGpFNheAAAA'],
+          ['bg_07_school_gate_spring', 'live_10_school_gate.mp4', 'UklGRvYAAABXRUJQVlA4IOoAAAAQBgCdASogABIAPrVKnkmnJCKhMAgA4BaJZACsMoBOPTWc7JA1gRF/K9V/wVt66QhB8C6WX4nHKYAA/HcTt1KoS82UDH+9ycn+HcboTK8FsL6OW3tfM2RY/Yj82ZjwIYOQEf5vpD6uyx+SC0+EAMj3BMzHDXXcnj1EeeyoQLi1ZAW6sCix8Z2If+tP09U6P6obuMdHYoBS4Tm6ql33FdexkxR8t3xlS5m+aJFW3u4bPKincQ+aDER4wreIEebmIe53uLkrWlKHhBX9oD7Ka/qopwXrWtFY5lgeCQhHpAtJeVKlQV4TWIwAAAA='],
+          ['cg_03_second_first_meeting', 'live_02_sakura.mp4', 'UklGRgIBAABXRUJQVlA4IPYAAADQBQCdASogABIAPrVMoEsnJCMhsBgIAOAWiWIAsQzYoMULeAqinw9blTXIlwCRR1I8yE/fD04gAPfejMlspWuxzWrjpDLwqqor/vFwCH2HA4NgOOONFtN0Tq+jh3C4rfxO1gWNupjxS1PMk5cOiViWOjCaVjiQwxmUyXXViWSmPrOay2Q58mZnY5Y+plUEiXi6mUSmFMStjMLqBJOw81HPIHtB6Eyf3xCNNsHPCWaPvIAudzhO529YAP0cfAkiwqLWi07rrYBpwazPYe3AGVuYTxbkddcAHXlnPbWcrSBOk5ki8o2ZkX4wngkssDahSX74lw8wAAA='],
+          ['bg_08_classroom_morning', 'live_11_morning_classroom.mp4', 'UklGRuwAAABXRUJQVlA4IOAAAACwBQCdASogABIAPrVOo0unJCMhqAqo4BaJQBOmUGRUDgVg1R0gDorkmMc1/auYc2x8TbzMdAAA4B0Tt+xawpZRzhkOuC36ONfYqx2lQaL8SoRsW9AlbQgDAwkWUD9+r3Kgh19RMz4SLVbZSL1Vt1F8nc2vsyO1XSX2cz7B7Friozf5/t5D/1MBbZaZR3zoZOIpbrUIdvkmD8PRSRFBZCNojKkbo3MgFHKUd182CzY52t3jmoWvQunhPNNFuwSbNm37rYV/dRz+HTJMRgXJ3SYHtIE9lcCD+CY7FPDUxwAAAA=='],
+          ['cg_04_first_morning', 'live_03_first_morning.mp4', 'UklGRsQAAABXRUJQVlA4ILgAAACQBQCdASogABIAPrVUpE0nJKOiKAgA4BaJYgCdM5NBSGuTK0dbT2Rdubmj/htZA8//McjwgAD+8NB6eEZFuXGuo2TbjBO8axbD8kwbhvxPWeny7uIp4Rhzw1wPuGDfNzdHpALadoMpAaNCe//Y3IS9Ec1x6C+RzQbRfL00l6gSm8TCf2KXAxjKhuzIDcAMdq99UqcIXeLSFmknuI+PlXhKMtpZXNlYsRpbrR/4dMCNDsBNfHNr4kAA'],
+        ];
+        const find = {};
+        list.forEach(([name, video, blur]) => {
+          const isText = name.startsWith('text_');
+          const item = { file: isText ? name + '.webp' : `small_${name}.webp`, blur, img: null };
+          find[name + (isText ? '.webp' : '.jpg')] = item;
+          if (video) find[video] = item;
+        });
+
+        // 小图开场后就按顺序一张一张提前下载，不和游戏抢网速
+        const load = (item) => {
+          if (item.img) return item.img;
+          const img = new Image();
+          img.alt = '';
+          img.draggable = false;
+          img.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;';
+          img.addEventListener('error', () => (item.img = null));
+          img.src = './game/background/' + item.file;
+          return (item.img = img);
         };
+        const ready = (img) => img.complete && img.naturalWidth > 0;
+        const queue = [...new Set(Object.values(find))];
+        const preload = () => {
+          const item = queue.shift();
+          if (!item) return;
+          const img = load(item);
+          if (ready(img)) return preload();
+          img.addEventListener('load', preload, { once: true });
+          img.addEventListener('error', preload, { once: true });
+        };
+        window.addEventListener('load', () => setTimeout(preload, 3000));
+
         let layer = null;
-        let current = '';
-        let loadedAt = 0;
-        const show = (name) => {
+        let shown = null;
+        const show = (item, bg, slowly) => {
           const host = document.getElementById('pixiContianer')?.parentElement;
           if (!host) return;
           if (!layer) {
             layer = document.createElement('div');
-            layer.style.cssText = 'position:absolute;inset:0;z-index:0;pointer-events:none;background:center/cover no-repeat;';
+            layer.style.cssText = 'position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;opacity:0;background:center/100% 100% no-repeat;';
           }
           if (layer.parentElement !== host) host.appendChild(layer);
-          layer.style.backgroundImage = `url("${dir}${stills[name][0]}")`;
-          layer.style.filter = stills[name][1] || '';
-          layer.style.display = 'block';
-          current = name;
-        };
-        const hide = () => {
-          if (layer) layer.style.display = 'none';
-          current = '';
-        };
-        setInterval(() => {
-          const bg = window.PIXIapp?.backgroundObjects?.find((item) => item.key === 'bg-main');
-          const name = bg?.sourceUrl?.split('/').pop() || '';
-          if (!stills[name]) {
-            loadedAt = 0;
-            if (current) hide();
-            return;
+          const img = load(item);
+          if (shown !== item) {
+            if (!shown || !ready(img)) layer.replaceChildren();
+            layer.style.backgroundImage = item.blur ? `url("data:image/webp;base64,${item.blur}")` : 'none';
+            layer.style.transition = slowly && !shown ? 'opacity 0.8s' : 'none';
+            layer.style.opacity = '1';
+            shown = item;
           }
+          if (ready(img) && img.parentElement !== layer) {
+            const old = [...layer.children];
+            layer.append(img);
+            if (old.length) {
+              img.animate?.([{ opacity: 0 }, { opacity: 1 }], 800);
+              setTimeout(() => old.forEach((one) => one.remove()), 800);
+            }
+          }
+          const color = bg.pixiContainer?.saturation ?? 1;
+          layer.style.filter = (layer.children.length ? '' : 'blur(16px) ') + `saturate(${color})`;
+        };
+        const hide = (slowly) => {
+          if (!shown) return;
+          layer.style.transition = slowly ? 'opacity 0.8s' : 'none';
+          layer.style.opacity = '0';
+          shown = null;
+        };
+
+        let currentId = '';
+        let startedAt = 0;
+        let loadedAt = 0;
+        setInterval(() => {
+          const bg = window.PIXIapp?.backgroundObjects?.find((object) => object.key === 'bg-main');
+          const file = bg?.sourceUrl?.split('/').pop() || '';
+          const item = find[file];
+          const isVideo = file.endsWith('.mp4');
+          if (bg?.uuid !== currentId) {
+            currentId = bg?.uuid;
+            startedAt = Date.now();
+            loadedAt = 0;
+          }
+          if (!item) return hide(true);
           if (!bg.pixiContainer?.children.length) {
             loadedAt = 0;
-            if (current !== name) show(name);
-          } else if (current) {
-            // 动画已经出现：等它完全盖住之后再收起垫底图
+            // 动画：马上垫上。普通背景图：晚了 2 秒还没到才垫（上一张背景 4.5 秒后会消失）；已经在垫着时直接换过去
+            if (isVideo || shown || Date.now() - startedAt > 2000) show(item, bg, !isVideo);
+          } else if (shown) {
+            // 真正的背景已经出现：等它完全盖住之后再收起垫底图
             loadedAt = loadedAt || Date.now();
-            if (current !== name || Date.now() - loadedAt > 1500) hide();
+            if (Date.now() - loadedAt > (isVideo ? 1500 : 4500)) hide(false);
           }
         }, 100);
       })();
