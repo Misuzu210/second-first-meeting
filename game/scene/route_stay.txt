@@ -4,18 +4,18 @@
 ; 只有答应了，真线最后的关键选项才会出现。
 ;=========================================================
 
-;---------- 读档察觉 ----------
-; fresh==0 说明：看完某个结局之后，没有新开一局，而是读了以前的存档，回来重新选。
-; lastEnd 区分刚才看完的是哪个结局（1=A，2=B）
-七海:……你刚才，是不是已经走过另一边了？ -when=fresh==0&&lastEnd==2;
-七海:没关系。我不问那边发生了什么。 -when=fresh==0&&lastEnd==2;
-七海:……又坐下来了啊。 -when=fresh==0&&lastEnd==1;
-七海:刚才那个黄昏，你是不是也陪我待到了最后？ -when=fresh==0&&lastEnd==1;
-
 ; 【声音】钢琴先停下来，只剩蝉声和椅子的声音
 bgm:none -volume=100 -enter=1500 -next;
 :我拉开她前面那张椅子，坐了下来。;
 :椅子腿在地板上刮出一声很长的「吱——」，响得让人有点不好意思。;
+;---------- 读档察觉 ----------
+; fresh==0 说明：看完某个结局之后，没有新开一局，而是读了以前的存档，回来重新选。
+; lastEnd 区分刚才看完的是哪个结局（1=A，2=B）
+; （这几句要放在椅子后面：流程图会记住这个场景的第一句，第一句必须是每次都会出现的）
+七海:……你刚才，是不是已经走过另一边了？ -when=fresh==0&&lastEnd==2;
+七海:没关系。我不问那边发生了什么。 -when=fresh==0&&lastEnd==2;
+七海:……又坐下来了啊。 -when=fresh==0&&lastEnd==1;
+七海:刚才那个黄昏，你是不是也陪我待到了最后？ -when=fresh==0&&lastEnd==1;
 ; 【声音】舒曼《童年情景》第 1 首、第 7 首
 bgm:bgm_kinderszenen_1_7.m4a -volume=100 -enter=2500 -unlockname=Kinderszenen No. 1 & 7 -next;
 七海:……谢谢。;
@@ -234,7 +234,7 @@ setVar:lastEnd=1 -global;
 setVar:bothEnds=1 -global -when=endB==1;
 setVar:fresh=0 -global;
 ; 【演出】结局卡：先出结局名，停一会儿，再出提示（最后多出的一个 | 是给自动播放的玩家留的阅读时间）
-intro:—— 普通结局 A ——|「黄昏的延长线」| |【提示】回到标题，再点一次「开始游戏」看看。| -fontSize=small -delayTime=1600 -hold -when=endB!=1&&trueEnd!=1;
-intro:—— 普通结局 A ——|「黄昏的延长线」| |【提示】两个结局都看过了。回到标题，再开始一次吧。| -fontSize=small -delayTime=1600 -hold -when=endB==1&&trueEnd!=1;
+intro:—— 普通结局 A ——|「黄昏的延长线」| |【提示】回到标题，再点一次「开始游戏」看看。|读过的部分可以按「快进」，遇到新内容会自己停。| -fontSize=small -delayTime=1600 -hold -when=endB!=1&&trueEnd!=1;
+intro:—— 普通结局 A ——|「黄昏的延长线」| |【提示】两个结局都看过了。|回到标题，再开始一次吧。| -fontSize=small -delayTime=1600 -hold -when=endB==1&&trueEnd!=1;
 intro:—— 普通结局 A ——|「黄昏的延长线」| |谢谢你，又陪她坐了一会儿。| -fontSize=small -delayTime=1600 -hold -when=trueEnd==1;
 end;

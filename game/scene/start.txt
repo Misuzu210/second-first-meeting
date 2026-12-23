@@ -78,7 +78,7 @@ bgm:bgm_gymnopedie1.m4a -volume=100 -enter=4000 -unlockname=Gymnopedie No. 1 -ne
 ; 【动画】从静止图换成会眨眼的版本（只有眼睛在动，头发和窗帘不动）
 changeBg:live_17_first_meeting.mp4 -duration=500 -exitDuration=4500 -next;
 setTransform:\{"scale":\{"x":1.05,"y":1.05\}\} -target=bg-main -duration=14000 -parallel -keep -next;
-:她转过头来。;
+:她已经转过头来，正看着我。;
 :刚才明明没有人的。;
 :或者说，刚才我明明「没有看见」。;
 ; 【演出】从 CG 回到教室，七海换成立绘（-transform 里的颜色是黄昏的环境光）
@@ -123,8 +123,8 @@ changeFigure:chara_nanami_aware.webp -transform=\{"colorRed":255,"colorGreen":22
 七海:上一次，你陪我待到了铃响。 -when=endA==1&&endB!=1;
 七海:上一次，你走得很快。门关上的声音，我听了很久。 -when=endB==1&&endA!=1;
 七海:你已经走过两边了呢。留下来的那边，和离开的那边。 -when=bothEnds==1&&trueEnd!=1;
-我:……什么？ -when=met==1&&trueEnd!=1;
-七海:没什么。不是在跟你说。 -when=met==1&&trueEnd!=1;
+我:……什么？ -when=(endA==1||endB==1)&&trueEnd!=1;
+七海:没什么。不是在跟你说。 -when=(endA==1||endB==1)&&trueEnd!=1;
 七海:外面，已经是早上了吧。……谢谢你，还愿意回到黄昏里来。 -when=trueEnd==1;
 
 ; 【声音】风翻书页

@@ -5,15 +5,15 @@
 ;       没有落灰的那张桌子、日向变长了一点的头发、三年级的红色领带。
 ;=========================================================
 
+:我摇了摇头，拿起书包。;
 ;---------- 读档察觉 ----------
 ; fresh==0 说明：看完某个结局之后，没有新开一局，而是读了以前的存档，回来重新选。
 ; lastEnd 区分刚才看完的是哪个结局（1=A，2=B）
+; （这几句要放在拿书包后面：流程图会记住这个场景的第一句，第一句必须是每次都会出现的）
 七海:……刚才，你明明留下来了。这一次，要走吗？ -when=fresh==0&&lastEnd==1;
 七海:没关系。你在那边看到了什么，我大概也猜得到。 -when=fresh==0&&lastEnd==1;
 七海:……这一次，你也要走吗？ -when=fresh==0&&lastEnd==2;
 七海:没关系。我知道，你还会回来的。 -when=fresh==0&&lastEnd==2;
-
-:我摇了摇头，拿起书包。;
 我:我……先回去了。有什么话，明天再说吧。;
 changeFigure:chara_nanami_down.webp -transform=\{"colorRed":255,"colorGreen":226,"colorBlue":205,"brightness":0.97\} -next;
 七海:嗯。这样也好。;
@@ -46,7 +46,7 @@ changeBg:bg_05_classroom_night.jpg -duration=250 -exitDuration=4500 -next;
 :刚才，我明明就是从这里走出来的。;
 日向:——喂！;
 changeFigure:chara_hinata_normal.webp -transform=\{"colorRed":170,"colorGreen":185,"colorBlue":235,"brightness":0.9\} -next;
-:有人从走廊那头跑过来，在门口探进半个身子。;
+:有人从走廊那头跑过来，几步就跨进了教室。;
 日向:一看这层的灯亮着，就知道是你。又一个人跑到旧校舍来了。;
 :日向。我的同班同学。;
 :从一年级起就坐在我后面，上课总是用笔帽戳我的背。;
@@ -84,13 +84,13 @@ changeFigure:chara_hinata_talk.webp -transform=\{"colorRed":200,"colorGreen":205
 日向:骗人。上周的模拟考，你数学后面三道大题，一个字都没写。;
 :模拟考？;
 :我们才二年级，哪来的模拟考。;
+changeFigure:chara_hinata_worried.webp -transform=\{"colorRed":200,"colorGreen":205,"colorBlue":240,"brightness":0.92\} -next;
 日向:都三年级了，你也该上点心了吧。升学志愿调查表也没交，班主任都找我问了两次了。;
 :三年级。;
 :我低头看自己的领带。;
 :——是红色的。三年级的红色。;
 :什么时候换的？;
 :我拼命去想，却只能想起一片橙色的黄昏。;
-changeFigure:chara_hinata_worried.webp -transform=\{"colorRed":200,"colorGreen":205,"colorBlue":240,"brightness":0.92\} -next;
 日向:……算了。今天是十四号，我就不说你了。;
 日向:一晃，都一年了啊。;
 ; 【演出】「一年」揭晓：白闪
@@ -195,7 +195,7 @@ setVar:lastEnd=2 -global;
 setVar:bothEnds=1 -global -when=endA==1;
 setVar:fresh=0 -global;
 ; 【演出】结局卡：先出结局名，停一会儿，再出提示（最后多出的一个 | 是给自动播放的玩家留的阅读时间）
-intro:—— 普通结局 B ——|「先走的人」| |【提示】回到标题，再点一次「开始游戏」看看。| -fontSize=small -delayTime=1600 -hold -when=endA!=1&&trueEnd!=1;
-intro:—— 普通结局 B ——|「先走的人」| |【提示】两个结局都看过了。回到标题，再开始一次吧。| -fontSize=small -delayTime=1600 -hold -when=endA==1&&trueEnd!=1;
+intro:—— 普通结局 B ——|「先走的人」| |【提示】回到标题，再点一次「开始游戏」看看。|读过的部分可以按「快进」，遇到新内容会自己停。| -fontSize=small -delayTime=1600 -hold -when=endA!=1&&trueEnd!=1;
+intro:—— 普通结局 B ——|「先走的人」| |【提示】两个结局都看过了。|回到标题，再开始一次吧。| -fontSize=small -delayTime=1600 -hold -when=endA==1&&trueEnd!=1;
 intro:—— 普通结局 B ——|「先走的人」| |后来的事，你已经知道了。| -fontSize=small -delayTime=1600 -hold -when=trueEnd==1;
 end;

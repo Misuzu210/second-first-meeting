@@ -86,11 +86,11 @@ setTextbox:on -next;
 setTextbox:hide -next;
 changeBg:text_letter_02_you_heard.webp -duration=900 -exitDuration=4500 -next;
 wait:3400 -nobreak;
+changeBg:bg_00_black.png -duration=700 -exitDuration=4500 -next;
+wait:1000 -nobreak;
+;---------- 尾声：毕业典礼（先回到黑屏，信上的字才不会叠在校门上；声音是鸟叫和很远的人声） ----------
 setTextbox:on -next;
-
-;---------- 尾声：毕业典礼 ----------
 changeBg:bg_07_school_gate_spring.jpg -duration=2500 -exitDuration=4500 -next;
-; 【声音】春天的校门口：鸟叫，和很远的人声
 playEffect:se_spring_gate.m4a -id=spring -volume=36 -next;
 ; 【演出】樱花飘落
 pixiInit;
@@ -196,7 +196,7 @@ changeBg:live_11_morning_classroom.mp4 -duration=500 -exitDuration=4500 -next;
 changeFigure:chara_nanami_spring_chalk.webp -duration=1000 -next;
 七海:你来晚了。;
 七海:我说过的吧。想在你来之前，把窗户打开。;
-:她站在黑板前，手里捏着一截粉笔。;
+:她站在黑板前，一只手拉着书包带，另一只手里捏着一截粉笔。;
 :黑板右下角那行「七月十四日，星期四」，已经被擦掉了。;
 :那里写着今天的日期。字有一点歪。;
 :三月八日，星期五。;
