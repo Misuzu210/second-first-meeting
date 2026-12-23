@@ -37,7 +37,7 @@ changeBg:bg_02_corridor_night.jpg -duration=250 -exitDuration=4500 -next;
 :我回过头。;
 :教室的门关着。门上的小窗里，只有一片均匀的、像是还没有画好的橙色。;
 :我伸手拉开了门。;
-playEffect:se_door_slide.m4a -volume=85 -next;
+playEffect:se_door_slide_2.m4a -volume=80 -next;
 changeBg:bg_05_classroom_night.jpg -duration=250 -exitDuration=4500 -next;
 :教室里一片漆黑。;
 :没有黄昏，也没有她。;
@@ -64,7 +64,7 @@ changeFigure:chara_hinata_talk.webp -transform=\{"colorRed":170,"colorGreen":185
 :可是窗外的天，已经完全黑了。;
 
 ; 【声音】天台的风
-playEffect:se_wind_loop.m4a -id=wind -volume=22 -next;
+playEffect:se_wind_loop.m4a -id=wind -volume=25 -next;
 changeFigure:none -duration=300 -next;
 changeBg:bg_06_rooftop_night.jpg -duration=1500 -exitDuration=4500 -next;
 :日向没有直接回家，而是把我拉上了新校舍的天台。;

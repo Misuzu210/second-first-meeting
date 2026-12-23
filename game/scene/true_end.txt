@@ -30,7 +30,7 @@ setTempAnimation:[\{"duration":0\},\{"brightness":2.6,"contrast":0.3,"duration":
 ; 【演出】记忆里的黄昏终于过去，天亮了（这是他记忆里的教室；现实中仍是夜晚）
 changeFigure:none -duration=1200 -next;
 changeBg:bg_03_rooftop_sky.jpg -duration=3500 -exitDuration=4500 -next;
-playEffect:se_wind_loop.m4a -id=wind -volume=18 -next;
+playEffect:se_curtain_wind.m4a -id=wind -volume=28 -next;
 :停了一整年的黄昏，终于落了下去。;
 ; 【动画】天亮了，窗帘开始动
 changeBg:live_12_dawn_window.mp4 -duration=500 -exitDuration=4500 -next;
@@ -64,12 +64,12 @@ changeFigure:none -duration=2000 -next;
 changeBg:bg_05_classroom_night.jpg -duration=2500 -exitDuration=4500 -next;
 :回过神来，我还坐在夜晚的旧教室里。;
 ; 【声音】校工敲门
-playEffect:se_door_knock.m4a -volume=70 -next;
+playEffect:se_door_knock.m4a -volume=72 -next;
 :有人敲了三下门。是校工大叔。;
 :这一次，我没有等他开口，自己站了起来。;
 :黑板上的日期，我没有擦。;
 :也没有再写一遍。;
-playEffect:se_door_slide.m4a -volume=70 -next;
+playEffect:se_door_slide_2.m4a -volume=70 -next;
 changeBg:bg_00_black.png -duration=1500 -exitDuration=4500 -next;
 :那天晚上，我写了一封信。;
 :寄给一个要坐一整天电车才能到的地方。;
@@ -90,6 +90,8 @@ setTextbox:on -next;
 
 ;---------- 尾声：毕业典礼 ----------
 changeBg:bg_07_school_gate_spring.jpg -duration=2500 -exitDuration=4500 -next;
+; 【声音】春天的校门口：鸟叫，和很远的人声
+playEffect:se_spring_gate.m4a -id=spring -volume=36 -next;
 ; 【演出】樱花飘落
 pixiInit;
 pixiPerform:cherryBlossoms;
@@ -168,6 +170,7 @@ changeFigure:chara_nanami_spring.webp -next;
 ;---------- 尾声：第一个早上 ----------
 ; 【演出】收起樱花；走廊用「全是光」的白色画面，教室留到最后一刻才出现
 changeFigure:none -duration=1200 -next;
+playEffect:none -id=spring -next;
 changeBg:bg_00_black.png -duration=2000 -exitDuration=4500 -next;
 pixiInit;
 :——第二天早上。;
@@ -182,8 +185,8 @@ changeBg:bg_04_void_white.jpg -duration=1500 -transform=\{"blur":16,"brightness"
 :二年三班的门，开着。;
 :——窗户，也开着。;
 :我走进教室，第一眼看到的——;
-; 【声音】早上的风
-playEffect:se_wind_loop.m4a -id=wind -volume=18 -next;
+; 【声音】早上的风，和远处的鸟叫
+playEffect:se_morning.m4a -id=wind -volume=36 -next;
 changeBg:bg_08_classroom_morning.jpg -duration=1500 -exitDuration=4500 -next;
 ; 【动画】从白光里看清教室的那一刻，窗帘动了起来
 wait:1500;
@@ -203,7 +206,7 @@ changeFigure:chara_nanami_spring_chalk.webp -duration=1000 -next;
 七海:……可以吗？;
 我:嗯。;
 ; 【声音】粉笔写字
-playEffect:se_chalk_write.m4a -volume=60 -next;
+playEffect:se_chalk_write.m4a -volume=80 -next;
 :我也拿起一截粉笔，在日期旁边写上了值日生的名字。;
 :两个名字。;
 :七海看着黑板，看了很久。;
@@ -242,5 +245,5 @@ intro:—— 真结局 ——|「第二次的初次见面」| |谢谢你，替�
 intro:—— 制作信息 ——| |剧本 ／ 制作|Misuzu210| |插画 ／ 动画|AI 生成| |引擎|WebGAL -fontSize=small -delayTime=700 -hold;
 intro:音乐|Kevin MacLeod (incompetech.com)|Gymnopedie No. 1 ／ Gymnopedie No. 3|（作曲 Erik Satie）|Promises to Keep|Licensed under CC BY 4.0（音量有调整）|creativecommons.org/licenses/by/4.0 -fontSize=small -delayTime=700 -hold;
 intro:古典钢琴（均有剪辑）|《悼念公主的帕凡舞曲》 拉威尔|钢琴 Thérèse Dussaut（CC BY-SA 2.0）|《童年情景》第 1、7、12、13 首 舒曼|钢琴 Gregory Tait（CC BY 4.0）|《升c小调前奏曲》 拉赫玛尼诺夫|钢琴 German Kitkin（CC BY-SA 4.0） -fontSize=small -delayTime=700 -hold;
-intro:音效|暮蝉的叫声|Σ64，Wikimedia Commons，CC BY 4.0|（已剪辑为循环片段）| |放学铃、心跳、风、门窗、钟、粉笔|原创合成 -fontSize=small -delayTime=700 -hold;
+intro:音效|暮蝉的叫声|Σ64，Wikimedia Commons，CC BY 4.0|（已剪辑为循环片段）| |风、鸟叫、门窗、粉笔等：AI 生成|放学铃、心跳、钟：原创合成 -fontSize=small -delayTime=700 -hold;
 end;

@@ -85,7 +85,8 @@
 - 暮蝉（ヒグラシ）的叫声："Tanna japonensis v01.ogg" by Σ64, Wikimedia Commons, [CC BY 4.0](http://creativecommons.org/licenses/by/4.0/)
   https://commons.wikimedia.org/wiki/File:Tanna_japonensis_v01.ogg
   *（已剪去首尾、做成循环片段，并转换为 AAC 格式）*
-- 放学铃、心跳、风、拉门、开窗、翻书、秒针、敲门、粉笔写字：本作原创合成
+- 风、窗帘、鸟叫、春天的校门口、拉门、开窗、翻书、敲门、粉笔写字：AI 生成（Google Flow，已剪辑）
+- 放学铃、心跳、秒针：本作原创合成
 
 ---
 

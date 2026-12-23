@@ -128,7 +128,7 @@ changeFigure:chara_nanami_aware.webp -transform=\{"colorRed":255,"colorGreen":22
 七海:外面，已经是早上了吧。……谢谢你，还愿意回到黄昏里来。 -when=trueEnd==1;
 
 ; 【声音】风翻书页
-playEffect:se_page_flutter.m4a -volume=60 -next;
+playEffect:se_page_flutter.m4a -volume=57 -next;
 changeFigure:chara_nanami_normal.webp -transform=\{"colorRed":255,"colorGreen":226,"colorBlue":205,"brightness":0.97\} -next;
 :窗户没有关严。一阵风从窗缝里钻进来，把桌上的书页吹得哗啦啦地翻。;
 :七海伸手按住了书页。;

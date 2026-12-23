@@ -53,11 +53,11 @@ changeFigure:chara_nanami_down.webp -transform=\{"colorRed":255,"colorGreen":226
 七海:……我打不开。;
 :她说得很平静，好像那是一件理所当然的事。;
 ; 【演出】打开窗户：窗帘鼓起来（换成「风起」版的教室）
-; 【声音】推窗，然后是风
-playEffect:se_window_open.m4a -volume=70 -next;
+; 【声音】推窗，风跟着慢慢进来（风要写在前面：后写的音效会打断前一个一次性的声音）
+playEffect:se_curtain_wind.m4a -id=wind -volume=28 -next;
+playEffect:se_window_open.m4a -volume=80 -next;
 :我站起来，拉开了窗户。;
 changeBg:bg_09_classroom_dusk_wind.jpg -duration=900 -exitDuration=4500 -next;
-playEffect:se_wind_loop.m4a -id=wind -volume=22 -next;
 ; 【动画】先出静止图，约一秒后窗帘真的鼓起来
 wait:900;
 changeBg:live_09_dusk_wind.mp4 -duration=500 -exitDuration=4500 -next;
@@ -183,7 +183,7 @@ changeBg:bg_09_classroom_dusk_wind.jpg -duration=1500 -exitDuration=4500 -next;
 changeFigure:chara_nanami_normal.webp -duration=1200 -transform=\{"colorRed":255,"colorGreen":226,"colorBlue":205,"brightness":0.97\} -next;
 ; 【声音】蝉声、风声和音乐回来
 playEffect:se_higurashi_loop.m4a -id=higurashi -volume=40 -next;
-playEffect:se_wind_loop.m4a -id=wind -volume=22 -next;
+playEffect:se_curtain_wind.m4a -id=wind -volume=28 -next;
 bgm:bgm_gymnopedie1.m4a -volume=100 -enter=3000 -next;
 :蝉声又响了起来。;
 changeBg:live_09_dusk_wind.mp4 -duration=500 -exitDuration=4500 -next;
