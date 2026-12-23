@@ -28,7 +28,7 @@ changeFigure:chara_nanami_smile.webp -transform=\{"colorRed":255,"colorGreen":22
 ; 【声音】拉门。蝉声和音乐一起消失，只剩寂静
 playEffect:none -id=higurashi -next;
 playEffect:se_door_slide.m4a -volume=85 -next;
-bgm:none -volume=45 -enter=300 -next;
+bgm:none -volume=100 -enter=300 -next;
 changeFigure:none -duration=200 -next;
 changeBg:bg_02_corridor_night.jpg -duration=250 -exitDuration=4500 -next;
 :走廊里，已经是夜晚了。;
@@ -115,7 +115,7 @@ playEffect:none -id=wind -next;
 setTransform:\{"saturation":0.3\} -target=bg-main -duration=2500 -next;
 :风停了一下。;
 ; 【声音】拉赫玛尼诺夫前奏曲的开头：三个音，对应「不在了」三个字。只放慢的那一段，后面是安静
-bgm:bgm_prelude_opening.m4a -volume=55 -unlockname=Prelude in C-sharp minor -next;
+bgm:bgm_prelude_opening.m4a -volume=100 -unlockname=Prelude in C-sharp minor -next;
 :不在了。;
 :这三个字落下来，比天台的水泥地还要冷。;
 ; 【演出】CG「天台」
@@ -148,11 +148,11 @@ changeFigure:chara_hinata_worried.webp -transform=\{"colorRed":200,"colorGreen":
 日向:就好像只要你坐在那里，那一天就还没有结束一样。;
 :我想反驳他。;
 ; 【声音】前奏曲还没放完的话，在这里慢慢收掉
-bgm:none -volume=55 -enter=2500 -next;
+bgm:none -volume=100 -enter=2500 -next;
 :可是我想起了黑板右下角的那行字。;
 :七月十四日，星期四。;
 ; 【声音】哀伤的钢琴
-bgm:bgm_gymnopedie3.m4a -volume=45 -enter=4000 -unlockname=Gymnopedie No. 3 -next;
+bgm:bgm_gymnopedie3.m4a -volume=100 -enter=4000 -unlockname=Gymnopedie No. 3 -next;
 ; 【演出】CG「停在星期四的人」，镜头很慢地推近
 changeFigure:none -duration=300 -next;
 changeBg:cg_05_still_thursday.jpg -duration=1800 -unlockname=停在星期四的人 -order=4 -exitDuration=4500 -next;
@@ -180,7 +180,7 @@ changeFigure:none -duration=800 -next;
 :像是有谁，已经替我读过一遍。 -when=endB==1;
 
 ; 【声音】音乐慢慢消失
-bgm:none -volume=45 -enter=2500 -next;
+bgm:none -volume=100 -enter=2500 -next;
 changeBg:bg_00_black.png -duration=2500 -exitDuration=4500 -next;
 :……明天，再说吧。;
 

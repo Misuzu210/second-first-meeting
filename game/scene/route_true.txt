@@ -8,14 +8,14 @@
 ;=========================================================
 
 ; 【声音】钢琴先停下来
-bgm:none -volume=45 -enter=1500 -next;
+bgm:none -volume=100 -enter=1500 -next;
 七海:……;
 changeFigure:chara_nanami_aware.webp -transform=\{"colorRed":255,"colorGreen":226,"colorBlue":205,"brightness":0.97\} -next;
 七海:嗯。不是第一次了。;
 ; 【演出】教室慢慢溶进白色，她身上的夕阳也一起褪掉
 ; 【声音】蝉声消失，换成舒曼《童年情景》最后两首：《入睡的孩子》《诗人的话》
 playEffect:none -id=higurashi -next;
-bgm:bgm_kinderszenen_12_13.m4a -volume=42 -enter=3000 -unlockname=Kinderszenen No. 12 & 13 -next;
+bgm:bgm_kinderszenen_12_13.m4a -volume=100 -enter=3000 -unlockname=Kinderszenen No. 12 & 13 -next;
 changeBg:bg_04_void_white.jpg -duration=3000 -exitDuration=4500 -next;
 setTransform:\{"colorRed":255,"colorGreen":255,"colorBlue":255,"brightness":1\} -target=fig-center -duration=3000 -next;
 jumpLabel:t_again -when=trueSeen==1&&trueEnd!=1;
@@ -102,7 +102,7 @@ label:t_again;
 七海:你带来了吧。那天，我拜托你记住的那句话。 -when=heardWord==1;
 七海:你在那个黄昏里，听到什么了吗？ -when=heardWord!=1;
 七海:那么，走吧。他还坐在那里。;
-bgm:none -volume=42 -enter=2500 -next;
+bgm:none -volume=100 -enter=2500 -next;
 changeFigure:none -duration=1200 -next;
 changeBg:bg_05_classroom_night.jpg -duration=2500 -exitDuration=4500 -next;
 :——旧校舍。二年三班。;
@@ -113,7 +113,7 @@ jumpLabel:t_key;
 ;---------- 一年后，夜晚的旧教室 ----------
 label:t_night;
 ; 【声音】只有寂静
-bgm:none -volume=42 -enter=2500 -next;
+bgm:none -volume=100 -enter=2500 -next;
 changeFigure:none -duration=1200 -next;
 changeBg:bg_05_classroom_night.jpg -duration=2500 -exitDuration=4500 -next;
 :——旧校舍。二年三班。;

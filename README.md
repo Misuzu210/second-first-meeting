@@ -67,7 +67,7 @@
   Kevin MacLeod (incompetech.com)
   Licensed under Creative Commons: By Attribution 4.0 License
   http://creativecommons.org/licenses/by/4.0/
-  *（为减小体积，已转换为 AAC 格式）*
+  *（已调整音量，并转换为 AAC 格式）*
 - 拉威尔《悼念公主的帕凡舞曲》（Maurice Ravel, *Pavane pour une infante défunte*）
   钢琴：Thérèse Dussaut，Pandora Music，[CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)
   https://commons.wikimedia.org/wiki/File:Maurice_Ravel_-_Th%C3%A9r%C3%A8se_Dussaut_-_Pavane_pour_une_infante_d%C3%A9funte.ogg

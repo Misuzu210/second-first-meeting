@@ -13,11 +13,11 @@
 七海:刚才那个黄昏，你是不是也陪我待到了最后？ -when=fresh==0&&lastEnd==1;
 
 ; 【声音】钢琴先停下来，只剩蝉声和椅子的声音
-bgm:none -volume=45 -enter=1500 -next;
+bgm:none -volume=100 -enter=1500 -next;
 :我拉开她前面那张椅子，坐了下来。;
 :椅子腿在地板上刮出一声很长的「吱——」，响得让人有点不好意思。;
 ; 【声音】舒曼《童年情景》第 1 首、第 7 首
-bgm:bgm_kinderszenen_1_7.m4a -volume=45 -enter=2500 -unlockname=Kinderszenen No. 1 & 7 -next;
+bgm:bgm_kinderszenen_1_7.m4a -volume=100 -enter=2500 -unlockname=Kinderszenen No. 1 & 7 -next;
 七海:……谢谢。;
 changeFigure:chara_nanami_down.webp -transform=\{"colorRed":255,"colorGreen":226,"colorBlue":205,"brightness":0.97\} -next;
 七海:很多人会直接走掉。因为他们知道，黄昏结束之后，就什么都没有了。;
@@ -121,7 +121,7 @@ changeFigure:chara_nanami_down.webp -transform=\{"colorRed":255,"colorGreen":226
 ; 【声音】蝉声、风声和音乐一起停下
 playEffect:none -id=higurashi -next;
 playEffect:none -id=wind -next;
-bgm:none -volume=45 -enter=1500 -next;
+bgm:none -volume=100 -enter=1500 -next;
 setTransform:\{"saturation":0.2\} -target=bg-main -duration=2000 -next;
 :窗外的蝉声，忽然全部停了。;
 
@@ -176,9 +176,9 @@ label:a_end;
 changeBg:bg_09_classroom_dusk_wind.jpg -duration=1500 -exitDuration=4500 -next;
 changeFigure:chara_nanami_normal.webp -duration=1200 -transform=\{"colorRed":255,"colorGreen":226,"colorBlue":205,"brightness":0.97\} -next;
 ; 【声音】蝉声、风声和音乐回来
-playEffect:se_higurashi_loop.m4a -id=higurashi -volume=55 -next;
+playEffect:se_higurashi_loop.m4a -id=higurashi -volume=40 -next;
 playEffect:se_wind_loop.m4a -id=wind -volume=22 -next;
-bgm:bgm_gymnopedie1.m4a -volume=45 -enter=3000 -next;
+bgm:bgm_gymnopedie1.m4a -volume=100 -enter=3000 -next;
 :蝉声又响了起来。;
 :我眨了眨眼。七海正看着我，像是刚刚走了一会儿神。;
 changeFigure:chara_nanami_surprised.webp -transform=\{"colorRed":255,"colorGreen":226,"colorBlue":205,"brightness":0.97\} -next;
@@ -208,7 +208,7 @@ changeFigure:chara_nanami_tears.webp -transform=\{"colorRed":255,"colorGreen":22
 playEffect:none -id=higurashi -next;
 playEffect:none -id=wind -next;
 playEffect:se_school_chime.m4a -volume=80 -next;
-bgm:none -volume=45 -enter=3000 -next;
+bgm:none -volume=100 -enter=3000 -next;
 :最后一次放学铃，响了。;
 
 ; 【演出】慢慢暗下去

@@ -5,7 +5,7 @@
 ;=========================================================
 
 ; 【演出】没有说对的话：世界褪色
-bgm:none -volume=42 -enter=3000 -next;
+bgm:none -volume=100 -enter=3000 -next;
 setTransform:\{"saturation":0.15\} -target=bg-main -duration=2000 -next;
 七海:……不是这句呢。;
 七海:没关系。我会在黄昏里等你。;
