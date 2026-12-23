@@ -547,9 +547,38 @@
         };
         const ready = (img) => img.complete && img.naturalWidth > 0;
         const queue = [...new Set(Object.values(find))];
+        // 图片下完之后，再一个一个提前下载音效：先是拉门、敲门这些短的，再是风声、鸟叫这些长的，这样才不会晚响
+        // 要用 Audio 来下载：在 GitHub Pages 上，用 fetch 下载的那一份，播放器不会拿来用
+        const shortSounds = ['page_flutter', 'door_slide', 'door_slide_2', 'window_open', 'heartbeat', 'clock_tick', 'door_knock', 'chalk_write', 'school_chime'];
+        const longSounds = ['wind_loop', 'curtain_wind', 'spring_gate', 'morning'];
+        const loadSound = name => new Promise(done => {
+          const sound = new Audio();
+          const began = Date.now();
+          const timer = setInterval(() => {
+            const got = sound.buffered;
+            const full = sound.duration && got.length && got.end(got.length - 1) >= sound.duration - 0.2;
+            // 下载不了也没关系（有的手机不让提前下载），用到时游戏会自己再下载
+            if (!full && !sound.error && Date.now() - began < 40000) return;
+            clearInterval(timer);
+            sound.removeAttribute('src');
+            sound.load();
+            done();
+          }, 200);
+          sound.preload = 'auto';
+          sound.src = `./game/vocal/se_${name}.m4a`;
+        });
+        const loadSounds = async () => {
+          for (const name of [...shortSounds, ...longSounds]) await loadSound(name);
+          // 浏览器只替网站保管 10 分钟，所以隔一阵再确认一次短音效（还在的话不会重新下载）
+          const again = async () => {
+            for (const name of shortSounds) await loadSound(name);
+            setTimeout(again, 4 * 60 * 1000);
+          };
+          setTimeout(again, 4 * 60 * 1000);
+        };
         const preload = () => {
           const item = queue.shift();
-          if (!item) return;
+          if (!item) return loadSounds();
           const img = load(item);
           if (ready(img)) return preload();
           img.addEventListener('load', preload, { once: true });
